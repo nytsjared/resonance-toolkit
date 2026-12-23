@@ -1,0 +1,31 @@
+schema_version = "1.0.0"
+
+id = "ww_setup"
+version = "1.0.0"
+name = "Resonance Toolkit"
+tagline = "Blender shaders and setup for Wuthering Waves characters"
+maintainer = "JaredNyts"
+type = "add-on"
+
+license = ["SPDX:GPL-3.0-or-later"]
+blender_version_min = "5.3.0"
+
+tags = ["Import-Export", "Material"]
+
+[permissions]
+files = "Read the game export and write the model library and baked maps"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "*.pyc",
+  "*.blend[0-9]*",
+  "*.zip",
+  "/.ruff_cache/",
+  "/.git/",
+  "/.gitignore",
+  "/docs/",
+  "/tests/",
+  "/tools/",
+  "/ruff.toml",
+]

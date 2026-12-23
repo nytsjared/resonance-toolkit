@@ -1,0 +1,20 @@
+{
+ "_about": "Companion effects that follow a model's looks (data/states.json): per model (the .uemodel stem), the part whose companions they are and, per look in the row's order, the companion MI and the part's outline MI (names after 'MI_<model>'). A look with fx null shows no effect (UseEffect off). From the game's buffs (cues_BP_Aimisi.json): 1210041022 plays Hair2 + HairOL2 on the base look, 1210041004 (Level2) Hair2 + HairOL2 with Up02 / Down02 / Fx03, 1210041005 (Level3) Hair + HairOL with Up02 / Down02 / Fx02.",
+ "R2T1AimisiMd10011": {
+  "part": "Hair",
+  "looks": [
+   {
+    "fx": "HairFX2",
+    "outline": "HairFX_OL2"
+   },
+   {
+    "fx": "HairFX2",
+    "outline": "HairFX_OL2"
+   },
+   {
+    "fx": "HairFX",
+    "outline": "HairFX_OL"
+   }
+  ]
+ }
+}

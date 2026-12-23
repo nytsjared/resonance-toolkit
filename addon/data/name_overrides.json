@@ -1,0 +1,103 @@
+{
+ "models": {
+  "r2t1playerfemalemd10011": [
+   "RoverFemale"
+  ],
+  "r2t1playermalemd10011": [
+   "RoverMale"
+  ],
+  "nvzhu": [
+   "RoverFemale"
+  ],
+  "nanzhu": [
+   "RoverMale"
+  ],
+  "fuludelisi": [
+   "Fleurdelys"
+  ]
+ },
+ "monsters": {
+  "mb1daniyamd00101": [
+   "Denia"
+  ],
+  "mb1suizhemd00501": [
+   "Exostrider"
+  ],
+  "mb1zhenwuguanzhemd00611": [
+   "Dreamless"
+  ],
+  "me1baoxiangguaimd10501": [
+   "Phantom: Chest Mimic"
+  ],
+  "me1baozimd00001": [
+   "Offshoot Core"
+  ],
+  "me1baozimd00002": [
+   "Offshoot Core Root"
+  ],
+  "me1guguhetunmd00201": [
+   "Lord Gulpuff"
+  ],
+  "me1qifuoumd00101": [
+   "Chop Chop"
+  ],
+  "me1zhuiliezhemd00111": [
+   "Sabercat Reaver"
+  ],
+  "me1zhuiliezhemd00611": [
+   "Sabercat Prowler"
+  ],
+  "ml1weiwangheishemd00601": [
+   "The False Sovereign Weapon"
+  ],
+  "ml1xunyinzhijingmd00201": [
+   "Cetus the Tidebreaker"
+  ],
+  "mo1bingjian1md00201": [
+   "Cocoon 1"
+  ],
+  "mo1bingjian2md00201": [
+   "Cocoon 2"
+  ],
+  "mo1bingjian3md00201": [
+   "Cocoon 3"
+  ],
+  "mo1bingjian4md00201": [
+   "Cocoon 4"
+  ],
+  "mo1daodanyuanmd0411": [
+   "Hoochief"
+  ],
+  "mo1jiqirenmd00001": [
+   "Container"
+  ],
+  "mo1zhantuanlizumd00001": [
+   "Fractsidus Thruster"
+  ],
+  "mro1huangbanren1md00001": [
+   "Nightmare Armed Corpo"
+  ],
+  "mro1huangbanren2md00001": [
+   "Nightmare Security Corpo"
+  ],
+  "mro1huangbanren3md00001": [
+   "Nightmare Spec Ops Corpo"
+  ],
+  "mt1luxinjigumd00001": [
+   "Lahai Roi Worm"
+  ]
+ },
+ "cubes": {
+  "abu_b": "Abbowser",
+  "abu_g": "Abby",
+  "kelaita": "Carlotta",
+  "canxinhui": "Executioner",
+  "liufangzhe1": "Exile Leader",
+  "liufangzhe2": "Exile Technician",
+  "moning": "Mornye",
+  "qianxiao": "Chisa",
+  "zhujue_fm": "Rover (Female)",
+  "zhujue_m": "Rover (Male)",
+  "xuanling": "Xuanling"
+ }
+}

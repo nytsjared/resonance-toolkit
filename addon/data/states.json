@@ -1,0 +1,156 @@
+{
+ "format": 1,
+ "models": {
+  "R2T1ChunMd10011": {
+   "states": [
+    {
+     "name": "1"
+    },
+    {
+     "name": "2",
+     "textures": {
+      "Hair_D": "Hair_Change_D",
+      "Eye_D": "Eye02_D",
+      "Eye_HET": "Eye03_HET"
+     }
+    },
+    {
+     "name": "3",
+     "textures": {
+      "Hair_D": "Hair_03_D",
+      "Eye_D": "Eye03_D",
+      "Eye_HET": "Eye03_HET",
+      "Up_D": "Up03_D",
+      "Down_D": "Down03_D",
+      "Face_D": "Face03_D"
+     }
+    }
+   ]
+  },
+  "R2T1KanteleilaMd10011": {
+   "states": [
+    {
+     "name": "dry"
+    },
+    {
+     "name": "wet",
+     "textures": {
+      "Bangs_D": "Bangs_Switch02_D",
+      "Hair_D": "Hair_Switch02_D",
+      "Face_D": "Face_Switch02_D",
+      "Up_D": "Up_Switch02_D",
+      "Down_D": "Down_Switch02_D",
+      "Cloth_D": "Cloth_Switch02_D"
+     },
+     "damage": {
+      "Bangs_D": "Bangs_Switch03_D",
+      "Hair_D": "Hair_Switch03_D",
+      "Face_D": "Face_Switch03_D",
+      "Up_D": "Up_Switch03_D",
+      "Down_D": "Down_Switch03_D",
+      "Cloth_D": "Cloth_Switch03_D"
+     }
+    }
+   ]
+  },
+  "R2T1KamolaMd10011": {
+   "states": [
+    {
+     "name": "dry"
+    },
+    {
+     "name": "wet",
+     "textures": {
+      "Bangs_D": "Bangs_Switch02_D",
+      "Down_D": "Down_Switch02_D"
+     }
+    }
+   ]
+  },
+  "R2T1QianXiaMd10011": {
+   "states": [
+    {
+     "name": "1"
+    },
+    {
+     "name": "2",
+     "textures": {
+      "Eye_D": "Eye_Seq_D"
+     }
+    }
+   ]
+  },
+  "R2T1LucyMd10011": {
+   "states": [
+    {
+     "name": "1"
+    },
+    {
+     "name": "2",
+     "textures": {
+      "Down_D": "DownSeq_D",
+      "Down_FTM": "DownSeq_FTM",
+      "Down_N": "DownSeq_N",
+      "Down_RGID": "DownSeq_RGID",
+      "Eye_D": "EyeSeq_D"
+     }
+    }
+   ]
+  },
+  "R2T1QingxiaoMd10011": {
+   "states": [
+    {
+     "name": "1"
+    },
+    {
+     "name": "Seq01",
+     "json": "Seq01",
+     "folder": "Seq"
+    },
+    {
+     "name": "Seq02",
+     "json": "Seq02",
+     "folder": "Seq"
+    },
+    {
+     "name": "Seq04",
+     "json": "Seq04",
+     "folder": "Seq"
+    }
+   ]
+  },
+  "R2T1JiyanMd10011": {
+   "states": [
+    {
+     "name": "1",
+     "damage": {
+      "Up_D": "Up_Seq_D"
+     }
+    }
+   ]
+  },
+  "R2T1AimisiMd10011": {
+   "states": [
+    {
+     "name": "Look 1"
+    },
+    {
+     "name": "Look 2",
+     "materials": {
+      "Up01": "Up02",
+      "Down01": "Down02",
+      "Fx01": "Fx03"
+     }
+    },
+    {
+     "name": "Look 3",
+     "materials": {
+      "Up01": "Up02",
+      "Down01": "Down02",
+      "Fx01": "Fx02"
+     }
+    }
+   ]
+  }
+ }
+}

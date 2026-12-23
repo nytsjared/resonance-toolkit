@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "models": {
+  "R2T1ZanniMd10011": {
+   "Up3": {
+    "Eye_D": "Eye_D_2"
+   }
+  },
+  "R2T1ZanniMd20011": {
+   "Up3": {
+    "Eye_D": "Eye_D_2"
+   }
+  }
+ }
+}

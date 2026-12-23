@@ -1,0 +1,482 @@
+{
+ "eye_width": 0.0333,
+ "head_bone": "Bip001Head",
+ "translucent": {
+  "material": "WW_CharTranslucent",
+  "ramp": "Client/Content/Aki/Character/Weapon/Prop/ComonProp/P1Yl01/Model/T_P1Yl01_Skin",
+  "ramp_node": "Ramp Texture",
+  "surface_node": "Surface",
+  "colour_node": "Colour",
+  "effects_node": "Effects",
+  "surface": {
+   "NormalStrength": -50.0
+  },
+  "colour": {
+   "ToonColorIntensity": 0.3,
+   "OpacityIntensity": 0.1,
+   "E_Rim_RimColor": [
+    1.0,
+    0.878741,
+    0.712981,
+    1.0
+   ]
+  }
+ },
+ "bead": {
+  "mesh": "Client/Content/Aki/Character/Weapon/Prop/ComonProp/P1Yl01/Model/P1Yl01_01",
+  "weld": 1e-06,
+  "above_skin": 0.00272,
+  "scale": [
+   0.6,
+   0.4,
+   0.3
+  ],
+  "rotation": {
+   "right": [
+    [
+     -0.98021,
+     0.04247,
+     -0.19337
+    ],
+    [
+     0.19736,
+     0.13249,
+     -0.97134
+    ],
+    [
+     -0.01564,
+     -0.99027,
+     -0.13825
+    ]
+   ],
+   "left": [
+    [
+     -0.98205,
+     -0.0464,
+     0.18281
+    ],
+    [
+     -0.18778,
+     0.14988,
+     -0.97071
+    ],
+    [
+     0.01764,
+     -0.98762,
+     -0.1559
+    ]
+   ]
+  },
+  "ring": {
+   "material": "WW_OutlineFlat",
+   "colour_node": "Outline Colour",
+   "colour": [
+    0.651,
+    0.644,
+    0.7,
+    1.0
+   ]
+  },
+  "outline": {
+   "group": "GN_Outlines",
+   "values": {
+    "Color Attribute": "COL0",
+    "UV0 Attr": "UV0",
+    "UV1 Attr": "UV1",
+    "UV2 Attr": "UV2",
+    "UV3 Attr": "UV3",
+    "UnitScale": 0.01,
+    "Mesh Axis Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "OutlineClipWidth": 0.1,
+    "OutlineHoldDistance": 2.5,
+    "UseVertexGreen_OutlineWidth": true,
+    "VertexGMinWidthFactor": 0.0,
+    "UseOutlineMax": false,
+    "UseCurvature": true,
+    "CurvatureStrength": 0.2,
+    "CurvatureMin": 0.0,
+    "CurvatureMax": 1.0,
+    "UseVertexColorB_InnerOutline": true,
+    "InnerOutlineMulti": 0.0,
+    "InnerOutlineOffset": 0.5
+   },
+   "needs_colour": [
+    "UseVertexGreen_OutlineWidth",
+    "UseCurvature",
+    "UseVertexColorB_InnerOutline"
+   ]
+  },
+  "swell": {
+   "group": "GN_OutlineNoiseSwell",
+   "noise": "Client/Content/Aki/Effect/Texture/Tile/T_Tile_015",
+   "values": {
+    "UseSwell": true,
+    "WPONoise_UVTiling": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "WPONoise_UVTiling_A": 0.0,
+    "WPO_Strength": 0.043
+   }
+  }
+ },
+ "lid": {
+  "mesh": "Client/Content/Aki/Effect/Mesh/Common/Mod_PlaneEye_40001",
+  "uv": "UV0",
+  "u": 0.585,
+  "v": -0.13,
+  "lift": 0.1355,
+  "above_skin": 0.000105,
+  "mesh_scale": [
+   0.0002,
+   0.0002,
+   0.0003
+  ],
+  "pivot": [
+   0.0,
+   50.0,
+   0.0
+  ],
+  "inward_shift_right": 0.00073,
+  "axes": {
+   "right": {
+    "X": [
+     -0.222,
+     -0.968,
+     -0.113
+    ],
+    "Y": [
+     0.975,
+     -0.224,
+     0.007
+    ],
+    "Z": [
+     0.032,
+     0.109,
+     -0.994
+    ]
+   },
+   "left": {
+    "X": [
+     0.364,
+     -0.93,
+     -0.044
+    ],
+    "Y": [
+     0.93,
+     0.365,
+     -0.035
+    ],
+    "Z": [
+     -0.049,
+     0.028,
+     -0.998
+    ]
+   }
+  },
+  "material": "WW_ES_Master",
+  "group": "NG_ES_Master",
+  "off_groups": {
+   "NG_ES_SceneDepthFade": "UseDepthFade",
+   "NG_ES_MeshSelect": "UseMeshSelect"
+  },
+  "images": {
+   "Image Base": [
+    "Client/Content/Aki/Effect/Sequence/Texture/Wenli/T_Wenli_350049",
+    "EXTEND"
+   ],
+   "Image Mask": [
+    "Client/Content/Aki/Effect/Texture/Mask/T_Mask_160002",
+    "REPEAT"
+   ],
+   "Image Noise": [
+    "Client/Content/Aki/Effect/Texture/Normal/T_Normal_30002",
+    "REPEAT"
+   ]
+  },
+  "values": {
+   "UVSwitch": 0.0,
+   "bScreenUV": 0.0,
+   "Rotation": 0.0,
+   "UVParam": [
+    1.0,
+    1.0,
+    0.3
+   ],
+   "UVParam A": 0.1,
+   "Offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "DynOffset": 0.0,
+   "bClamp": 0.0,
+   "ClampTime": 0.0,
+   "PreAdd": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PostAdd": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "UseNoise": true,
+   "Noise_Offset": 0.0,
+   "Noise_Strength": 0.1,
+   "Dyn Noise Mul": 1.0,
+   "Base_UVSwitch G": 0.0,
+   "Base_bScreenUV": 0.0,
+   "Base_Rotation": 0.04,
+   "Base_UV": [
+    1.2,
+    1.0,
+    0.0
+   ],
+   "Base_UV A": 0.0,
+   "Base_UV_Offset": [
+    -0.171429,
+    -0.419048,
+    0.0
+   ],
+   "Base_bClamp": 1.0,
+   "Base_NoiseStrength": 1.0,
+   "Base_bClampAfterNoise": 0.0,
+   "Dyn Base Offset": 1.0,
+   "Mask_UVSwitch G": 0.0,
+   "Mask_bScreenUV": 0.0,
+   "Mask_Rotation": 0.0,
+   "Mask_UV": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "Mask_UV A": 0.0,
+   "Mask_UV_Offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Mask_bClamp": 0.0,
+   "Mask_NoiseStrength": 0.0,
+   "UseSecondTex": false,
+   "UseMaskTex": true,
+   "UseDissolve": false,
+   "Additive": false,
+   "Base_EmissiveSwitch": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Base_EmissiveSwitch A": 0.0,
+   "Base_bUseChannelAsEmissive": 1.0,
+   "Base_Refine": [
+    1.0,
+    1.0,
+    0.2
+   ],
+   "Base_Refine A": 0.5,
+   "Base_Emissive_Add": 0.0,
+   "Base_ColorTint": [
+    1.0,
+    0.789391,
+    0.691441,
+    1.0
+   ],
+   "Base_AlphaSwitch": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Base_AlphaSwitch A": 1.0,
+   "Base_Alpha_Multiply": 3.0,
+   "Mask_AlphaSwitch": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "Mask_AlphaSwitch A": 0.0,
+   "Mask_Invert": 0.0,
+   "Mask_Alpha_Multiply": 1.0,
+   "ParticleColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ParticleColor A": 0.8,
+   "LightColorStrength": 0.1,
+   "Opacity_bVertexAlphaToMask": 0.0,
+   "ScreenFadeFrom": 12.0,
+   "ScreenFadeDistance": 30.0,
+   "Unit Scale": 0.01,
+   "UseUVInputs": true,
+   "UseAddMix": false,
+   "NoScreenFade": false,
+   "Opacity Cap": 1.0,
+   "UseRim": false,
+   "UseAlphaTest": false,
+   "UseSubUV": false,
+   "UseSpriteEdgeMask": false,
+   "UseDepthDither": false,
+   "UseVertexFog": false,
+   "UseNormalMap": false,
+   "UseChromatic": false,
+   "UseViewAngleFade": false,
+   "UseCenterFade": false,
+   "UseLayerCount": false,
+   "UseClampY": false,
+   "UseAllUV": false,
+   "UseAdvancedScreenPosition": false,
+   "UseNoiseR": false,
+   "UseColorFloor": false,
+   "UseAddedEdgeColor": false,
+   "Refraction": 0.0
+  }
+ },
+ "cheek": {
+  "path": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.00018,
+    -0.00234,
+    0.00117
+   ],
+   [
+    0.00035,
+    -0.00469,
+    0.00205
+   ],
+   [
+    0.00053,
+    -0.00703,
+    0.00252
+   ],
+   [
+    0.0007,
+    -0.00937,
+    0.00247
+   ],
+   [
+    0.00088,
+    -0.01172,
+    0.00228
+   ],
+   [
+    0.00105,
+    -0.01406,
+    0.00114
+   ],
+   [
+    0.00123,
+    -0.01641,
+    -0.00059
+   ],
+   [
+    0.00078,
+    -0.01865,
+    -0.00134
+   ],
+   [
+    -0.00013,
+    -0.02082,
+    -0.00022
+   ],
+   [
+    -0.00104,
+    -0.02298,
+    0.00099
+   ],
+   [
+    -0.00194,
+    -0.02515,
+    0.00147
+   ],
+   [
+    -0.00285,
+    -0.02732,
+    0.00166
+   ],
+   [
+    -0.00376,
+    -0.02949,
+    0.00114
+   ],
+   [
+    -0.00467,
+    -0.03166,
+    -0.0024
+   ],
+   [
+    -0.00626,
+    -0.03331,
+    0.00188
+   ],
+   [
+    -0.00809,
+    -0.03479,
+    0.00213
+   ],
+   [
+    -0.00991,
+    -0.03628,
+    0.00091
+   ],
+   [
+    -0.01173,
+    -0.03776,
+    -0.00082
+   ],
+   [
+    -0.01356,
+    -0.03924,
+    -0.00262
+   ],
+   [
+    -0.01538,
+    -0.04072,
+    -0.00465
+   ],
+   [
+    -0.01723,
+    -0.04217,
+    -0.00392
+   ]
+  ],
+  "path_columns": [
+   "out",
+   "up",
+   "forward"
+  ],
+  "end_fraction": 0.86,
+  "tail_bend": 0.5,
+  "extension_points": 4,
+  "points": 24,
+  "control_points": 9,
+  "drawn_control_points": 12,
+  "stroke_samples": 60,
+  "stroke_steady": 5,
+  "curve_points": 96,
+  "smoothing": 6,
+  "end_taper": 0.003,
+  "above_skin": 0.001,
+  "section": [
+   0.0045,
+   0.0043
+  ],
+  "width": 0.7,
+  "sides": 12,
+  "growth_frames": 63,
+  "reveal_softness": 0.1
+ }
+}

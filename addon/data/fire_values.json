@@ -1,0 +1,305 @@
+{
+ "R2T1LupaMd10011": {
+  "tail": {
+   "material": "WW_OldShader_Tail_Lupa",
+   "groups": {
+    "NG_FireHair": {
+     "DirectionalLightColor": [
+      0.5256832,
+      0.6037938,
+      1.1974175,
+      1.0
+     ],
+     "Day": 0.0,
+     "ShadowProcess": 0.5,
+     "ShadowWidth": 0.01,
+     "FinalEmissionStrength": 0.12,
+     "DissolveMaskStrength": 0.15,
+     "DissolveWidth": 0.6,
+     "TimeBiasAmount": 1.0,
+     "RandomAmount": 1.23,
+     "OverallOpacity": 1.0,
+     "BaseColorTint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ColorTopTint": [
+      3.8,
+      2.3021269,
+      2.0364299,
+      1.0
+     ],
+     "ColorMidTint": [
+      5.0,
+      0.0,
+      0.644121,
+      1.0
+     ],
+     "ColorTintStrengthInDark": [
+      4.0,
+      2.0,
+      0.5
+     ],
+     "ColorTintStrengthInDark A": 2.0,
+     "FinalColorControl": [
+      0.35,
+      0.55,
+      0.5
+     ],
+     "FinalColorControl A": 0.2,
+     "BlackEdgeColor_UP": [
+      0.479,
+      0.044547,
+      0.095233,
+      1.0
+     ],
+     "BlackEdgeColor_Button": [
+      0.03125,
+      0.002931,
+      0.006159,
+      1.0
+     ],
+     "BlackMaskControl": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "NoiseSparkColorAdd": [
+      50.0,
+      28.6879997,
+      0.0,
+      1.0
+     ],
+     "NoiseSparkColorAdd A": 0.519047,
+     "NoiseSparkColorMaskControl": [
+      0.95,
+      0.316667,
+      0.686111
+     ],
+     "NoiseSparkColorMaskControl A": -0.6,
+     "NoiseSparkTexSW": [
+      4.0,
+      3.0,
+      0.0
+     ],
+     "NoiseSparkTexSW A": -3.0,
+     "DissolveTexSW": [
+      3.8,
+      2.5,
+      0.0
+     ],
+     "DiffuseNoiseUVControl": [
+      -0.1,
+      0.2,
+      0.15
+     ],
+     "IDNoiseUVControl": [
+      0.4,
+      -0.6,
+      0.0
+     ],
+     "WPOTexSW": [
+      3.0,
+      2.5,
+      0.0
+     ],
+     "WPOTexSW A": -0.6,
+     "WPOTexOffset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "DissolveScrollU": 0.0,
+     "FlowSpeedScale": 1.0,
+     "FinalColorMul_Night": 0.8,
+     "Group_ColorMaskExtra": [
+      0.32,
+      0.32,
+      0.33
+     ],
+     "Group_ColorMaskExtra A": 0.33,
+     "Group_DissolveUVStrength": [
+      0.7,
+      0.8,
+      0.9
+     ],
+     "Group_DissolveUVStrength A": 0.7,
+     "Group_DissolveTexSpeed": [
+      -2.4000001,
+      -2.7,
+      -3.0
+     ],
+     "Group_DissolveTexSpeed A": -2.0,
+     "Group_DissolvePos": [
+      -0.27,
+      -0.27,
+      -0.27
+     ],
+     "Group_DissolvePos A": -0.27,
+     "Group_IDNoiseUVStrength": [
+      0.05,
+      0.08,
+      0.1
+     ],
+     "Group_IDNoiseUVStrength A": 0.05,
+     "Group_IDButtomNoiseStrength": [
+      0.3,
+      0.4,
+      0.75
+     ],
+     "Group_IDButtomNoiseStrength A": 0.3,
+     "Group_BlackColorRange": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "Group_BlackColorRange A": 2.5,
+     "Tail_ColorMaskExtra": 0.0,
+     "Tail_DissolveTexSWAndBlackContril": [
+      8.0,
+      1.5,
+      0.8
+     ],
+     "Tail_DissolveTexSWAndBlackContril A": 0.1,
+     "Tail_DissolveInnerRange": 0.2,
+     "Tail_DissolveOuterRange": 0.1,
+     "Tail_DissolveWidth": 0.05,
+     "Tail_DissolveOpacityAdd": -0.1,
+     "Tail_FresnelPos": 0.0,
+     "Tail_FresnelWidth": 0.35,
+     "TailBlackMaskRange": 1.0,
+     "UseFresnelFireCoreMask": true,
+     "RangeMaskType": 0.2,
+     "RangePos": 0.13,
+     "RangeWidth": 0.7,
+     "BlackRangePos": 1.0,
+     "BlackRangeWidth": -0.01,
+     "FireCore_FresnelPos": 0.55,
+     "FireCore_FresnelPos2": 0.15,
+     "FireCore_FresnelWidth": 0.3,
+     "BlackFresnelWidth": 0.7,
+     "FireCoreDissolveMaskStrength": 0.75,
+     "NoisePos": 0.25,
+     "NoiseWidth": 0.08,
+     "FireRimColor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "E_Dissolve_UseDissolve": true,
+     "E_Dissolve_Progress": 0.0,
+     "E_Dissolve_Smooth": 10.0,
+     "E_Dissolve_Emission": [
+      6.0,
+      0.664,
+      0.48,
+      1.0
+     ],
+     "E_Tex_ScaleAndOffset": [
+      1.0,
+      0.15,
+      0.12
+     ],
+     "E_Tex_ScaleAndOffset A": 0.0
+    }
+   },
+   "modifier": {
+    "GN_FireHairWPO": {
+     "UnitScale": 0.01,
+     "TimeBiasAmount": 1.0,
+     "RandomAmount": 1.23,
+     "FlowSpeedScale": 1.0,
+     "SineTangentWaveAmount": 0.2,
+     "Tail_SineWaveAmount": 4.0,
+     "WPOTexSW": [
+      3.0,
+      2.5,
+      0.0
+     ],
+     "WPOTexSW A": -0.6,
+     "WPOTexOffset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Group_NoiseDisplaceAmount": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "Group_NoiseDisplaceAmount A": 0.0,
+     "Group_SineWaveAmount": [
+      2.0,
+      6.5,
+      8.0
+     ],
+     "Group_SineWaveAmount A": 0.5,
+     "Group_ExpandAmount": [
+      3.0,
+      3.0,
+      5.0
+     ],
+     "Group_ExpandAmount A": 0.0
+    }
+   },
+   "modifier_from": [
+    "R2T1LupaMd10011_LOD0.001/GN_FireHairWPO_Tail",
+    "R2T1LupaMd10011_LOD0.002/GN_FireHairWPO_Tail"
+   ]
+  },
+  "distortion": {
+   "material": "WW_Distortion_Tail_FX_Lupa",
+   "groups": {
+    "NG_FireDistortion_UV": {
+     "Normal_UV": [
+      0.693511,
+      2.0,
+      0.0
+     ],
+     "Normal_UV A": -0.95,
+     "MaskTexSW1": [
+      7.0,
+      3.0,
+      0.0
+     ],
+     "MaskTexSW1 A": 1.0
+    },
+    "NG_FireDistortion": {
+     "Normal_Strength": 2.0,
+     "Distortion_Intensity": 0.015,
+     "MaskControl": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "HalfFOV": 34.6287308,
+     "ViewSizeX": 1680.0
+    }
+   },
+   "modifier": {
+    "GN_FireDistortionWPO": {
+     "UnitScale": 0.01,
+     "ExpandAmount": 40.0,
+     "NoiseDisplaceAmount": 5.0,
+     "SineWaveAmount": 10.0,
+     "WPOTexSW": [
+      2.0,
+      2.0,
+      0.0
+     ],
+     "WPOTexSW A": -0.219048
+    }
+   },
+   "modifier_from": [
+    "R2T1LupaMd10011_LOD0_Distortion/GN_FireDistortionWPO"
+   ],
+   "settings": {
+    "use_backface_culling": true,
+    "surface_render_method": "DITHERED"
+   }
+  }
+ }
+}

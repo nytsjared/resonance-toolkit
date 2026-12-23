@@ -1,0 +1,23 @@
+{
+ "_about": "Effects a character wears all the time that the game starts from animation clips only, so a plain import would miss them. Each row names the model (the .uemodel stem), one clip that starts them and the effect groups to take from it. Where each one sits is read from the export's timing file of that clip.",
+ "rows": [
+  {
+   "model": "R2T1MoneMd10011",
+   "clip": "Client/Content/Aki/Character/Role/FemaleMS/Mone/CommonAnim/UiAnim/Ui_Resonant_Loop",
+   "groups": [
+    "DA_Fx_Group_Leg_01",
+    "DA_Fx_Group_Leg_02"
+   ],
+   "about": "Mornye's legs: the flow and the sparkles inside the glass."
+  },
+  {
+   "model": "R2T1MoneMd20011",
+   "clip": "Client/Content/Aki/Character/Role/FemaleMS/Mone/R2T1MoneMd20011/CommonAnim/UiAnim/Stand1",
+   "groups": [
+    "DA_Fx_Group_Leg_4",
+    "DA_Fx_Group_Leg_5"
+   ],
+   "about": "Mornye's Plush Dream legs: the flow and the snowflakes inside the glass."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "R2T1LupaMd10011": {
+  "tail_axis": {
+   "Tail Axis A": "Bone_Tail002_M",
+   "Tail Axis B": "Bone_Tail008_M"
+  },
+  "e_tex": "Client/Content/Aki/Effect/Texture/Tile/T_Tile_30076",
+  "distortion": {
+   "flow_from_json": true
+  }
+ }
+}

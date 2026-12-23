@@ -1,0 +1,221 @@
+{
+ "folders": {
+  "Qianxiao": [
+   "Qianxia"
+  ],
+  "Rebeeca": [
+   "Rebecca"
+  ],
+  "JinxiMd02001": [
+   "Jinxi"
+  ],
+  "DarkNvzhu": [
+   "Nvzhu"
+  ],
+  "ThunderNanzhu": [
+   "Nanzhu"
+  ],
+  "Windnanzhu": [
+   "Nanzhu"
+  ],
+  "Jinxi": [
+   "EJinxiLongMd10011",
+   "EJinxiLongMd20011"
+  ],
+  "Calbrena": [
+   "ECalbrenaSnakeMd10011",
+   "ECalbrenaWingMd10011"
+  ]
+ },
+ "_doc_props": "folders: a prop model (its folder under Weapon/Prop/Role, the name controller_index.names_of gives it) served by its character's DA folder: the prop clips play these controllers on the prop (Jinxi's dragon fades, Calbrena's snake She_Atk_Burst_01..06 and wing controllers).",
+ "_doc_components": "components: blueprint -> the components whose related import takes the blueprint-component controllers (controller_index.component_reached): a Filter BodySpecifiedType Other with the component in OtherCases, or ExtraBody. Any other component keeps them out (not the character). Calbrena's wing OtherCase2: DA_Fx_Wing_Rim_02 (Other, OL_Eye) and DA_Fx_Wing_Loop_05 (ExtraBody, MI_Body).",
+ "components": {
+  "BP_Calbrena": [
+   "OtherCase2"
+  ],
+  "BP_MechaMd10011": [
+   "OtherCase1"
+  ]
+ },
+ "root_tokens": {
+  "WindZhu": [
+   "Nanzhu",
+   "Nvzhu"
+  ],
+  "DarkZhu": [
+   "Nanzhu",
+   "Nvzhu"
+  ],
+  "GuangZhu": [
+   "Nanzhu",
+   "Nvzhu"
+  ]
+ },
+ "named_in": {
+  "AimisiGD": {
+   "folder": "Aimisi",
+   "contains": "AimisiGD"
+  },
+  "XinyuehuShen": {
+   "folder": "Xinyuehu",
+   "contains": "ShenXin"
+  }
+ },
+ "_doc_extra": "`extra_files`: a character -> controllers outside `DA_Character` that belong to it (paths below `Effect/MaterialController`, no .json), read by `controller_index.for_model` for that character only (Buling's Stylized outline `_03` / `_04` sit in `Common/Shouji/Buling`; `_01` / `_02` of that folder are the victim flashes of Buling's bullets and stay out).",
+ "extra_files": {
+  "Buling": [
+   "Common/Shouji/Buling/DA_Fx_Shouji_Buling_03",
+   "Common/Shouji/Buling/DA_Fx_Shouji_Buling_04"
+  ]
+ },
+ "_doc_lord": "Monsters (controller_index._lord_for_model): a DA_Lord folder named as the model folder belongs to that model. `lord_folders` maps a DA_Lord folder not named as a model folder -> the model folders it serves; `lord_files` maps a DA_Lord root file (by stem) -> the model folders (found from the game's references, ConfigDB rows and group membership; only well-supported links are listed).",
+ "lord_folders": {
+  "MB1Mingzhongzhigui": [
+   "MB1MingzhongzhiguiMd00201"
+  ],
+  "MB1SuiZhe": [
+   "MB1SuiZheMd00501"
+  ],
+  "MB1Suiguang": [
+   "MB1SuiguangMd00501"
+  ],
+  "MB1Wuguanzhe": [
+   "MB1Wuguanzhe00601"
+  ],
+  "ML1Miuwu00501": [
+   "ML1MiuwuMd00501"
+  ],
+  "ML1Qishi": [
+   "ML1QishiMd00001"
+  ],
+  "MO1XiongFengMd00601": [
+   "MO1XiongFeng2Md00601"
+  ],
+  "NI_ML1HaiYaoMd00601": [
+   "ML1HaiYaoMd00601"
+  ]
+ },
+ "lord_files": {
+  "DA_Fx_Fuludelisi_Qiang_01": [
+   "MB1FuludelisiMd00411"
+  ],
+  "DA_Fx_Fuludelisi_Qiang_02": [
+   "MB1FuludelisiMd00411"
+  ],
+  "DA_Fx_Group_Zhenwuguanzhe_MBVs_Qieren": [
+   "MB1ZhenwuguanzheMd00601"
+  ],
+  "DA_Fx_JingNiao_An": [
+   "ME1JingNiaoMd00301",
+   "ME1JingNiaoMd00401"
+  ],
+  "DA_Fx_JingNiao_Bing": [
+   "ME1JingNiaoMd00301",
+   "ME1JingNiaoMd00401"
+  ],
+  "DA_Fx_JingNiao_Born": [
+   "ME1JingNiaoMd00301",
+   "ME1JingNiaoMd00401"
+  ],
+  "DA_Fx_JingNiao_Guang": [
+   "ME1JingNiaoMd00301",
+   "ME1JingNiaoMd00401"
+  ],
+  "DA_Fx_JingNiao_Huo": [
+   "ME1JingNiaoMd00301",
+   "ME1JingNiaoMd00401"
+  ],
+  "DA_Fx_Lord_Jingniaolei_Atk01_Shunyi": [
+   "ME1JingNiaoMd00301"
+  ],
+  "DA_Fx_Lord_Jingniaolei_Atk01_Shunyichuxian": [
+   "ME1JingNiaoMd00301"
+  ],
+  "DA_Fx_Lord_Jingniaolei_Atk07_Shanyin": [
+   "ME1JingNiaoMd00301"
+  ],
+  "DA_Fx_Lord_Jingniaolei_Atk07_Shanyin1": [
+   "ME1JingNiaoMd00301"
+  ],
+  "DA_Fx_Lord_Linren2_Group_40001": [
+   "ML1LinrenMd00301"
+  ],
+  "DA_Fx_Lord_Linren2_Group_40002": [
+   "ML1LinrenMd00311"
+  ],
+  "DA_Fx_Lord_Linren_Fenshen": [
+   "ML1LinrenMd00311"
+  ],
+  "DA_Fx_Lord_Linren_Shanxian_40001": [
+   "ML1LinrenMd00301"
+  ],
+  "DA_Fx_Lord_Linren_Shanxian_40003": [
+   "ML1LinrenMd00311"
+  ],
+  "DA_Fx_Lord_Linren_Shanxian_40004": [
+   "ML1LinrenMd00311"
+  ],
+  "DA_Fx_Lord_Linren_Shanxian_40005": [
+   "ML1LinrenMd00301"
+  ],
+  "DA_Fx_MO1AWukaka_Atk03_Faguang": [
+   "MO1AWukakaMd00601"
+  ],
+  "DA_Fx_MO1GAzizi_Atk03_Faguang": [
+   "MO1GAziziMd00501"
+  ],
+  "DA_Fx_MO1HKacaca_Atk03_Faguang": [
+   "MO1HKacacaMd00101"
+  ],
+  "DA_Fx_Shuimugu_Weakness": [
+   "ME1ShuimuguMd00601",
+   "MO1ShuimuguMd00601"
+  ],
+  "DA_Fx_Wuguanzhe_Atk09_Weapon": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_Atk09_Weapon_Red": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_Atk22": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_Group_Fly_40001": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_Weapon": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_Wing": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_WingDissolve": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Wuguanzhe_shanxian_40005": [
+   "MB1Wuguanzhe00601"
+  ],
+  "DA_Fx_Zhenwuguanzhe_MBVs_Qieren_01": [
+   "MB1ZhenwuguanzheMd00601"
+  ],
+  "DA_Fx_Zhenwuguanzhe_MBVs_Qieren_02": [
+   "MB1ZhenwuguanzheMd00601"
+  ]
+ },
+ "_doc_weapon": "weapon_folders: a folder below Effect/MaterialController/Weapon (as Type/Folder) -> the weapon folders (below Character/Weapon/Type) whose controllers it holds, where the folder is not named as the weapon's: the game spells some sword folders Sowrd, and Gun/R5Gun004 holds the one drawn controller of the whole 004 family beside one ice effect per weapon type.",
+ "weapon_folders": {
+  "Gun/R5Gun004": [
+   "R5Device004",
+   "R5Gun004",
+   "R5Knife004",
+   "R5Knuckles004",
+   "R5Sword004"
+  ],
+  "Sowrd/R5Sowrd502": [
+   "R5Sword502"
+  ],
+  "Sowrd/R5Sowrd504": [
+   "R5Sword504"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "routes": {
+  "ML1LinrenMd00201": {
+   "seen": "Corn",
+   "through": "Body",
+   "push": 0.9,
+   "gate": "body_id",
+   "gate_node": "AOMap",
+   "gate_uv": "UV0"
+  }
+ }
+}

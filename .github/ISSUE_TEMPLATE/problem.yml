@@ -1,0 +1,29 @@
+name: Report a problem
+description: Something does not work or looks wrong
+body:
+  - type: markdown
+    attributes:
+      value: Please don't upload game files (models, textures, animations). Pictures of the problem are welcome.
+  - type: input
+    id: version
+    attributes: {label: Resonance Toolkit version, placeholder: 1.0.0}
+    validations: {required: true}
+  - type: input
+    id: blender
+    attributes: {label: Blender version, placeholder: 5.3.0}
+    validations: {required: true}
+  - type: input
+    id: game
+    attributes: {label: Game version and platform, placeholder: "4.0, Steam"}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which character, which button, what you expected and what you got.
+    validations: {required: true}
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error text
+      description: Open the text WW_Errors in Blender's Text Editor and paste it here. Remove your user name from file paths if you like.
+      render: text

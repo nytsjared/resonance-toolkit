@@ -1,0 +1,348 @@
+{
+ "comment": "The compendium's two hologram frames as the hologram mode expects them: per node its type, label, group and settings, closure items and pairing, and the frame's inner links. Checked before the mode builds anything; values are not checked.",
+ "frames": {
+  "Hologram": {
+   "nodes": {
+    "Holo USE": {
+     "idname": "ShaderNodeValue",
+     "tree": null,
+     "label": "USE Hologram",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo Time": {
+     "idname": "GeometryNodeInputSceneTime",
+     "tree": null,
+     "label": "Holo Time",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo TC": {
+     "idname": "ShaderNodeTexCoord",
+     "tree": null,
+     "label": "Holo TC",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo E UV": {
+     "idname": "ShaderNodeVectorMath",
+     "tree": null,
+     "label": "Holo E UV",
+     "settings": {
+      "operation": "MULTIPLY"
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo E Off": {
+     "idname": "ShaderNodeVectorMath",
+     "tree": null,
+     "label": "Holo E Off",
+     "settings": {
+      "operation": "ADD"
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo E Tex": {
+     "idname": "ShaderNodeTexImage",
+     "tree": null,
+     "label": "Holo E Tex",
+     "settings": {
+      "interpolation": "Linear",
+      "extension": "REPEAT"
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo Geo": {
+     "idname": "ShaderNodeNewGeometry",
+     "tree": null,
+     "label": "Holo Geo",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo Apply": {
+     "idname": "ShaderNodeGroup",
+     "tree": "NG_HologramApply",
+     "label": "Holo Apply",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo RT3 In": {
+     "idname": "NodeClosureInput",
+     "tree": null,
+     "label": "Holo RT3 In",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": "Holo RT3 Out"
+    },
+    "Holo RT3 Out": {
+     "idname": "NodeClosureOutput",
+     "tree": null,
+     "label": "Holo RT3 Out",
+     "settings": {},
+     "in_items": [
+      [
+       "RGBA",
+       "Composite"
+      ]
+     ],
+     "out_items": [
+      [
+       "RGBA",
+       "Composite"
+      ]
+     ],
+     "pair": null
+    },
+    "Holo RT3": {
+     "idname": "ShaderNodeGroup",
+     "tree": "NG_HologramRT3",
+     "label": "Holo RT3",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo RT3 Clamp": {
+     "idname": "ShaderNodeMix",
+     "tree": null,
+     "label": "Holo RT3 Clamp",
+     "settings": {
+      "data_type": "RGBA",
+      "blend_type": "MULTIPLY",
+      "clamp_factor": true,
+      "clamp_result": true
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo Transp": {
+     "idname": "ShaderNodeBsdfTransparent",
+     "tree": null,
+     "label": "Holo Transp",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo Cut Mix": {
+     "idname": "ShaderNodeMixShader",
+     "tree": null,
+     "label": "Holo Cut Mix",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    }
+   },
+   "links": [
+    [
+     "Holo Apply",
+     "Opacity",
+     "Holo Cut Mix",
+     "Fac"
+    ],
+    [
+     "Holo E Off",
+     "Vector",
+     "Holo E Tex",
+     "Vector"
+    ],
+    [
+     "Holo E Tex",
+     "Alpha",
+     "Holo Apply",
+     "E_Tex_Color_A"
+    ],
+    [
+     "Holo E Tex",
+     "Color",
+     "Holo Apply",
+     "E_Tex_Color"
+    ],
+    [
+     "Holo E UV",
+     "Vector",
+     "Holo E Off",
+     "Vector"
+    ],
+    [
+     "Holo Geo",
+     "Normal",
+     "Holo Apply",
+     "Rim Normal"
+    ],
+    [
+     "Holo RT3",
+     "Composite",
+     "Holo RT3 Out",
+     "Item_0"
+    ],
+    [
+     "Holo RT3 In",
+     "Item_0",
+     "Holo RT3",
+     "Composite"
+    ],
+    [
+     "Holo TC",
+     "Window",
+     "Holo E UV",
+     "Vector"
+    ],
+    [
+     "Holo Time",
+     "Seconds",
+     "Holo Apply",
+     "Time"
+    ],
+    [
+     "Holo Transp",
+     "BSDF",
+     "Holo Cut Mix",
+     "Shader"
+    ],
+    [
+     "Holo USE",
+     "Value",
+     "Holo Apply",
+     "USE Hologram"
+    ],
+    [
+     "Holo USE",
+     "Value",
+     "Holo RT3",
+     "USE Hologram"
+    ]
+   ],
+   "order": [
+    "Holo USE",
+    "Holo Time",
+    "Holo TC",
+    "Holo E UV",
+    "Holo E Off",
+    "Holo E Tex",
+    "Holo Geo",
+    "Holo Apply",
+    "Holo RT3 In",
+    "Holo RT3 Out",
+    "Holo RT3",
+    "Holo RT3 Clamp",
+    "Holo Transp",
+    "Holo Cut Mix"
+   ]
+  },
+  "Hologram Outline": {
+   "nodes": {
+    "Holo OL TC": {
+     "idname": "ShaderNodeTexCoord",
+     "tree": null,
+     "label": "Holo OL TC",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo OL UV": {
+     "idname": "ShaderNodeVectorMath",
+     "tree": null,
+     "label": "Holo OL UV",
+     "settings": {
+      "operation": "MULTIPLY"
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo OL Off": {
+     "idname": "ShaderNodeVectorMath",
+     "tree": null,
+     "label": "Holo OL Off",
+     "settings": {
+      "operation": "ADD"
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo OL Tex": {
+     "idname": "ShaderNodeTexImage",
+     "tree": null,
+     "label": "Holo OL Tex",
+     "settings": {
+      "interpolation": "Linear",
+      "extension": "REPEAT"
+     },
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    },
+    "Holo Clip": {
+     "idname": "ShaderNodeGroup",
+     "tree": "NG_HologramClip",
+     "label": "Holo Clip",
+     "settings": {},
+     "in_items": [],
+     "out_items": [],
+     "pair": null
+    }
+   },
+   "links": [
+    [
+     "Holo OL Off",
+     "Vector",
+     "Holo OL Tex",
+     "Vector"
+    ],
+    [
+     "Holo OL TC",
+     "Object",
+     "Holo Clip",
+     "Object Position"
+    ],
+    [
+     "Holo OL TC",
+     "Window",
+     "Holo Clip",
+     "Window"
+    ],
+    [
+     "Holo OL TC",
+     "Window",
+     "Holo OL UV",
+     "Vector"
+    ],
+    [
+     "Holo OL UV",
+     "Vector",
+     "Holo OL Off",
+     "Vector"
+    ]
+   ],
+   "order": [
+    "Holo OL TC",
+    "Holo OL UV",
+    "Holo OL Off",
+    "Holo OL Tex",
+    "Holo Clip"
+   ]
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "_about": "Controllers whose state is switched on when a character is imported, because the game has them running whenever the character is on screen but the material itself holds the resting value. Each row names the model (the .uemodel stem) and the controller (its DataAsset name). Only names are listed: the values come from the user's export. The state is the one the State list offers, so picking it again in the panel takes it off and returns the plain material values exactly.",
+ "rows": [
+  {
+   "model": "R2T1MoneMd10011",
+   "controller": "DA_Fx_Mone_Cloth_Tuiguge_2",
+   "about": "Mornye's cloth spirals: the cloth material rests at a black Second tint, the controller sets it to the glowing tint."
+  },
+  {
+   "model": "R5Device004Md20001",
+   "controller": "DA_Fx_R5Gun004_Open",
+   "about": "The weapon drawn: its outline slot shows the translucent ice shell over the weapon in place of the outline."
+  },
+  {
+   "model": "R5Gun004Md20001",
+   "controller": "DA_Fx_R5Gun004_Open",
+   "about": "The weapon drawn: its outline slot shows the translucent ice shell over the weapon in place of the outline."
+  },
+  {
+   "model": "R5Knife004Md20001",
+   "controller": "DA_Fx_R5Gun004_Open",
+   "about": "The weapon drawn: its outline slot shows the translucent ice shell over the weapon in place of the outline."
+  },
+  {
+   "model": "R5Knuckles004Md20001_L",
+   "controller": "DA_Fx_R5Gun004_Open",
+   "about": "The weapon drawn: its outline slot shows the translucent ice shell over the weapon in place of the outline."
+  },
+  {
+   "model": "R5Knuckles004Md20001_R",
+   "controller": "DA_Fx_R5Gun004_Open",
+   "about": "The weapon drawn: its outline slot shows the translucent ice shell over the weapon in place of the outline."
+  },
+  {
+   "model": "R5Sword004Md20001",
+   "controller": "DA_Fx_R5Gun004_Open",
+   "about": "The weapon drawn: its outline slot shows the translucent ice shell over the weapon in place of the outline."
+  }
+ ]
+}

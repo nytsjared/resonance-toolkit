@@ -1,0 +1,1017 @@
+{
+ "types": {
+  "GhostOL_Kamola": {
+   "name": "Carlotta Afterimage",
+   "master": "M_Kamola_Ghost_OL",
+   "character": "Kamola",
+   "data_asset": null,
+   "notify_data_asset": "DA_Fx_Ghost_R2T1KamolaMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleMS/Kmola/CommonAnim",
+    "Character/Role/FemaleMS/Kmola/CommonAnim_RoleTower"
+   ],
+   "weapon_hints": [
+    "Gun",
+    "Pistol",
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": "R2T1KamolaMd10011_Hair2",
+   "body_asset": "R2T1KamolaMd10011_Body",
+   "anchor_tolerance_m": 0.02,
+   "sections": {
+    "Face": {
+     "component": "body",
+     "tris_lod3": 336,
+     "tris_lod0": 4586,
+     "layer_count": 3
+    },
+    "Up": {
+     "component": "body",
+     "tris_lod3": 2419,
+     "tris_lod0": 31110,
+     "layer_count": 2
+    },
+    "Down": {
+     "component": "body",
+     "tris_lod3": 1573,
+     "tris_lod0": 21802,
+     "layer_count": 2
+    },
+    "Eye": {
+     "component": "body",
+     "tris_lod3": 32,
+     "tris_lod0": 644,
+     "layer_count": 3
+    },
+    "Star": {
+     "component": "body",
+     "tris_lod3": 14,
+     "tris_lod0": 28,
+     "layer_count": 2
+    },
+    "Bangs": {
+     "component": "hair",
+     "tris_lod3": 1361,
+     "tris_lod0": 6984,
+     "layer_count": 3
+    },
+    "Hair": {
+     "component": "hair",
+     "tris_lod3": 1655,
+     "tris_lod0": 7739,
+     "layer_count": 2
+    }
+   },
+   "anchors_ue_cm": {
+    "R2T1KamolaMd10011_Body": [
+     -3.8146973e-06,
+     -7.4001617,
+     69.14388
+    ],
+    "R2T1KamolaMd10011_Hair2": [
+     0.0,
+     -18.671555,
+     100.60298
+    ],
+    "R2T1KamolaMd10011_Hair1": [
+     1.9073486e-06,
+     -18.728172,
+     100.55806
+    ],
+    "R2T1KamolaMd10011_Hair3": [
+     -0.13528252,
+     -12.461639,
+     107.616455
+    ]
+   }
+  },
+  "GhostNew_AdamSandevistan": {
+   "name": "Adam Smasher Sandevistan",
+   "master": "M_GhostNew",
+   "character": "Adam",
+   "data_asset": "DA_Fx_Ghost_ML1AdamSmasherMd00002",
+   "notify_data_asset": "DA_Fx_Ghost_ML1AdamSmasherMd00002",
+   "montage_dirs": [
+    "Character/Monster/Lord/ML1AdamSmasherMd00001/CommonAnim"
+   ],
+   "weapon_hints": [
+    "Weapon"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02
+  },
+  "GhostHolo_Aimisi": {
+   "name": "Aimisi Hologram Afterimage",
+   "master": "M_Character_EffectBase_Hologram",
+   "character": "Aimisi",
+   "data_asset": "DA_Fx_Ghost_R2T1AimisiMd10011_01",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1AimisiMd10011_01",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Aimisi/CommonAnim"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02
+  },
+  "GhostAbsorbed_Jingran": {
+   "name": "Jingran Absorbed Afterimage (reasoned)",
+   "master": "M_Character_Absorbed",
+   "character": "Jingran",
+   "data_asset": "DA_Fx_Ghost_R2T1JingranMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1JingranMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleM/Jingran/CommonAnim"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02
+  },
+  "GhostAbsorbed_Qiuyuan": {
+   "name": "Qiuyuan Absorbed Afterimage (reasoned)",
+   "master": "M_Character_Absorbed",
+   "character": "Qiuyuan",
+   "data_asset": "DA_Fx_Ghost_R2T1QiuyuanMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1QiuyuanMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleXL/Qiuyuan/CommonAnim"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1QiuyuanMd10011",
+    "DA_Fx_Ghost_R2T1Qiuyuan02Md10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1QiuyuanMd10011": {},
+    "DA_Fx_Ghost_R2T1Qiuyuan02Md10011": {}
+   }
+  },
+  "GhostAbsorbed_Fuludelisi": {
+   "name": "Fuludelisi Absorbed Afterimage (reasoned)",
+   "master": "M_Character_Absorbed",
+   "character": "Fuludelisi",
+   "data_asset": "DA_Fx_Ghost_MB1FuludelisiMd00411_2",
+   "notify_data_asset": "DA_Fx_Ghost_MB1FuludelisiMd00411_2",
+   "montage_dirs": [],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02
+  },
+  "GhostAbsorbed_MingShiHuaShen": {
+   "name": "MingShiHuaShen Absorbed Afterimage (reasoned)",
+   "master": "M_Character_Absorbed",
+   "character": "MingShiHuaShen",
+   "data_asset": "DA_Fx_Ghost_MingShiHuaShen_MBs05_Wp",
+   "notify_data_asset": "DA_Fx_Ghost_MingShiHuaShen_MBs05_Wp",
+   "montage_dirs": [],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "data_assets": [
+    "DA_Fx_Ghost_MingShiHuaShen_MBs05_Wp",
+    "DA_Fx_Ghost_MingShiHuaShen_MBs11_Body",
+    "DA_Fx_Ghost_MingShiHuaShen_MBs03_Wp"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_MingShiHuaShen_MBs05_Wp": {},
+    "DA_Fx_Ghost_MingShiHuaShen_MBs11_Body": {},
+    "DA_Fx_Ghost_MingShiHuaShen_MBs03_Wp": {}
+   }
+  },
+  "GhostAbsorbed_Adam": {
+   "name": "Adam Smasher Absorbed Afterimage (reasoned)",
+   "master": "M_Character_Absorbed",
+   "character": "Adam",
+   "data_asset": "DA_Fx_Ghost_ML1AdamSmasherMd00003",
+   "notify_data_asset": "DA_Fx_Ghost_ML1AdamSmasherMd00003",
+   "montage_dirs": [
+    "Character/Monster/Lord/ML1AdamSmasherMd00001/CommonAnim"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "moves": [
+    "Attack04",
+    "Attack01_Combo",
+    "Attack06",
+    "Attack09_Start"
+   ]
+  },
+  "AbsorbedClone_XiakongVision": {
+   "name": "Xiakong Vision Clones",
+   "master": "M_Character_Absorbed",
+   "family": "AbsorbedClone",
+   "character": "Xiakong",
+   "data_asset": null,
+   "notify_data_asset": "DA_Fx_Ghost_R2T1XiakongMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Xiakong/CommonAnim"
+   ],
+   "moves": [
+    "AM_Skill03_Rogue",
+    "AM_Skill04_Rogue",
+    "AM_Skill03",
+    "AM_Skill04"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02
+  },
+  "GhostNew_Aimisi": {
+   "name": "Aimisi Afterimage",
+   "master": "M_GhostNew",
+   "character": "Aimisi",
+   "data_asset": "DA_Fx_Ghost_R2T1Windnvzhu10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1Windnvzhu10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Aimisi/CommonAnim",
+    "Character/Role/FemaleM/Aimisi/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1Windnvzhu10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1Windnvzhu10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1Windnvzhu10011"
+  },
+  "GhostNew_Anke": {
+   "name": "Anke Afterimage",
+   "master": "M_GhostNew",
+   "character": "Anke",
+   "data_asset": "DA_Fx_Ghost_R2T1AnkeMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1AnkeMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleS/Anke/CommonAnim",
+    "Character/Role/FemaleS/Anke/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1AnkeMd10011",
+    "DA_Fx_Ghost_R2T1AnkeMd10012"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1AnkeMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Anke"
+    },
+    "DA_Fx_Ghost_R2T1AnkeMd10012": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Anke_02"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1AnkeMd10011"
+  },
+  "GhostNew_BaiLian": {
+   "name": "BaiLian Afterimage",
+   "master": "M_GhostNew",
+   "character": "BaiLian",
+   "data_asset": "DA_Fx_Ghost_R2T1BaiLianMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1BaiLianMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleXL/BaiLian/CommonAnim",
+    "Character/Role/FemaleXL/BaiLian/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1BaiLianMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1BaiLianMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1BaiLianMd10011"
+  },
+  "GhostNew_ChangLi": {
+   "name": "ChangLi Afterimage",
+   "master": "M_GhostNew",
+   "character": "ChangLi",
+   "data_asset": "DA_Fx_Ghost_R2T1ChangLiMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1ChangLiMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleXL/ChangLi/CommonAnim",
+    "Character/Role/FemaleXL/ChangLi/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1ChangLiMd10011",
+    "DA_Fx_Ghost_R2T1Changli_140001"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1ChangLiMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_ChangLi"
+    },
+    "DA_Fx_Ghost_R2T1Changli_140001": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Changli_140002"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1ChangLiMd10011"
+  },
+  "GhostNew_Chun": {
+   "name": "Chun Afterimage",
+   "master": "M_GhostNew",
+   "character": "Chun",
+   "data_asset": "DA_Fx_Ghost_R2T1ChunMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1ChunMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Chun/CommonAnim",
+    "Character/Role/FemaleM/Chun/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1ChunMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1ChunMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Chun"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1ChunMd10011"
+  },
+  "GhostNew_Jiabeilina": {
+   "name": "Jiabeilina Afterimage",
+   "master": "M_GhostNew",
+   "character": "Jiabeilina",
+   "data_asset": "DA_Fx_Ghost_R2T1Jiabeilina10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1Jiabeilina10011",
+   "montage_dirs": [
+    "Character/Role/FemaleXL/Jiabeilina/CommonAnim",
+    "Character/Role/FemaleXL/Jiabeilina/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1Jiabeilina10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1Jiabeilina10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1Jiabeilina10011"
+  },
+  "GhostNew_Jinxi": {
+   "name": "Jinxi Afterimage",
+   "master": "M_GhostNew",
+   "character": "Jinxi",
+   "data_asset": "DA_Fx_Ghost_R2T1JinxiMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1JinxiMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Jinxi/CommonAnim",
+    "Character/Role/FemaleM/Jinxi/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1JinxiMd10011",
+    "DA_Fx_Ghost_R2T1JinxiMd20011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1JinxiMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Jinxi"
+    },
+    "DA_Fx_Ghost_R2T1JinxiMd20011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_JinxiMd20011"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1JinxiMd10011"
+  },
+  "GhostNew_Jueyuan": {
+   "name": "Jueyuan Afterimage",
+   "master": "M_GhostNew",
+   "character": "Jueyuan",
+   "data_asset": "DA_Fx_Ghost_R2T1JueyuanMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1JueyuanMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleS/Jueyuan/CommonAnim",
+    "Character/Role/FemaleS/Jueyuan/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1JueyuanMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1JueyuanMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Jueyuan"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1JueyuanMd10011"
+  },
+  "GhostNew_LinNai": {
+   "name": "LinNai Afterimage",
+   "master": "M_GhostNew",
+   "character": "LinNai",
+   "data_asset": "DA_Fx_Ghost_R2T1JinxiMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1JinxiMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/LinNai/CommonAnim",
+    "Character/Role/FemaleM/LinNai/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1JinxiMd10011",
+    "DA_Fx_Ghost_R2T1Linnai_140001",
+    "DA_Fx_Ghost_R2T1Linnai_140002"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1JinxiMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Jinxi"
+    },
+    "DA_Fx_Ghost_R2T1Linnai_140001": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Linnai"
+    },
+    "DA_Fx_Ghost_R2T1Linnai_140002": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Linnai"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1JinxiMd10011"
+  },
+  "GhostNew_Lingyang": {
+   "name": "Lingyang Afterimage",
+   "master": "M_GhostNew",
+   "character": "Lingyang",
+   "data_asset": "DA_Fx_Ghost_R2T1LingyangMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1LingyangMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleS/Lingyang/CommonAnim",
+    "Character/Role/MaleS/Lingyang/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1LingyangMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1LingyangMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Baihu"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1LingyangMd10011"
+  },
+  "GhostNew_Luhesi": {
+   "name": "Luhesi Afterimage",
+   "master": "M_GhostNew",
+   "character": "Luhesi",
+   "data_asset": "DA_Fx_Ghost_R2T1LuhesiMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1LuhesiMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleXL/Luhesi/CommonAnim",
+    "Character/Role/MaleXL/Luhesi/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1LuhesiMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1LuhesiMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Luhesi"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1LuhesiMd10011"
+  },
+  "GhostNew_Luokeke": {
+   "name": "Luokeke Afterimage",
+   "master": "M_GhostNew",
+   "character": "Luokeke",
+   "data_asset": "DA_Fx_Ghost_R2T1LuokekeMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1LuokekeMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleS/Luokeke/CommonAnim",
+    "Character/Role/FemaleS/Luokeke/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1LuokekeMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1LuokekeMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Luokeke"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1LuokekeMd10011"
+  },
+  "GhostNew_Lupa": {
+   "name": "Lupa Afterimage",
+   "master": "M_GhostNew",
+   "character": "Lupa",
+   "data_asset": "DA_Fx_Ghost_R2T1Changli_140001",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1Changli_140001",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Lupa/CommonAnim",
+    "Character/Role/FemaleM/Lupa/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1Changli_140001",
+    "DA_Fx_Ghost_R2T1YangyangMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1Changli_140001": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Changli_140002"
+    },
+    "DA_Fx_Ghost_R2T1YangyangMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1Changli_140001"
+  },
+  "GhostNew_Maxiaofang": {
+   "name": "Maxiaofang Afterimage",
+   "master": "M_GhostNew",
+   "character": "Maxiaofang",
+   "data_asset": "DA_Fx_Ghost_R2T1MaxiaofangMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1MaxiaofangMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Maxiaofang/CommonAnim",
+    "Character/Role/FemaleM/Maxiaofang/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1MaxiaofangMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1MaxiaofangMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Maxiaofang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1MaxiaofangMd10011"
+  },
+  "GhostNew_Micai": {
+   "name": "Micai Afterimage",
+   "master": "M_GhostNew",
+   "character": "Micai",
+   "data_asset": "DA_Fx_Ghost_R2T1MicaiMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1MicaiMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Micai/CommonAnim",
+    "Character/Role/FemaleM/Micai/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1MicaiMd10011",
+    "DA_Fx_Ghost_R2T1MicaiMd80001"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1MicaiMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Micai"
+    },
+    "DA_Fx_Ghost_R2T1MicaiMd80001": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Micai_02"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1MicaiMd10011"
+  },
+  "GhostNew_Nanzhu": {
+   "name": "Nanzhu Afterimage",
+   "master": "M_GhostNew",
+   "character": "Nanzhu",
+   "data_asset": "DA_Fx_Ghost_R2T1PlayerMaleMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1PlayerMaleMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleM/Nanzhu/CommonAnim",
+    "Character/Role/MaleM/Nanzhu/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1PlayerMaleMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1PlayerMaleMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1PlayerMaleMd10011"
+  },
+  "GhostNew_Nvzhu": {
+   "name": "Nvzhu Afterimage",
+   "master": "M_GhostNew",
+   "character": "Nvzhu",
+   "data_asset": "DA_Fx_Ghost_R2T1PlayerFemaleMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1PlayerFemaleMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Nvzhu/CommonAnim",
+    "Character/Role/FemaleM/Nvzhu/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1PlayerFemaleMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1PlayerFemaleMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Nvzhu"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1PlayerFemaleMd10011"
+  },
+  "GhostNew_Qiushui": {
+   "name": "Qiushui Afterimage",
+   "master": "M_GhostNew",
+   "character": "Qiushui",
+   "data_asset": "DA_Fx_Ghost_R2T1QiushuiMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1QiushuiMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleXL/Qiushui/CommonAnim",
+    "Character/Role/MaleXL/Qiushui/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1QiushuiMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1QiushuiMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Qiushui"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1QiushuiMd10011"
+  },
+  "GhostNew_Sanhua": {
+   "name": "Sanhua Afterimage",
+   "master": "M_GhostNew",
+   "character": "Sanhua",
+   "data_asset": "DA_Fx_Ghost_R2T1SanhuaMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1SanhuaMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Sanhua/CommonAnim",
+    "Character/Role/FemaleM/Sanhua/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1SanhuaMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1SanhuaMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Sanhua"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1SanhuaMd10011"
+  },
+  "GhostNew_Taohua": {
+   "name": "Taohua Afterimage",
+   "master": "M_GhostNew",
+   "character": "Taohua",
+   "data_asset": "DA_Fx_Ghost_R2T1TaohuaMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1TaohuaMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Taohua/CommonAnim",
+    "Character/Role/FemaleM/Taohua/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1TaohuaMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1TaohuaMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Taohua"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1TaohuaMd10011"
+  },
+  "GhostNew_Xiangliyao": {
+   "name": "Xiangliyao Afterimage",
+   "master": "M_GhostNew",
+   "character": "Xiangliyao",
+   "data_asset": "DA_Fx_Ghost_R2T1XiangLiYaoMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1XiangLiYaoMd10011",
+   "montage_dirs": [
+    "Character/Role/MaleM/Xiangliyao/CommonAnim",
+    "Character/Role/MaleM/Xiangliyao/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1XiangLiYaoMd10011",
+    "DA_Fx_Ghost_R2T1XiangLiYaoMd10011_02"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1XiangLiYaoMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    },
+    "DA_Fx_Ghost_R2T1XiangLiYaoMd10011_02": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Xiangliyao"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1XiangLiYaoMd10011"
+  },
+  "GhostNew_Xinyuehu": {
+   "name": "Xinyuehu Afterimage",
+   "master": "M_GhostNew",
+   "character": "Xinyuehu",
+   "data_asset": "DA_Fx_Ghost_R2T1XinMD10011_Skill01",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1XinMD10011_Skill01",
+   "montage_dirs": [
+    "Character/Role/FemaleXL/Xinyuehu/CommonAnim",
+    "Character/Role/FemaleXL/Xinyuehu/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1XinMD10011_Skill01"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1XinMD10011_Skill01": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Xinyuehu_X08000_01"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1XinMD10011_Skill01"
+  },
+  "GhostNew_Yangyang": {
+   "name": "Yangyang Afterimage",
+   "master": "M_GhostNew",
+   "character": "Yangyang",
+   "data_asset": "DA_Fx_Ghost_R2T1YangyangMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1YangyangMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleM/Yangyang/CommonAnim",
+    "Character/Role/FemaleM/Yangyang/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1YangyangMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1YangyangMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Yangyang"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1YangyangMd10011"
+  },
+  "GhostNew_Youhu": {
+   "name": "Youhu Afterimage",
+   "master": "M_GhostNew",
+   "character": "Youhu",
+   "data_asset": "DA_Fx_Ghost_R2T1YouhuMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1YouhuMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleS/Youhu/CommonAnim",
+    "Character/Role/FemaleS/Youhu/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1YouhuMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1YouhuMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Youhu"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1YouhuMd10011"
+  },
+  "GhostNew_Zanni": {
+   "name": "Zanni Afterimage",
+   "master": "M_GhostNew",
+   "character": "Zanni",
+   "data_asset": "DA_Fx_Ghost_R2T1ZanniMd10011",
+   "notify_data_asset": "DA_Fx_Ghost_R2T1ZanniMd10011",
+   "montage_dirs": [
+    "Character/Role/FemaleXL/Zanni/CommonAnim",
+    "Character/Role/FemaleXL/Zanni/Abilities"
+   ],
+   "weapon_hints": [
+    "Weapon",
+    "WP"
+   ],
+   "hair_asset": null,
+   "body_asset": null,
+   "anchor_tolerance_m": 0.02,
+   "label": "JSON",
+   "data_assets": [
+    "DA_Fx_Ghost_R2T1ZanniMd10011"
+   ],
+   "presets": {
+    "DA_Fx_Ghost_R2T1ZanniMd10011": {
+     "label": "JSON",
+     "material_instance": "MI_Ghost_Jinxi"
+    }
+   },
+   "default_preset": "DA_Fx_Ghost_R2T1ZanniMd10011"
+  }
+ }
+}

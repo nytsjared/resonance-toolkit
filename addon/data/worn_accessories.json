@@ -1,0 +1,15 @@
+{
+ "_about": "Accessories that take the place of a part built into the character's own mesh. In the game the part is dissolved away while the accessory is worn. Each row names the accessory (its id in the export's accessory table) and the bone the replaced part hangs on; every point of the character's meshes held by that bone or one below it belongs to the part.",
+ "rows": [
+  {
+   "accessory": 80870008,
+   "bone": "Bone_Piao0111_M",
+   "about": "Mornye's Corner of the Star Sea: her own head ring."
+  },
+  {
+   "accessory": 80870005,
+   "bone": "Bone_Piao180_R",
+   "about": "Denia's Doll: the bear on her hip."
+  }
+ ]
+}

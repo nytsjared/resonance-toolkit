@@ -1,0 +1,58 @@
+{
+ "materials": {
+  "MI_R2T1KamolaMd10011Hair_2": "KmolaHair",
+  "MI_R2T1KamolaMd10011Bangs_2": "KmolaHair"
+ },
+ "images": {
+  "KmolaHair": "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_Kamola_Hair_Changing_15001.png"
+ },
+ "on_in_state": {
+  "MI_R2T1JingranMd10011Up": 2
+ },
+ "presets": {
+  "KmolaHair": {
+   "noise_uv": "UV3",
+   "sockets": {
+    "E_Dissolve_UseDissolve": true,
+    "E_Dissolve_Progress": 0.0,
+    "E_Dissolve_Smooth": 50.0,
+    "UV3DissolveNoiseScale": 1.0,
+    "UV3DissolveAlphaReverse": 0.0,
+    "UseRegionMask": false,
+    "E_Dissolve_Channel RGB": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "E_Dissolve_Channel A": 0.0,
+    "E_Dissolve_Emission": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "E_Dissolve_EmissionDark": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "DissolveDarkPower": 1.0,
+    "E_Dissolve_Multi": 100.0,
+    "E_Tex_ScaleAndOffset XY": [
+     1.0,
+     1.0,
+     0.0
+    ],
+    "E_Tex_ScaleAndOffset ZW": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E_Tex_Speed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

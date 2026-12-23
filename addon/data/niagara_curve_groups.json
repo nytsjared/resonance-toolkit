@@ -1,0 +1,1918 @@
+{
+ "groups": [
+  {
+   "systems": [
+    "NS_Fx_Lupa_R1s_Sp2_Baozha",
+    "NS_Fx_Lupa_R1s_Sp2_Bao"
+   ],
+   "emitter": "Kuosan02003",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Circle_30002",
+   "mesh_bounds": {
+    "min": [
+     -0.5864997863769531,
+     -0.3658537673950195,
+     -0.3658538055419922
+    ],
+    "max": [
+     -0.0008013567328453064,
+     0.3658537673950195,
+     0.3658537292480469
+    ],
+    "vertices": 329
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "lifetime_unverified": "the game shows a 0.417 s lifetime",
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set Decal -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_ThunderNanzhu_R1a_attack02_DG1",
+    "NS_Fx_ThunderNanzhu_R1a_attack02_DG3"
+   ],
+   "emitter": "Flash_Ground001",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Aogusita_Daoguang_24003",
+   "mesh_bounds": {
+    "min": [
+     -0.0037304663565009832,
+     -0.06792011857032776,
+     -0.022853964939713478
+    ],
+    "max": [
+     0.9962695240974426,
+     0.029994558542966843,
+     0.2832687795162201
+    ],
+    "vertices": 437
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "spawn_offset": 0.06655381619930267,
+   "camera_offset": 20.0,
+   "unverified_systems": [
+    "NS_Fx_ThunderNanzhu_R1a_attack02_DG3"
+   ],
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 0.8383074949169432,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     -0.4000000059604645,
+     0.0,
+     0.20000000298023224
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set VertexAnim -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_R1b_AttackBurst06_pro_01"
+   ],
+   "emitter": "NE_Fx_Base005",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Feixue_TreeGrowth_59001",
+   "mesh_bounds": {
+    "min": [
+     -8.166371,
+     -3.969981,
+     -1.257083
+    ],
+    "max": [
+     10.598795,
+     13.083884,
+     7.193433
+    ],
+    "vertices": 3438
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set TreeGrowth -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_R1b_AttackBurst06_pro_01"
+   ],
+   "emitter": "NE_Fx_Base006",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Feixue_bingzhu_59001",
+   "mesh_bounds": {
+    "min": [
+     -9.641348,
+     -4.651724,
+     -1.752342
+    ],
+    "max": [
+     13.849247,
+     9.8573,
+     4.299509
+    ],
+    "vertices": 3680
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set IceSpine -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Xinyuehu_R2s_Xuli01"
+   ],
+   "emitter": "Empty009",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Vertex_Xinyuehu_X050003_R2s",
+   "mesh_bounds": {
+    "min": [
+     -0.1631205,
+     -0.0287738,
+     -0.0609903
+    ],
+    "max": [
+     0.1726247,
+     0.0376501,
+     0.0899491
+    ],
+    "vertices": 1440
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Attribute",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": true
+   },
+   "migrated": "GN_Niagara Curve Set XuliR2s -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Xinyuehu_R3a03_JzTrail02"
+   ],
+   "emitter": "Empty004",
+   "group": "GN_Niagara",
+   "helper": "GN_NiagaraLUTIndex",
+   "curve_set": "JzTrail02",
+   "mesh": "Mod_Vertex_Xyh_360002_a03",
+   "mesh_bounds": {
+    "min": [
+     -0.0694836,
+     -0.0514896,
+     0.0
+    ],
+    "max": [
+     0.0694838,
+     0.0514896,
+     2.0
+    ],
+    "vertices": 5774
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time",
+    "curve_set": "Curve Set"
+   },
+   "scene_time": true,
+   "lifetime": 1.0
+  },
+  {
+   "systems": [
+    "NS_Fx_Changli_R1s01_Chongci"
+   ],
+   "emitter": "liang",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Shizipian_001",
+   "mesh_bounds": {
+    "min": [
+     -0.2695848345756531,
+     -0.04999999701976776,
+     -0.04999999701976776
+    ],
+    "max": [
+     0.2695848345756531,
+     0.04999999701976776,
+     0.04999999701976776
+    ],
+    "vertices": 8
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "burst_time": 0.0,
+   "lifetime": 0.25,
+   "master": "M_Effect",
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.12,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set ChongciLiang -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Changli_R1b01_01_Daoguang"
+   ],
+   "emitter": "caihongguang",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Circle_003",
+   "mesh_bounds": {
+    "min": [
+     -0.9566691517829895,
+     -0.9566691517829895,
+     -5.85790913313231e-17
+    ],
+    "max": [
+     0.9566691517829895,
+     0.9566691517829895,
+     5.85790913313231e-17
+    ],
+    "vertices": 80
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "burst_time": 0.75,
+   "lifetime": 0.5,
+   "master": "M_Effect",
+   "facing": {
+    "UseFacing": true,
+    "Use Camera Override": false,
+    "Mesh Orientation XYZ": [
+     0.41562697291374207,
+     0.5720614194869995,
+     -0.41562697291374207
+    ],
+    "Mesh Orientation W": -0.5720614194869995,
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Camera Offset": 0.0,
+    "Unit Scale": 0.01,
+    "UseCameraPosition": false
+   },
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Relative",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set DaoguangRing -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_ML1Linren_MLa_03_Xuli_Hand1",
+    "NS_Fx_ML1Linren_MLa_11_Xuli_Hand"
+   ],
+   "emitter": "NE_Fx_Normal001",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_yuan_10001",
+   "mesh_bounds": {
+    "min": [
+     -0.20171743631362915,
+     -0.2037917524576187,
+     -1.3979394530849731e-08
+    ],
+    "max": [
+     0.20171740651130676,
+     0.20379172265529633,
+     3.1857354088060674e-08
+    ],
+    "vertices": 92
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "burst_time": 0.0,
+   "lifetime": 0.800000011920929,
+   "master": "M_Distortion",
+   "facing": {
+    "UseFacing": true,
+    "Use Camera Override": false,
+    "Mesh Orientation XYZ": [
+     0.0,
+     -0.70710677,
+     0.0
+    ],
+    "Mesh Orientation W": 0.70710677,
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Camera Offset": 0.0,
+    "Unit Scale": 0.01,
+    "UseCameraPosition": false
+   },
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set LinrenXuli -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Taohua_R2s02_03Bao"
+   ],
+   "emitter": "NE_Fx_Normal",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_DilieCircle_001",
+   "mesh_bounds": {
+    "min": [
+     -1.0,
+     -1.0,
+     -6.123233601181349e-17
+    ],
+    "max": [
+     1.0,
+     1.0,
+     6.123233601181349e-17
+    ],
+    "vertices": 32
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "burst_time": 0.0,
+   "lifetime": 0.11999999731779099,
+   "master": "M_Distortion",
+   "facing": {
+    "UseFacing": true,
+    "Use Camera Override": false,
+    "Mesh Orientation XYZ": [
+     0.0,
+     -0.70710677,
+     0.0
+    ],
+    "Mesh Orientation W": 0.70710677,
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Camera Offset": 0.0,
+    "Unit Scale": 0.01,
+    "UseCameraPosition": false
+   },
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set TaohuaBao -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Buling_R1a03_Chong"
+   ],
+   "emitter": "Ci_01001",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Yangyang_Burst01_Weapon",
+   "mesh_bounds": {
+    "min": [
+     -0.634865,
+     0.016619,
+     -0.202332
+    ],
+    "max": [
+     0.650438,
+     3.652383,
+     0.266293
+    ],
+    "vertices": 352
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "spawn_offset": 0.0665,
+   "lifetime": 0.55,
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     2.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Attribute",
+    "Orientation": "Off",
+    "Position": "Absolute",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "table_rows": {
+    "ww_lut_pos": {
+     "rows": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       2.0424554347991943,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       4.043194770812988,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       6.003069877624512,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       7.922915458679199,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       9.803548812866211,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       11.645771026611328,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       13.450366973876953,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       15.218104362487793,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       16.949737548828125,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       18.6460018157959,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       20.307621002197266,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       21.935302734375,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       23.529739379882812,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       25.091609954833984,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       26.621580123901367,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       28.120302200317383,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       29.58841323852539,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       31.026538848876953,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       32.4352912902832,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       33.815269470214844,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       35.16706466674805,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       36.491249084472656,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       37.78838348388672,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       39.05902862548828,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.3037223815918,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       41.52299118041992,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       42.71735763549805,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       43.887332916259766,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       45.033409118652344,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       46.15607452392578,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       47.25581359863281,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       48.333091735839844,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       49.388362884521484,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       50.42208480834961,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       51.4346923828125,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       52.42661666870117,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       53.39828109741211,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       54.350101470947266,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       55.28247833251953,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       56.19581604003906,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       57.09049606323242,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       57.96690368652344,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       58.825408935546875,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       59.6663818359375,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       60.49018096923828,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       61.297149658203125,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       62.08763885498047,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       62.86198043823242,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       63.62051010131836,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       64.36354064941406,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       65.09140014648438,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       65.80439758300781,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       66.50282287597656,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       67.1869888305664,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       67.857177734375,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       68.51368713378906,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       69.15677642822266,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       69.78673553466797,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       70.4038314819336,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       71.00831604003906,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       71.6004638671875,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       72.18051147460938,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       72.74871063232422,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       73.30530548095703,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       73.85053253173828,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       74.3846206665039,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       74.90780639648438,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       75.42030334472656,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       75.92233276367188,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       76.41410827636719,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       76.89583587646484,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       77.36772918701172,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       77.82998657226562,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       78.28279876708984,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       78.72636413574219,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       79.1608657836914,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       79.58649444580078,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       80.00343322753906,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       80.41185760498047,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       80.81193542480469,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       81.20384216308594,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       81.5877456665039,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       81.96380615234375,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       82.33219146728516,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       82.69304656982422,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       83.0465316772461,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       83.3927993774414,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       83.73199462890625,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       84.06426239013672,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       84.38973999023438,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       84.70857238769531,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       85.0208969116211,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       85.32683563232422,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       85.62652587890625,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       85.92009735107422,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       86.20767211914062,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       86.4893798828125,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       86.76532745361328,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       87.03563690185547,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       87.30043029785156,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       87.559814453125,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       87.81389617919922,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       88.06279754638672,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       88.30660247802734,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       88.54544067382812,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       88.7793960571289,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       89.0085678100586,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       89.23306274414062,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       89.45297241210938,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       89.66838836669922,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       89.87940979003906,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       90.08612060546875,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       90.28860473632812,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       90.48695373535156,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       90.68125915527344,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       90.87158966064453,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       91.05802917480469,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       91.24066925048828,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       91.41957092285156,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       91.5948257446289,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       91.76649475097656,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       91.93466186523438,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       92.09939575195312,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       92.26075744628906,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       92.41883087158203,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       92.57366943359375,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       92.72534942626953,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       92.87393188476562,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "migrated": "GN_Niagara Curve Set BulingChong -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Aogusita_R1a_03_Zadi"
+   ],
+   "emitter": "lightning01001",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Lightning_20000",
+   "mesh_bounds": {
+    "min": [
+     -0.092692,
+     -0.193454,
+     -0.032613
+    ],
+    "max": [
+     0.193546,
+     0.187841,
+     0.05289
+    ],
+    "vertices": 34
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "spawn_offset": 0.0166667,
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set AogusitaLightning -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Aogusita_R1a_Stand_Zadi"
+   ],
+   "emitter": "lightning01001",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Lightning_20000",
+   "mesh_bounds": {
+    "min": [
+     -0.092692,
+     -0.193454,
+     -0.032613
+    ],
+    "max": [
+     0.193546,
+     0.187841,
+     0.05289
+    ],
+    "vertices": 34
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "spawn_offset": 0.0166667,
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "GN_Niagara Curve Set AogusitaLightning -> GN_NiagaraTable"
+  },
+  {
+   "systems": [
+    "NS_Fx_Lupa_R1s_Sp2_Baozha",
+    "NS_Fx_Lupa_R1s_Sp2_Bao"
+   ],
+   "emitter": "Daoguang_Liuguang003",
+   "group": "GN_NiagaraTable",
+   "helper": "GN_CT_Channel",
+   "mesh": "Mod_Circle_50003",
+   "mesh_bounds": {
+    "min": [
+     -0.6248919677734375,
+     -0.6256005859375,
+     -4.37113749285345e-08
+    ],
+    "max": [
+     0.6248920059204102,
+     0.6256005477905273,
+     4.371143859316362e-08
+    ],
+    "vertices": 306
+   },
+   "inputs": {
+    "age": "Normalized Age",
+    "lifetime": "Lifetime",
+    "scene_time": "UseSceneTimeAge",
+    "spawn_time": "Spawn Time"
+   },
+   "scene_time": true,
+   "burst_time": 0.0,
+   "lifetime": 0.65,
+   "lifetime_unverified": "the game shows a 0.417 s lifetime",
+   "master": "M_SimpleEffect_Fog_MP",
+   "facing": {
+    "UseFacing": true,
+    "Use Camera Override": false,
+    "Mesh Orientation XYZ": [
+     0.0,
+     0.7071068,
+     0.0
+    ],
+    "Mesh Orientation W": -0.7071068,
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Camera Offset": 0.0,
+    "Unit Scale": 0.01,
+    "UseCameraPosition": false
+   },
+   "table_inputs": {
+    "Particle Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write Particle Color": true,
+    "Color Scale": 1.0,
+    "DP0": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP0": true,
+    "DP1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Write DP1": true,
+    "DP2": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Write DP2": false,
+    "Scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Life Gate": true,
+    "Scale Mode": "Transform",
+    "Orientation": "Off",
+    "Position": "Off",
+    "Pivot Offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Unit Scale": 0.01,
+    "Write Orientation": false
+   },
+   "migrated": "written directly for GN_NiagaraTable"
+  }
+ ]
+}
