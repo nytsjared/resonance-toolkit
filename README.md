@@ -57,7 +57,7 @@ Open an [issue](https://github.com/nytsjared/resonance-toolkit/issues). Say whic
 
 ## Use of AI
 
-Most of the programming in this project was done by Claude, an AI model by Anthropic, under the direction of JaredNyts, who made the decisions and checked the results in Blender against the game.
+Most of the programming in this project was done by Claude, an AI model by Anthropic, under my direction. I made the decisions and checked the results in Blender against the game.
 
 ## Credits
 
