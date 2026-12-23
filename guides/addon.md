@@ -24,7 +24,7 @@ New here? Do [From game to first render](start.md) first. It takes you to a fini
 
 ## 1. What you need
 
-- **Windows and Blender 5.3.** Other Blender versions are not supported. Rendering uses EEVEE, not Cycles.
+- **Windows and Blender 5.3.** Other Blender versions are not supported. Use EEVEE for rendering. Cycles support is limited: some of the add-on's features don't work there.
 - **[UEFormat 0.10.0](https://github.com/h4lfheart/UEFormat/releases/tag/v10)**, a free Blender extension by h4lfheart. The add-on does not run without it.
 - **[Resonance Toolkit: Studio](https://github.com/nytsjared/resonance-toolkit-studio/releases)** and an installed copy of the game.
 - **A graphics card that Blender 5.3 supports.** 8 GB of graphics memory is comfortable. With 4 GB, use simple scenes or render smaller pictures.
@@ -215,7 +215,7 @@ A single block is removed with the X on its row.
 
 ## 14. Known limits
 
-- Only Blender 5.3, Windows and EEVEE.
+- Only Blender 5.3 and Windows. Made for EEVEE; Cycles support is limited.
 - Some effects are not finished and appear in magenta. **Scene ▸ Placeholders ▸ Hide** hides them.
 - Game clips do not play on the generated rig.
 - The first time you pick a buff, it takes a while.

@@ -165,7 +165,7 @@ After rendering, a few finishing steps run by themselves. You find them in the P
 
 ## 10. Limits
 
-- The shader works only in **EEVEE** and Blender 5.3.
+- The shader is made for **EEVEE** and Blender 5.3. Cycles support is limited.
 - Some effects have no finished look yet and show in magenta.
 - See-through effects get no rim.
 - The bangs' shadow on the face shows only through the camera, not in the free viewport.

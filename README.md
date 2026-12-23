@@ -23,7 +23,7 @@ It is a fan project. It is not affiliated with or endorsed by Kuro Games.
 
 | | |
 |---|---|
-| Blender | **5.3**, with EEVEE. Other versions are not supported |
+| Blender | **5.3**, with EEVEE. Cycles support is limited |
 | System | Windows 10 or 11, 16 GB of memory, a graphics card with 8 GB of memory is comfortable |
 | Game | an installed copy of Wuthering Waves |
 | Export app | [Resonance Toolkit: Studio](https://github.com/nytsjared/resonance-toolkit-studio) |
