@@ -38,6 +38,8 @@ New here? Do [From game to first render](start.md) first. It takes you to a fini
 
 The shader files are inside the add-on. You don't open or choose them.
 
+**Want Blender to tell you about new versions?** Then skip step 2 and install from the [update address](#install-from-the-update-address) instead.
+
 **The first time**, the Import panel shows a **Get Started** box. Press **Choose Export Folder** and pick the Studio's `Exports` folder. The box disappears when everything is set.
 
 ![The Import panel with the Get Started box](images/B-1.png)
@@ -207,11 +209,26 @@ A single block is removed with the X on its row.
 
 ## 13. Update, move and share files
 
-- **New add-on version:** install the new zip over the old one and restart Blender. Your settings and model library stay.
+- **New add-on version:** install the new zip over the old one and restart Blender. Your settings and model library stay. If you use the update address, press **Update** beside the add-on in Get Extensions.
 - **Older scenes** keep their old shaders until you open them and press **Scene ▸ Refresh Materials**. It keeps your own changes.
 - **After a game update:** export your characters again, and also **Essentials ▸ Shader assets and tables**.
 - **You moved the export folder:** choose it again in Edit ▸ Preferences ▸ Add-ons ▸ Resonance Toolkit ▸ **Choose Export Folder**.
 - **Rendering on another computer:** use File ▸ External Data ▸ **Pack Resources** and save. The file then holds its textures and renders without the add-on.
+
+### Install from the update address
+
+With this, Blender can look for new versions by itself.
+
+1. Open Edit ▸ Preferences ▸ Get Extensions ▸ **Repositories**, press **+** and choose **Add Remote Repository**.
+2. Paste this address, tick **Check for Updates on Startup** and confirm. Blender may ask you to allow online access.
+
+   ```
+   https://github.com/nytsjared/resonance-toolkit/releases/latest/download/index.json
+   ```
+
+3. Search for **Resonance Toolkit** in Get Extensions and press **Install**.
+
+Use the zip or the update address, not both. If you already installed the zip, uninstall it first. Blender keeps separate settings for the two, so choose your export folder again and set up the model library again if you use it.
 
 ## 14. Known limits
 
