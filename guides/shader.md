@@ -29,6 +29,8 @@ Three things decide the result:
 
 So if a picture feels wrong, change the light direction first, then the colours, and the material last.
 
+![A finished character, rendered with the shader](images/R1.png)
+
 ## 2. The light direction
 
 **Look ▸ Light** holds the main light. It is an empty object called `Light Direction`, not a Blender lamp. Only its rotation matters. Moving it does nothing.

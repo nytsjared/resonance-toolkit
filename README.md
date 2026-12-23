@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Resonance Toolkit icon"></p>
+<p align="center"><img src="docs/thumbnail.png" alt="Resonance Toolkit: the same character as a grey wireframe and with the finished shader"></p>
 
 # Resonance Toolkit
 

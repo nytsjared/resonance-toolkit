@@ -56,6 +56,8 @@ You need:
 2. Turn the view until you like it, then press **Ctrl+Alt+Numpad 0** to move the camera there.
 3. Press **F12** to render. Save the picture with **Image ▸ Save As**.
 
+![A finished character, rendered in Blender](images/R1.png)
+
 ## If something fails
 
 - **In the Studio:** see [Troubleshooting](https://github.com/nytsjared/resonance-toolkit-studio/blob/main/GUIDE.md#troubleshooting) in its guide.
