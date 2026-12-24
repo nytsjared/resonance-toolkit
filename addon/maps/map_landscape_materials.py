@@ -131,11 +131,10 @@ def _layer_picture(ctx, values, array, slice_number, srgb_default):
     package = values.textures.get(array)
     if not package:
         return None
-    entry = scene_materials._texture_entry(ctx.manifest, package) or {}
-    files = entry.get("layer_files") or []
+    files = scene_materials.layer_files(ctx.manifest, ctx.export_root, package)
     if not 0 <= slice_number < len(files):
         return None
-    path = ctx.export_root / files[slice_number]
+    path = files[slice_number]
     if not path.is_file():
         return None
     meta = scene_materials._sidecar(path)

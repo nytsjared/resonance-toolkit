@@ -9829,6 +9829,20 @@
     "BaseNormalTextureVTSwitch": false,
     "Use LOD1": false
    },
+   "color_defaults": {
+    "EmissiveColor_Day": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "EmissiveColor_Night": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
    "images": {
     "BaseDiffTexture": "BaseDiffTexture",
     "BaseMaskTexture": "BaseMaskTexture",
@@ -9867,6 +9881,12 @@
     "renames": {
      "EmissiveColor_Day": "Day Value",
      "EmissiveColor_Night": "Night Value"
+    },
+    "derived": {
+     "Emissive Day Night": {
+      "Day Value": "EmissionDayColor",
+      "Night Value": "EmissionColor"
+     }
     },
     "fixed_inputs": {
      "Parallax UV": {

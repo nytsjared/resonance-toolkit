@@ -11,7 +11,8 @@
   no sunlit haze even when the far wall or a window is in the sun. Here a few points along the camera's central view,
   up to the first surface it meets, each look toward the sun; the share that is blocked is the value. A one-sided
   surface seen from its back lets the sun through, as in the shadows. Written with the camera height, when it changes
-  by more than `SHADE_STEP`, after the camera or the sun moves and before each frame.
+  by more than `SHADE_STEP`, after the camera or the sun moves, before each frame, and once at the end of a map
+  import, when the whole map is shown.
 * The fog's hour values are written with the sky's (`map_time`); after a write the scene, the sky world and the 3D
   views are told to draw again, so the viewport shows the new fog.
 """
@@ -118,6 +119,17 @@ def write_camera_shade(scene, depsgraph):
         return False
     scene[CAMERA_SHADE] = float(shade)
     scene.update_tag()
+    return True
+
+
+def update_camera_shade(scene):
+    """Work the camera shade out again on the scene as it is shown now, for when surfaces were added or shown without the
+    camera or the sun moving (the end of a map import). True when it was written."""
+    layer = bpy.context.view_layer if bpy.context.scene == scene else scene.view_layers[0]
+    layer.update()
+    if not write_camera_shade(scene, layer.depsgraph):
+        return False
+    refresh(scene)
     return True
 
 

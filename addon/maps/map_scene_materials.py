@@ -5,13 +5,14 @@
   of the master at the top of its chain (two masters share a name); a master without a row, or whose template the
   world .blend lacks, keeps the flat stand-in (`WW_MapUndecoded`), counted per master in the report.
 * Values: the master's own defaults under the chain (the child wins); a switch the chain leaves out takes the row's
-  `switch_defaults`. Each value goes, by name (or the row's `map.renames`), to every free input of that name on the
-  row's `map.nodes`; the inputs start from their group's defaults.
+  `switch_defaults`, a colour neither the chain nor the master holds its `color_defaults`. Each value goes, by name (or
+  the row's `map.renames`), to every free input of that name on the row's `map.nodes`; the inputs start from their
+  group's defaults.
 * Pictures: the row's `images` {image node: texture parameter}, from the user's export, in the colour space each
   file's sidecar gives, channel packed, repeating. With the row's array switch on, the `<parameter>Array` texture's
-  layers are joined into one atlas (layer 0 top left, row by row, ceil(sqrt(N)) columns), kept in the add-on's user
-  folder, and the grid goes on the array node. A picture that is not in the export leaves the group's own value
-  (its node unlinked) and is reported.
+  layers (listed in the manifest, else the files beside the package) are joined into one atlas (layer 0 top left, row
+  by row, ceil(sqrt(N)) columns), kept in the add-on's user folder, and the grid goes on the array node. A picture that
+  is not in the export leaves the group's own value (its node unlinked) and is reported.
 * Picture size (`ww_map_picture_size`, 512 / 1024 / 2048): Blender keeps 8-bit pictures uncompressed on the GPU. A
   picture the game stores as DXT1 or DXT5 loads from its `.dds` when the export has one (kept compressed, full
   size); any other larger than the size loads from a smaller copy (normal maps half the size), and an atlas's layers
@@ -98,7 +99,9 @@
   the object), one per distinct set (`ctx.material_meshes`).
 """
 
+import glob
 import math
+import re
 import traceback
 import zlib
 from pathlib import Path
@@ -192,6 +195,7 @@ def template_of(row, values):
     return row.get("template")
 
 
+LAYER_FILE = re.compile(r"_LAYER(\d+)(_max\d+)?\.png$")      # what follows a texture array's name in its layers' files
 _OPAQUE = {}        # (picture, probe size) -> its lowest alpha (None: unreadable); cleared by `prepare`
 
 
@@ -288,6 +292,26 @@ def _texture_entry(manifest, package):
         if json_read.clean_texture_path(entry.get("package") or "") == package:
             return entry
     return None
+
+
+def layer_files(manifest, export_root, package):
+    """The files of a texture array's layers, in order: those the manifest lists, else the ones beside the package (an
+    export at full size lists no textures). A set with a layer missing is not used; none found gives []."""
+    listed = (_texture_entry(manifest, package) or {}).get("layer_files")
+    if listed:
+        return [Path(export_root) / name for name in listed]
+    stem = Path(export_root) / json_read.clean_texture_path(package)
+    found = {}
+    for path in stem.parent.glob(glob.escape(stem.name) + "_LAYER*.png"):
+        match = LAYER_FILE.match(path.name[len(stem.name):])
+        if match:
+            found.setdefault(match[2] or "", {})[int(match[1])] = path
+    count = max((max(layers) + 1 for layers in found.values()), default=0)
+    whole = {size: layers for size, layers in found.items() if len(layers) == count}
+    if not whole:
+        return []
+    layers = whole.get("_max2048") or whole.get("") or next(iter(whole.values()))    # as for a single picture
+    return [layers[n] for n in range(count)]
 
 
 def picture_size(scene=None):
@@ -466,8 +490,7 @@ def grid(count):
 def atlas(manifest, export_root, package, default_srgb, layer_limit=None):
     """(image, layer count) of a texture array: its layers in one picture, each no larger than `layer_limit`;
     (None, 0) when its layers are not all in the export or differ in size."""
-    entry = _texture_entry(manifest, package) or {}
-    files = [Path(export_root) / f for f in entry.get("layer_files") or ()]
+    files = layer_files(manifest, export_root, package)
     if not files or not all(f.is_file() for f in files):
         return None, 0
     leaf = json_read.clean_texture_path(package).rsplit("/", 1)[-1]
@@ -505,7 +528,7 @@ def values_of(package, export_root, row):
     master = json_read.master_defaults(SimpleNamespace(parents=chain)) or {}
     return SimpleNamespace(
         scalars=dict(master.get("scalars", {}), **parsed["scalars"]),
-        colors=dict(master.get("colors", {}), **parsed["colors"]),
+        colors=dict(row.get("color_defaults") or {}, **dict(master.get("colors", {}), **parsed["colors"])),
         switches=dict(row.get("switch_defaults") or {}, **parsed["switches"]),
         textures=dict(master.get("textures", {}), **parsed["textures"]),
         own_scalars=frozenset(parsed["scalars"]),

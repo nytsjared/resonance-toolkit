@@ -14,7 +14,7 @@ import bpy
 from ..core import json_read
 from ..core import report as report_module
 from . import (map_animated, map_area, map_chunks, map_cloud_layer, map_display, map_environment, map_files,
-               map_foliage, map_grass,
+               map_fog, map_foliage, map_grass,
                map_instancing, map_interior, map_landscape, map_lean_cleanup, map_lights, map_lods, map_manifest,
                map_effects, map_light_prints, map_materials, map_meshes, map_occluder, map_placeholders, map_reflection_boxes, map_report,
                map_grading, map_scene_effects, map_scene_materials, map_space, map_states, map_time,
@@ -338,10 +338,11 @@ def run_steps(path, scene=None, world_blend=None, context=None, export_root=None
     scene.collection.children.link(ctx.collection)
     hidden = hide_while_building(scene, ctx.collection) if steps.stepping() else ()
     try:
-        return (yield from _run_rest(ctx, scene, manifest, world, views, no_sky, export_root, context, on_step,
-                                     start))
+        result = yield from _run_rest(ctx, scene, manifest, world, views, no_sky, export_root, context, on_step, start)
     finally:
         show_again(hidden)
+    map_fog.update_camera_shade(scene)      # the time of day was set while the map was hidden: no wall stopped the sun
+    return result
 
 
 def _run_rest(ctx, scene, manifest, world, views, no_sky, export_root, context, on_step, start):
