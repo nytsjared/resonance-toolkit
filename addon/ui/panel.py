@@ -370,11 +370,18 @@ class WW_PT_rig(CharacterPanel, bpy.types.Panel):
     @classmethod
     def poll(cls, context):
         armature = character(context)
-        return armature is not None and skeleton.imported_of(armature) is armature
+        return armature is not None and (skeleton.imported_of(armature) is armature
+                                         or skeleton.is_refused(armature))
 
     def draw(self, context):
         armature = self.armature(context)
         layout = self.layout
+        if skeleton.is_refused(armature):
+            column = layout.column(align=True)
+            column.enabled = False
+            column.label(text="No rig for this model:", icon="INFO")
+            column.label(text="it has no human body", icon="BLANK1")
+            return
         name = skeleton.character_of(armature)
         generated = rig_generate.existing(name)
         built = metarig.existing(name)

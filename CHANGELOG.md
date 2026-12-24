@@ -11,6 +11,9 @@
 - **Map panel:** the list updates by itself after an export, and it says what to do when it is empty. A folder in **File** gets a clear message.
 - **Import Effects:** clips with many particle effects import much faster, and the progress bar keeps moving.
 - **Physics panel:** it now says when the export has no physics files, instead of hiding.
+- **Rig:** posing both sides together works now (X-Axis Mirror and Paste Flipped). Before, the other arm or leg moved the opposite way. This needs a new rig: press **Remove Rig**, then **Generate Rig**. Poses that you keyed on the right side of an old rig don't fit the new one.
+- **Rig for monsters and NPCs:** **Generate Rig** now also works on monsters and NPCs with a human body, such as Satoris. For the others, the Rig panel says that they can't have one.
+- **Monsters:** Satoris' face is no longer red.
 - **Attack effects:** effects that the game keeps in the tables of a game mode or of a character's second form are found too.
 
 ## 1.0.0

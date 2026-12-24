@@ -13,7 +13,7 @@ The chains, as the skeletons have them rather than as the names suggest:
     Bip001{S}UpArmTwist  .1 .2      child of Bip001{S}UpperArm    3 bones on both
     Bip001{S}ForeTwist   .1 [.2]    child of Bip001{S}Forearm     2, or 3 when detected
     Bip001{S}ThighTwist  .1 [.2]    child of Bip001{S}Thigh       2, or 3 when detected
-    Bip001_{S}_CalfTwist             child of Bip001_{S}_Calf      always alone
+    Bip001_{S}_CalfTwist             child of Bip001_{S}_Calf      always alone on a character
 
 Index `i` runs from 0 at the chain root, which is the end nearest the joint above -- the
 shoulder for the upper arm, the hip for the thigh. That is where the influence is highest,
@@ -31,6 +31,9 @@ UPPER_ARM_STEM = "Bip001%sUpArmTwist"
 FOREARM_STEM = "Bip001%sForeTwist"
 THIGH_STEM = "Bip001%sThighTwist"
 CALF_TWIST = "Bip001_%s_CalfTwist"
+CALF_STEM = "Bip001%sCalfTwist"
+# A few monsters and NPCs spell every stem with underscores, `Bip001_L_ForeTwist`; `links` reads both.
+JOINED, UNDERSCORED = "Bip001%s", "Bip001_%s_"
 
 # What each chain follows. All of these are bones on the **imported armature**:
 # these are relationships inside the game skeleton, not anything the rig owns.
@@ -59,8 +62,15 @@ CALF_TARGET = "Bip001%sFoot"
 # The forearm is symmetric, so which end index 0 sits at does not matter here.
 FOREARM_INFLUENCE = {2: (0.33, 0.33), 3: (0.25, 0.50, 0.25)}
 
+# A model with none of the characters' body types: a monster. Two bones share the hand's whole turn (so on 10 of the
+# 13 monsters measured on their own clips; the other three are as the characters), a single one takes all of it.
+FOREARM_NO_BODY = {**FOREARM_INFLUENCE, 1: (1.00,), 2: (0.50, 0.50)}
+
 # One bone, one number.
 CALF_INFLUENCE = 0.50
+# The calf bones that only monsters have (`Bip001LCalfTwist`, and a second one on some) take the foot's whole turn
+# between them.
+CALF_MONSTER = {1: (1.00,), 2: (0.50, 0.50)}
 
 # The upper arm's scale factor, per body type, the median over sampled animations. ⚠ This
 # one is **fitted, not exact**: the shape is exact (3:2:1 every time) but the scale wanders
@@ -74,6 +84,10 @@ UPPER_ARM_K = {
 # The thigh is exact, and FemaleMS is the one body type that differs.
 THIGH_K = 1.00
 THIGH_K_BY_BODY = {"FemaleMS": 0.70}
+
+# A model with none of these body types (a monster) uses this: the median over 12 monsters, which spread from 0.75
+# to 1.38. Their thighs and calves are as the characters'.
+UPPER_ARM_DEFAULT = 0.91
 
 # Body types where the calf ratio is **provisional**: none of the sampled animations
 # moved the ankle more than about ±20 degrees, so the samples contradict each other, even
@@ -90,14 +104,17 @@ MIX_MODE = "REPLACE"
 
 
 def links(armature, stem, side):
-    """A twist chain, root first. `Foo`, `Foo1`, `Foo2`, ... while they exist."""
-    found = []
-    for index in range(0, 8):
-        name = (stem % side) + ("" if index == 0 else str(index))
-        if name not in armature.data.bones:
-            break
-        found.append(name)
-    return found
+    """A twist chain, root first. `Foo`, `Foo1`, `Foo2`, ... while they exist, in either spelling of the stem."""
+    for spelled in (stem, stem.replace(JOINED, UNDERSCORED)):
+        found = []
+        for index in range(0, 8):
+            name = (spelled % side) + ("" if index == 0 else str(index))
+            if name not in armature.data.bones:
+                break
+            found.append(name)
+        if found:
+            return found
+    return []
 
 
 # ⚠ Blender clamps a Copy Rotation's influence to 0-1, and the upper-arm k for MaleS is
@@ -151,13 +168,13 @@ def chains(armature, body_type, report=None):
             scale = UPPER_ARM_K.get(body_type)
             if scale is None:
                 missing_k = body_type
-                scale = 1.0
+                scale = UPPER_ARM_DEFAULT
             out.append(("upper arm %s" % side, upper, UPPER_ARM_TARGET % side,
                         tapered(len(upper), scale)))
 
         fore = links(armature, FOREARM_STEM, side)
         if fore:
-            influence = FOREARM_INFLUENCE.get(len(fore))
+            influence = (FOREARM_INFLUENCE if body_type else FOREARM_NO_BODY).get(len(fore))
             if influence is None:
                 if report is not None:
                     report.warn("rig", "the %s forearm has %d twist bone(s), which the twist table has "
@@ -173,10 +190,10 @@ def chains(armature, body_type, report=None):
             out.append(("thigh %s" % side, thigh, THIGH_TARGET % side,
                         tapered(len(thigh), scale)))
 
-        calf = CALF_TWIST % side
-        if calf in armature.data.bones:
-            out.append(("calf %s" % side, [calf], CALF_TARGET % side,
-                        flat(1, (CALF_INFLUENCE,))))
+        calf = links(armature, CALF_STEM, side)
+        if calf:
+            shares = (CALF_INFLUENCE,) if calf == [CALF_TWIST % side] else CALF_MONSTER.get(len(calf), ())
+            out.append(("calf %s" % side, calf, CALF_TARGET % side, flat(len(calf), shares)))
 
     over = UPPER_ARM_K.get(body_type)
     if over is not None and over > MAX_INFLUENCE and report is not None:
@@ -186,9 +203,9 @@ def chains(armature, body_type, report=None):
                            % (body_type, over, 100.0 * (over - MAX_INFLUENCE) / over))
 
     if missing_k is not None and report is not None:
-        report.warn("rig", "there is no upper-arm k for body type %r, so 1.00 was used and "
+        report.warn("rig", "there is no upper-arm k for body type %r, so %.2f was used and "
                            "the upper-arm twist will be off by however far that is"
-                           % missing_k)
+                           % (missing_k, UPPER_ARM_DEFAULT))
     return out
 
 

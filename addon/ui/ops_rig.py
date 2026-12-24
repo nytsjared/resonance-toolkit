@@ -20,7 +20,7 @@ class WW_OT_build_metarig(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         # A WW armature is in the file and no metarig exists for it yet.
-        found = skeleton.chosen()
+        found = skeleton.chosen_for_rig()
         if len(found) != 1:
             return False
         return metarig.existing(skeleton.character_of(found[0])) is None
@@ -63,9 +63,9 @@ class WW_OT_generate_rig(bpy.types.Operator):
     def poll(cls, context):
         # No rig has been generated for the character yet. The metarig is built first when
         # there is none (Build Metarig is not on the panel).
-        found = skeleton.chosen()
+        found = skeleton.chosen_for_rig()
         if len(found) != 1:
-            cls.poll_message_set("Select the character, or any part of one")
+            cls.poll_message_set("Select a character, or a monster or NPC with a human body")
             return False
         if rig_generate.existing(skeleton.character_of(found[0])) is not None:
             cls.poll_message_set("The rig is already generated")
@@ -175,7 +175,7 @@ class WW_OT_remove_rig(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        found = skeleton.chosen()
+        found = skeleton.chosen_for_rig()
         if len(found) != 1:
             return False
         character = skeleton.character_of(found[0])
@@ -186,7 +186,7 @@ class WW_OT_remove_rig(bpy.types.Operator):
         return context.window_manager.invoke_confirm(self, event)
 
     def execute(self, context):
-        found = skeleton.chosen()
+        found = skeleton.chosen_for_rig()
         armature = found[0] if len(found) == 1 else None
         lines, problem = rig_remove.run(armature, skeleton.character_of(armature))
         if problem:
@@ -358,11 +358,11 @@ class WW_OT_toggle_chain_bind(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        found = skeleton.chosen()
+        found = skeleton.chosen_for_rig()
         return len(found) == 1 and bool(modes.constraints(found[0], (modes.CHAIN_GROUP,)))
 
     def execute(self, context):
-        armature = skeleton.chosen()[0]
+        armature = skeleton.chosen_for_rig()[0]
         live = not modes.chain_bind_live(armature)
         run_report = report.Report()
         modes.set_chain_bind(armature, live, run_report)

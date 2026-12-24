@@ -90,6 +90,8 @@ A normal Blender **Sun does not change the main light**. Use the Light section i
 3. For the face, open the **Face** panel. **Setup Face Panel** adds sliders. **Expression** picks a ready expression from the game.
 4. Let hair and cloth settle: **Physics** panel ▸ **Bake Physics**, with **Still**.
 
+**Monsters and NPCs** can have a rig too, when they have a human body: two arms, two legs, standing upright. Satoris and Scar are examples, and most NPCs. Select the model and press **Generate Rig**. For a model that walks on four legs, the Rig panel says that it can't have one. The face sliders are only for characters.
+
 **If hair cuts into the body**, raise **Margin** in **Bake Physics**, or open **Physics ▸ Collider ▸ Show Collider** and edit the body shape that the hair collides with. It is never rendered.
 
 ![A character with its generated rig, and the Rig and Face panels](images/B-4.png)

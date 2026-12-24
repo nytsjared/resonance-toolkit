@@ -18,8 +18,9 @@ The resolution keeps what the binding layer actually needs and gives up what it 
 
 The damage is narrow: only the feet, the pelvis and the neck are affected, because
 everywhere else the game already points a bone at the next joint. (`align_rolls` adds its
-own offsets on the spine and the shoulders.) The binding layer has to carry the difference;
-`rest_offsets` below hands it the numbers.
+own offsets on the spine and the shoulders, and `mirror_rolls` turns the right arm, hand and
+leg by half a turn.) The binding layer has to carry the difference; `rest_offsets` below
+hands it the numbers.
 """
 
 import math
@@ -79,11 +80,12 @@ AXIS_BONES = ("upper_arm.L", "upper_arm.R", "thigh.L", "thigh.R")
 # every one of her fingers is under 3.3 degrees, and her middle finger reads -Z from noise
 # where the other four read +Z.
 #
-# On every body type checked, every finger that bends readably bends about **+Z in its
-# own frame**, on both hands, thumb included. So it is stated, exactly as
-# the nearly straight knee's bend plane is stated above.
+# On every body type checked, every finger that bends readably bends about **+Z in the game
+# bone's own frame**, on both hands, thumb included. So it is stated, exactly as
+# the nearly straight knee's bend plane is stated above. `mirror_rolls` turns the right hand's
+# bones by half a turn, so there the same curl is about -Z.
 FINGER_AXIS = "primary_rotation_axis"
-FINGER_AXIS_VALUE = "Z"
+FINGER_AXIS_VALUE = {"L": "Z", "R": "-Z"}
 # Toes -- **not** one value. The export rolls toe bones differently per
 # character and per foot: Xin's bend about X (a curl about Z only moves her tips sideways),
 # Younuo's about Z with her left and right feet opposite. So each toe's axis is read off its
@@ -184,7 +186,7 @@ def set_finger_axes(metarig, report=None):
         if params is None or not hasattr(params, FINGER_AXIS):
             continue
         try:
-            setattr(params, FINGER_AXIS, toes.get(name, FINGER_AXIS_VALUE))
+            setattr(params, FINGER_AXIS, toes.get(name) or FINGER_AXIS_VALUE[name[-1]])
         except TypeError:
             # The enum does not carry this value -- Rigify changed. Say so; do not
             # quietly leave the finger on `automatic` and let it curl backwards.
@@ -198,11 +200,12 @@ def set_finger_axes(metarig, report=None):
                                "infer the curl from the rest bend and a straight finger "
                                "will curl the wrong way: %s"
                                % (FINGER_AXIS, len(refused),
-                                  ", ".join("%s (%r)" % (n, toes.get(n, FINGER_AXIS_VALUE)) for n in refused)))
+                                  ", ".join("%s (%r)" % (n, toes.get(n) or FINGER_AXIS_VALUE[n[-1]]) for n in refused)))
         elif done:
             fingers = [n for n in done if n not in toes]
-            report.note("%s = %r on %d finger root(s), %d toe root(s) on their own axis"
-                        % (FINGER_AXIS, FINGER_AXIS_VALUE, len(fingers), len(done) - len(fingers)))
+            report.note("%s = %s on the left and %s on the right, %d finger root(s); %d toe root(s) on their own axis"
+                        % (FINGER_AXIS, FINGER_AXIS_VALUE["L"], FINGER_AXIS_VALUE["R"], len(fingers),
+                           len(done) - len(fingers)))
     return done
 
 
@@ -283,8 +286,8 @@ def align_rolls(metarig, report=None):
     connecting the chains) and a baked inverse carries 171 degrees no differently from 0.1.
 
     Deliberately confined to the spine and the shoulders -- the two places the game's roll
-    is visibly wrong for Rigify. The limbs and fingers match the game exactly, and rolling
-    them would throw that away for nothing.
+    is visibly wrong for Rigify. The limbs and fingers keep the game's roll, but for the half
+    turn `mirror_rolls` gives the right side.
     """
     from mathutils import Vector
 
@@ -309,8 +312,96 @@ def align_rolls(metarig, report=None):
     return rolled
 
 
+def mirror_rolls(metarig, report=None):
+    """Turn each right arm, hand, finger, leg and toe bone that rests half a turn away from its left one's mirror
+    image. Returns the names of the bones that carry the turn.
+
+    The game rolls its right limbs like its left ones instead of mirroring them. Blender's X-Axis Mirror and Paste
+    Flipped expect a mirrored roll: without it the other arm moves the opposite way. The turn is exactly half a turn,
+    so a bone is either the game's rest or the game's rest turned round, and running this twice changes nothing.
+    """
+    from mathutils import Vector
+    from . import metarig as metarig_module
+
+    previous = bpy.context.view_layer.objects.active
+    bpy.context.view_layer.objects.active = metarig
+    bpy.ops.object.mode_set(mode="EDIT")
+    turned = []
+    for chain in CHAINS + tuple(metarig_module.toe_chains(metarig)):
+        for name in chain:
+            left = metarig.data.edit_bones.get(name[:-1] + "L") if name.endswith(".R") else None
+            right = metarig.data.edit_bones.get(name)
+            if left is None or right is None:
+                continue
+            if right.z_axis.dot(Vector((-left.z_axis.x, left.z_axis.y, left.z_axis.z))) < 0.0:
+                right.roll += math.pi
+                turned.append(name)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.context.view_layer.objects.active = previous
+    if turned and report is not None:
+        report.note("%d right-side bone(s) turned by half a turn, so mirrored posing works" % len(turned))
+    return turned
+
+
+# The right foot's roll control and the four hidden bones that carry its roll; the second's limit has a direction.
+HEEL_CONTROL = "foot_heel_ik.R"
+HEEL_ROLL_BACK = "MCH-heel.02_roll2.R"
+HEEL_BONES = (HEEL_CONTROL, "MCH-heel.02_roll1.R", HEEL_ROLL_BACK, "MCH-heel.02_rock1.R", "MCH-heel.02_rock2.R")
+
+
+def mirror_heel_roll(rig, report=None):
+    """Turn the right heel control by half a turn on the generated rig, so rolling both feet mirrored works.
+
+    With `rotation_axis = 'z'` Rigify points both heel controls' roll axis to the same side of the world instead of
+    mirroring it. The hidden bones copy the control's local rotation, so they turn with it, as does the toe's hidden
+    parent, which copies one of them whole; the limit that lets the backward roll through swaps its sign.
+    """
+    from mathutils import Vector
+
+    bones = rig.data.bones
+    if any(name not in bones for name in HEEL_BONES) or HEEL_CONTROL[:-1] + "L" not in bones:
+        return False
+    left, right = (bones[n].matrix_local.to_3x3().col[2] for n in (HEEL_CONTROL[:-1] + "L", HEEL_CONTROL))
+    if right.dot(Vector((-left.x, left.y, left.z))) >= 0.0:
+        return False
+    limits = [c for c in rig.pose.bones[HEEL_ROLL_BACK].constraints if c.type == "LIMIT_ROTATION"]
+    if len(limits) != 1:
+        if report is not None:
+            report.warn("rig", "the right heel control is not set up as expected, so rolling both feet mirrored "
+                               "turns them opposite ways")
+        return False
+
+    followers = [b.name for b in rig.pose.bones if b.name not in HEEL_BONES and any(
+        c.type == "COPY_TRANSFORMS" and c.subtarget in HEEL_BONES for c in b.constraints)]
+    previous = bpy.context.view_layer.objects.active
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for name in HEEL_BONES + tuple(followers):
+        rig.data.edit_bones[name].roll += math.pi
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.context.view_layer.objects.active = previous
+    limit = limits[0]
+    limit.min_z, limit.max_z = -limit.max_z, -limit.min_z
+    flush(rig)
+    return True
+
+
+def rest_angle(theirs, ours, name):
+    """Degrees between a rig bone's rest rotation and its game bone's, less the half turn `mirror_rolls` gives a
+    right-side bone."""
+    from mathutils import Quaternion
+
+    if name.endswith(".R") and name not in SHOULDERS and (theirs.to_matrix().col[2]).dot(ours.to_matrix().col[2]) < 0.0:
+        theirs = theirs @ Quaternion((0.0, 1.0, 0.0), math.pi)
+    angle = math.degrees(theirs.rotation_difference(ours).angle)
+    # `Quaternion.angle` runs to 2π; the rotation between two frames is never more
+    # than half a turn, so fold the far half back.
+    return min(angle, 360.0 - angle)
+
+
 def rest_offsets(metarig, armature, features):
-    """What the binding layer has to carry: each mapped bone's rest rotation difference, in degrees.
+    """What the binding layer has to carry: each mapped bone's rest rotation difference, in degrees, beside the right
+    side's half turn.
 
     Zero for everything the game already points at the next joint, which is most of it.
     """
@@ -324,10 +415,7 @@ def rest_offsets(metarig, armature, features):
             continue
         theirs = (metarig.matrix_world @ bone.matrix_local).to_quaternion()
         ours = (armature.matrix_world @ game.matrix_local).to_quaternion()
-        angle = math.degrees(theirs.rotation_difference(ours).angle)
-        # `Quaternion.angle` runs to 2π; the rotation between two frames is never more
-        # than half a turn, so fold the far half back.
-        angle = min(angle, 360.0 - angle)
+        angle = rest_angle(theirs, ours, metarig_name)
         if angle > 1e-3:
             offsets[metarig_name] = angle
     return offsets
@@ -844,6 +932,7 @@ def run(metarig, armature, character, report=None):
     features = skeleton.detect(armature)
 
     check_types(metarig, report)
+    mirror_rolls(metarig, report)       # before the toes' axes are read off their rolls
     set_axes(metarig, report)
     set_finger_axes(metarig, report)
     connect_chains(metarig, report)
@@ -866,6 +955,7 @@ def run(metarig, armature, character, report=None):
 
     rig = generate(metarig, character, report)
     if rig is not None:
+        mirror_heel_roll(rig, report)
         disable_ik_stretch(rig, report)
         solid_limbs(rig, report)
         enable_poles(rig, report)

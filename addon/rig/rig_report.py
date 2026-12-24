@@ -110,12 +110,12 @@ def twist_line(armature, body_type):
     thigh = twist.THIGH_K_BY_BODY.get(body_type, twist.THIGH_K)
     lines = [row("3 Twist", "%d bone(s); upper arm k=%s, thigh k=%.2f, calf %.2f"
                  % (len(done),
-                    twist.UPPER_ARM_K.get(body_type, UNKNOWN),
+                    twist.UPPER_ARM_K.get(body_type, twist.UPPER_ARM_DEFAULT),
                     thigh, twist.CALF_INFLUENCE))]
     if body_type in twist.CALF_PROVISIONAL:
         lines.append(row("", "⚠ the calf ratio is provisional on %s -- no sampled "
                              "animation moved the ankle far enough to fit it" % body_type))
-    if body_type not in twist.UPPER_ARM_K:
+    if body_type not in twist.UPPER_ARM_K and not skeleton.is_rig_kind(armature):
         lines.append(row("", "⚠ no upper-arm constant for %s; the default was used"
                          % body_type))
     return lines

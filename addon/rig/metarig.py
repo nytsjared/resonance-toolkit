@@ -310,6 +310,51 @@ def strip(metarig, features, report=None):
     return removed
 
 
+def missing_fingers(armature):
+    """(metarig bones to delete, metarig fingers that lose their palm) for the fingers this skeleton does not have.
+    Rigify needs two joints for a finger, and a second palm beside the index finger's."""
+    bones = armature.data.bones
+    doomed, loose = [], []
+    for side in skeleton.SIDES:
+        suffix = SIDE_SUFFIX[side]
+        joints = {}
+        for number in FINGERS:
+            stem = "Bip001%sFinger%d" % (side, number)
+            names = [stem] + [stem + str(joint) for joint in (1, 2)]
+            joints[number] = next((i for i, name in enumerate(names) if name not in bones), len(names))
+        kept = [number for number, count in joints.items() if count >= 2]
+        for number, base in FINGERS.items():
+            first = joints[number] + 1 if number in kept else 1
+            doomed += ["%s.%02d%s" % (base, joint, suffix) for joint in range(first, 4)]
+        palms = [number for number in kept if number]
+        if 1 not in palms or len(palms) < 2:
+            palms = []
+        doomed += ["palm.%02d%s" % (number, suffix) for number in FINGERS if number and number not in palms]
+        # The thumb hangs off the index finger's palm.
+        loose += [(FINGERS[number] + ".01" + suffix, "hand" + suffix) for number in kept if (number or 1) not in palms]
+    return doomed, loose
+
+
+def drop_missing_fingers(metarig, armature, report=None):
+    """Delete the metarig's fingers that this skeleton does not have; a finger without its palm hangs off the hand."""
+    doomed, loose = missing_fingers(armature)
+    doomed = [name for name in doomed if name in metarig.data.bones]
+    if not doomed:
+        return []
+    previous = bpy.context.view_layer.objects.active
+    bpy.context.view_layer.objects.active = metarig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for finger, hand in loose:
+        metarig.data.edit_bones[finger].parent = metarig.data.edit_bones[hand]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.context.view_layer.objects.active = previous
+    removed = delete_bones(metarig, doomed)
+    if report is not None:
+        report.note("%d finger bone(s) left out of the metarig, because this hand does not have them"
+                    % len(removed))
+    return removed
+
+
 # -------------------------------------------------------------------- the snapping
 
 def game_matrix(armature, metarig, bone):
@@ -340,6 +385,8 @@ def snap(metarig, armature, features, report=None):
     for metarig_name, game_name in pairs:
         edit = metarig.data.edit_bones.get(metarig_name)
         game = bones.get(game_name)
+        if edit is None and game is None:
+            continue                          # `drop_missing_fingers` took it out
         if edit is None:
             no_metarig.append("%s (wanted for %s)" % (metarig_name, game_name))
             continue
@@ -352,6 +399,8 @@ def snap(metarig, armature, features, report=None):
 
     place_palms(metarig, armature, features)
     heels = place_heels(metarig, armature, report)
+    toes = place_toes(metarig, armature, report)
+    no_game = [line for line in no_game if line.split(" ", 1)[0] not in toes]
 
     bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -573,6 +622,33 @@ def place_heels(metarig, armature, report=None):
     return placed
 
 
+# How far along the sole, from the heel, the toe joint sits on a foot that has no toe bone.
+TOE_JOINT = 0.7
+
+
+def place_toes(metarig, armature, report=None):
+    """Derive `toe.{L,R}` from the mesh on a foot without a toe bone: Rigify's leg needs one. It drives nothing."""
+    placed = []
+    to_metarig = metarig.matrix_world.inverted()
+    for side in skeleton.SIDES:
+        edit = metarig.data.edit_bones.get("toe%s" % SIDE_SUFFIX[side])
+        if edit is None or "Bip001%sToe0" % side in armature.data.bones:
+            continue
+        points = [to_metarig @ point for point in sole_vertices(armature, side)]
+        if not points:
+            continue
+        back, front = max(point.y for point in points), min(point.y for point in points)
+        middle = sum(point.x for point in points) / len(points)
+        floor = min(point.z for point in points)
+        height = floor + SOLE_BAND
+        edit.head = Vector((middle, back + (front - back) * TOE_JOINT, height))
+        edit.tail = Vector((middle, front, height))
+        placed.append(edit.name)
+    if report is not None and placed:
+        report.note("%s derived from the mesh: this foot has no toe bone" % ", ".join(placed))
+    return placed
+
+
 # -------------------------------------------------------------------------- the operator
 
 def existing(character):
@@ -657,6 +733,7 @@ def build(armature, character, report=None):
     metarig.matrix_world = armature.matrix_world.copy()
 
     strip(metarig, features, report)
+    drop_missing_fingers(metarig, armature, report)
     add_toe_bones(metarig, armature, features, report)
     snap(metarig, armature, features, report)
     add_chain_bones(metarig, armature, features,

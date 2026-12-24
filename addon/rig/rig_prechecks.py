@@ -54,16 +54,16 @@ def rigify_available():
 
 
 def one_armature():
-    """Exactly one imported `R2T1*_LOD0_Skeleton`: the file's only one, or the
-    selected character's."""
+    """Exactly one imported armature with a human body: the file's only one, or the
+    selected model's."""
     name = "one imported armature"
-    found = skeleton.chosen()
+    found = skeleton.chosen_for_rig()
     if len(found) == 1:
         return CheckResult(True, name, found[0].name)
     if not found:
-        return CheckResult(False, name, "no R2T1*_LOD0_Skeleton in the file -- run the "
-                                        "character setup first")
-    return CheckResult(False, name, "%d of them: %s -- select the character to rig"
+        return CheckResult(False, name, "no character in the file, and no monster or NPC with a human body -- "
+                                        "import one with Run Setup first")
+    return CheckResult(False, name, "%d of them: %s -- select the model to rig"
                                     % (len(found), ", ".join(o.name for o in found)))
 
 
@@ -86,7 +86,7 @@ def run(armature=None):
     """
     results = [rigify_available(), one_armature()]
     if results[-1].ok:
-        armature = armature if armature is not None else skeleton.chosen()[0]
+        armature = armature if armature is not None else skeleton.chosen_for_rig()[0]
         results.append(core_bones_present(armature))
     return results
 

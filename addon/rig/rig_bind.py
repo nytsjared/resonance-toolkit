@@ -10,7 +10,7 @@ is the character deformed before anything has been posed.
 ⚠ The fingers would join them if Rigify were left to guess: with `primary_rotation_axis`
 on `automatic`, `limbs.super_finger` re-rolls each finger onto a bend plane it guesses
 from the rest curl. The Rigify parameters state the axis, so Rigify leaves the rolls alone
-and the fingers' ORG bones keep the game's rest. Do not rely on "ORG keeps the metarig's
+and the fingers' ORG bones keep the game's rest (turned half round on the right hand, so mirrored posing works). Do not rely on "ORG keeps the metarig's
 rest" beyond that -- it holds for the fingers only because the stated axis stops Rigify
 guessing.
 
@@ -94,6 +94,8 @@ def pairs(armature, rig, features):
 
     found, missing = [], []
     for game, target in wanted:
+        if game not in armature.pose.bones and target not in rig.pose.bones:
+            continue            # a finger or toe this skeleton does not have; Build Metarig left it out
         if game not in armature.pose.bones:
             missing.append("%s (no such game bone)" % game)
         elif target not in rig.pose.bones:
@@ -287,7 +289,8 @@ def constrain_chains(armature, rig, chains, report=None):
 def carried(armature, rig, mapped):
     """How far each rig bone's rest is from the game bone it drives, in degrees.
 
-    This is what the bind bones absorb. Unlike `rig_generate.rest_offsets` it measures the
+    This is what the bind bones absorb, beside the half turn that makes the right limbs mirror the left ones
+    (`rig_generate.mirror_rolls`). Unlike `rig_generate.rest_offsets` it measures the
     **ORG** bone rather than the metarig bone, so it also sees what Generate changes: the
     spine and feet it moves, and any finger Rigify re-rolls because it guessed the axis.
     """
@@ -296,9 +299,7 @@ def carried(armature, rig, mapped):
         theirs = (rig.matrix_world @ rig.data.bones[target].matrix_local).to_quaternion()
         ours = (armature.matrix_world
                 @ armature.data.bones[game].matrix_local).to_quaternion()
-        angle = math.degrees(theirs.rotation_difference(ours).angle)
-        # `Quaternion.angle` runs to 2π; fold the far half back.
-        angle = min(angle, 360.0 - angle)
+        angle = rig_generate.rest_angle(theirs, ours, target.removeprefix(ORG_PREFIX))
         if angle > 1e-3:
             out[game] = angle
     return out

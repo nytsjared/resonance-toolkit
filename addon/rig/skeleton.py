@@ -10,11 +10,12 @@ Bone collections are the one thing this module does write, and they are not edit
 """
 
 import re
+from pathlib import Path
 
 import bpy
 
 from ..importer import finish
-from ..core import naming
+from ..core import kinds, naming
 from ..mech import mech_rig
 
 # What the import leaves behind.
@@ -24,6 +25,15 @@ ARMATURE_PATTERN = re.compile(r"^R2T1.*_LOD0_Skeleton$")
 CORE_BONES = ("Bip001", "Bip001Pelvis", "Bip001Head", "Bip001LUpperArm", "Bip001LThigh")
 
 SIDES = ("L", "R")
+
+# A monster or an NPC is rigged like a character when it has a human body: these bones, standing upright.
+RIG_KINDS = (kinds.MONSTER, kinds.NPC)
+BODY_BONES = CORE_BONES[:3] + ("Bip001Spine", "Bip001Spine1", "Bip001Spine2", "Bip001Neck") + tuple(
+    "Bip001%s%s" % (side, part) for side in SIDES
+    for part in ("Clavicle", "UpperArm", "Forearm", "Hand", "Thigh", "Calf", "Foot"))
+# How much of the way from the feet to the pelvis, and from the pelvis to the neck, has to go straight up at rest.
+# Animals share the bone names, but their back or their legs lie flatter than this.
+UPRIGHT = 0.75
 
 # Bones in this collection are attachment points, not deformers, and are never
 # constrained or reclassified.
@@ -40,16 +50,50 @@ def candidates():
             and (ARMATURE_PATTERN.match(naming.strip_suffix(obj.name)) or mech_rig.is_leader(obj))]
 
 
+def is_rig_kind(obj):
+    """Is this the imported armature of a monster or an NPC?"""
+    if obj is None or obj.type != "ARMATURE" or not obj.get(finish.MODEL_PROPERTY) or mech_rig.is_leader(obj):
+        return False
+    return kinds.kind_of(Path(str(obj[finish.MODEL_PROPERTY]))) in RIG_KINDS
+
+
+def has_human_body(armature):
+    """Two arms, two legs, a spine and a neck, standing upright at rest."""
+    bones = armature.data.bones
+    if any(name not in bones for name in BODY_BONES):
+        return False
+    pelvis, neck = bones["Bip001Pelvis"].head_local, bones["Bip001Neck"].head_local
+    feet = (bones["Bip001LFoot"].head_local + bones["Bip001RFoot"].head_local) / 2.0
+    return all(way.length > 1e-6 and way.normalized().z >= UPRIGHT for way in (neck - pelvis, pelvis - feet))
+
+
+def is_person(obj):
+    """A monster or an NPC with a human body, which the rig fits like a character."""
+    return is_rig_kind(obj) and has_human_body(obj)
+
+
+def is_refused(obj):
+    """A monster or an NPC the rig does not fit: it has no human body."""
+    return is_rig_kind(obj) and not has_human_body(obj)
+
+
+def people():
+    """Every imported monster and NPC with a human body."""
+    return [obj for obj in bpy.data.objects if is_person(obj)]
+
+
 def imported_of(obj, depth=0):
     """The imported armature `obj` belongs to, or None: the armature itself, a mesh's
     (Armature modifier, else parent), or the one a `<Char>_Rig` / `<Char>_Metarig` was
-    built for."""
+    built for. A character's, a mech's, or that of a monster or an NPC with a human body."""
     if obj is None or depth > 3:
         return None
     mech = mech_rig.leader_of(obj)
     if mech is not None:
         return mech
     if obj.type == "ARMATURE" and ARMATURE_PATTERN.match(naming.strip_suffix(obj.name)):
+        return obj
+    if is_person(obj):
         return obj
     if obj.type == "MESH":
         for modifier in obj.modifiers:
@@ -61,7 +105,7 @@ def imported_of(obj, depth=0):
         for suffix in ("_Rig", "_Metarig"):
             if name.endswith(suffix):
                 character = name[:-len(suffix)]
-                return next((a for a in candidates() if character_of(a) == character),
+                return next((a for a in candidates() + people() if character_of(a) == character),
                             None)
     return None
 
@@ -74,17 +118,39 @@ def chosen():
     if len(found) <= 1:
         return found
     picked = imported_of(getattr(bpy.context, "active_object", None))
-    return [picked] if picked is not None else found
+    return [picked] if picked in found else found
+
+
+def imported_armature(obj):
+    """The armature with a model on it that `obj` belongs to, whatever the model is, or None."""
+    while obj is not None:
+        if obj.type == "ARMATURE" and obj.get(finish.MODEL_PROPERTY):
+            return obj
+        obj = obj.parent
+    return None
+
+
+def chosen_for_rig():
+    """The armatures the rig tools may act on: the selection's own, be it a character, a mech, or a monster or an
+    NPC with a human body; none when the selection is a monster or an NPC without one. With nothing of the kind
+    selected, the file's characters, else its monsters and NPCs with a human body."""
+    active = getattr(bpy.context, "active_object", None)
+    picked = imported_of(active)
+    if picked is not None:
+        return [picked]
+    if is_refused(imported_armature(active)):
+        return []
+    return chosen() or people()
 
 
 def find_armature(report=None):
-    """The one imported armature, or None when there is not exactly one (the
-    selected character's, when several are in the file)."""
-    found = chosen()
+    """The one imported armature to rig, or None when there is not exactly one (the
+    selected model's, when several are in the file)."""
+    found = chosen_for_rig()
     if len(found) == 1:
         return found[0]
     if report is not None:
-        report.warn("rig", "expected exactly one R2T1*_LOD0_Skeleton, found %d%s"
+        report.warn("rig", "expected exactly one model with a human body, found %d%s"
                            % (len(found),
                               ": " + ", ".join(o.name for o in found) if found else ""))
     return None
@@ -135,7 +201,10 @@ def body_type(armature, report=None):
                 found = part
                 break
     if found is None:
-        if report is not None:
+        if report is not None and is_rig_kind(armature):
+            report.note("this model has none of the characters' body types, so the twist bones use the shares that "
+                        "fit most monsters")
+        elif report is not None:
             report.warn("rig", "no body type in the model path, so the twist constants "
                                "cannot be chosen; %s"
                                % (model or "the armature remembers no model"))
@@ -143,7 +212,7 @@ def body_type(armature, report=None):
 
     wanted = CORE_COUNTS.get(found)
     actual = len(core_bones(armature))
-    if report is not None and wanted is not None and actual != wanted:
+    if report is not None and wanted is not None and actual != wanted and not is_rig_kind(armature):
         report.warn("rig", "%s should have %d Bip001* bones and this one has %d; the "
                            "folder still decides the body type"
                            % (found, wanted, actual))
