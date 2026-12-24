@@ -1,7 +1,9 @@
 """The Map panel's operators and scene properties: Import Map and the list of the export's map manifests, Remove
 Chunk, and the data-layer choices."""
 
+import collections
 import json
+import time
 import zlib
 from pathlib import Path
 
@@ -21,6 +23,9 @@ NAMES_FILE = "map_section_names.json"   # in the user cache folder: {manifest pa
 _sections = {}       # {export root: [map_sections.Section]}
 _items = {}          # {(export root, Map list entry): [(identifier, label, description, icon, number)]}; kept alive for Blender
 _map_items = {}      # {export root: [...]}
+_stamps = {}         # {export root: (the Map folder's stamp when it was read, at the last look, the time of that look)}
+_kept = collections.deque(maxlen=6)     # lists replaced while a panel may still show them: Blender needs their texts
+STAMP_SECONDS = 2.0
 
 
 def cache_folder():
@@ -52,9 +57,19 @@ def set_typed_name(path, name):
 
 
 def sections(context=None):
-    """The export's map sections, named and sorted, read once per export folder (Refresh reads them again)."""
+    """The export's map sections, named and sorted, read once per export folder; read again when a map file was added
+    or removed since, and by Refresh."""
     root = prefs.current_export_root(context)
     key = str(root)
+    read, seen, looked = _stamps.get(key, (None, None, None))
+    if root is not None and (looked is None or time.monotonic() - looked > STAMP_SECONDS):
+        now = map_manifest.folder_stamp(root)
+        if looked is None:
+            read = now
+        elif now != read and now == seen:       # changed, and at rest since the last look: not while an export writes
+            forget_lists()
+            read = now
+        _stamps[key] = (read, now, time.monotonic())
     if key not in _sections:
         _sections[key] = map_sections.build(map_manifest.scan(root), root, typed_names()) if root is not None else []
     return _sections[key]
@@ -78,6 +93,7 @@ def _number(text):
 
 def map_items(self, context):
     root = str(prefs.current_export_root(context))
+    sections(context)                       # first: a changed folder drops the lists kept here
     if root not in _map_items:
         items, heading = [], None
         for key, name, country in map_sections.maps_of(sections(context)):
@@ -100,6 +116,7 @@ def _chosen_map(scene, context):
 def manifest_items(self, context):
     """The chosen map's sections for the panel's list."""
     root = str(prefs.current_export_root(context))
+    sections(context)
     map_key = _chosen_map(self, context)
     key = (root, map_key)
     if key not in _items:
@@ -126,7 +143,21 @@ def map_changed(self, context):
         setattr(self, PICK, items[0][0])
 
 
+def empty_lines(context=None):
+    """Why the Map list is empty and what to do, as short lines for the panel; none when there are maps."""
+    if sections(context):
+        return ()
+    if prefs.current_export_root(context) is None:
+        return ("Choose the export folder in the add-on's preferences",)
+    return ("No map files in the export folder",
+            "In the Studio, open Map export and choose",
+            "this folder as its Output folder:",
+            str(prefs.current_export_root(context)))
+
+
 def forget_lists():
+    _kept.append((dict(_items), dict(_map_items)))
+    _stamps.clear()
     _sections.clear()
     _items.clear()
     _map_items.clear()

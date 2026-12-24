@@ -36,7 +36,8 @@
 * A row's `map.split` {vector parameter: [inputs]}: the parameter's components (x, y, z, w) written in order to the
   listed float inputs of the row's nodes (a tiling and a scroll speed held in one game vector).
 * A row's `map.split_inputs` {vector parameter: {components: input}}: the named components ("xy", "zw") of the
-  parameter written to that vector input of the row's nodes (a tiling and a scroll speed held in one game vector).
+  parameter written to that vector input of the row's nodes (a tiling and a scroll speed held in one game vector);
+  with `node` in it, on that node only.
 * A row's `map.fan_out` {game parameter: [{node, input}]}: the instance's value of the parameter written to that input of
   that node (one value driving inputs of several nodes, or an input that shares its name with another node's), after the
   name-matched fill; a linked input is left alone.
@@ -98,6 +99,7 @@
 """
 
 import math
+import traceback
 import zlib
 from pathlib import Path
 from types import SimpleNamespace
@@ -641,9 +643,12 @@ def fill_inputs(material, row, values, template_name=None):
                     written += 1
     for parameter, parts in (block.get("split_inputs") or {}).items():        # a vector parameter's components, per input
         components = values.colors.get(parameter)
+        only = parts.get("node")
         for part, name in (parts.items() if components is not None else ()):
+            if part == "node":
+                continue
             picked = tuple(components["xyzw".index(c)] for c in part if "xyzw".index(c) < len(components))
-            for node_name in block.get("nodes") or ():
+            for node_name in (only,) if only else block.get("nodes") or ():
                 node = nodes.get(node_name)
                 socket = node.inputs.get(name) if node is not None else None
                 if socket is None or socket.is_linked or not picked:
@@ -1037,6 +1042,21 @@ def count_missing(ctx, leaf, missing):
             ctx.report.missing_file(texture, "%s (%s)" % (leaf, node_name))
 
 
+def made(ctx, package, found, pictures=None, key=None):
+    """`material_for`, for one slot of an import: when a material cannot be made, its half-made copy is removed, the
+    reason is kept for the report, and the slot keeps the flat stand-in, so one material never stops a whole map."""
+    try:
+        return material_for(ctx, package, found[1], ctx.templates, pictures, key)
+    except Exception as error:
+        traceback.print_exc()
+        clean = key or json_read.clean_texture_path(package)
+        for material in [m for m in bpy.data.materials if m.get(TAG) == clean and SIZE_TAG not in m]:
+            bpy.data.materials.remove(material)
+        failed = ctx.material_counts.setdefault("failed", {})
+        failed.setdefault((found[0], str(error) or type(error).__name__), []).append(package.rsplit("/", 1)[-1])
+        return None
+
+
 def count_unbuilt(ctx, package, found):
     """Count a material's switches that are on but not built in its recreation, by the row's reason for each."""
     reasons = found[1]["map"].get("unbuilt_switches") or {}
@@ -1079,7 +1099,10 @@ def _route(ctx, package):
         if found and found[1]["map"].get("blocked_by"):
             reason = blocked_reason(found[1], values_of(package, ctx.export_root, found[1]),
                                     map_materials.blend_mode(package, ctx.export_root, ctx.material_cache))
-        material = material_for(ctx, package, found[1], ctx.templates) if found and reason is None else None
+        failures = len(ctx.material_counts.get("failed") or ())
+        material = made(ctx, package, found) if found and reason is None else None
+        if material is None and len(ctx.material_counts.get("failed") or ()) > failures:
+            reason = "could not be made"
         if material is None:
             key = ("%s (%s)" % (found[0], reason or "no template in the world .blend")) if found else (
                 master.rsplit("/", 1)[-1] if master else "not in the export")
@@ -1106,7 +1129,7 @@ def _route_pictures(ctx, package):
         pictures = dict(item.split("=", 1) for item in spec.split(";"))
         allowed = set(found[1]["map"].get("override_pictures") or ()) if found else set()
         pictures = {k: v for k, v in pictures.items() if k in allowed}
-        material = (material_for(ctx, base, found[1], ctx.templates, pictures, package) if pictures else None)
+        material = made(ctx, base, found, pictures, package) if pictures else None
         if material is None:
             ctx.routed[package] = _route(ctx, base)
         else:
@@ -1391,6 +1414,9 @@ def report(ctx):
         ctx.report.note("%d material(s) keep the flat stand-in, their master not recreated yet: %s"
                         % (sum(counts["undecoded"].values()), ", ".join("%s %d" % kv for kv in top[:12])
                            + (", ..." if len(top) > 12 else "")))
+    for (name, why), leaves in sorted((counts.get("failed") or {}).items()):
+        ctx.report.warn("map", "%s: %d material(s) could not be made and keep the flat stand-in (%s): %s"
+                        % (name, len(leaves), why, ", ".join(leaves[:6]) + (", ..." if len(leaves) > 6 else "")))
     for name in sorted(counts["filled"]):
         found = effect_sources.master_map().get("masters", {}).get(name)
         keys = unread_keys(found) if isinstance(found, dict) else []

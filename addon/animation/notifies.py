@@ -281,7 +281,6 @@ def context_for(armature, root, shader_blend, compendium_blend):
         placer=SimpleNamespace(blueprint=None, materials={}, templates={}))
 
 
-@json_read.cached
 def run(armature, anim_path, frames, shader_blend=None, compendium_blend=None, pick=None, on_step=None,
         as_blocks=False):
     """`run_steps` run at once; `on_step(label, fraction)`: a progress line (one step per notify, then the
@@ -298,6 +297,7 @@ class _OnStep:
         self.step = on_step
 
 
+@json_read.cached_steps
 def run_steps(armature, anim_path, frames, shader_blend=None, compendium_blend=None, pick=None, as_blocks=False):
     """Place the clip's notify effects after Import Animation's bake. `frames` is the baked action's (start, end).
     `pick` (an effect block, `effect_blocks.add`): one system of one notify only, see `place`. Returns the objects
@@ -752,8 +752,16 @@ def place_steps(ctx, armature, anim_path, root, frames, nested=None, pick=None):
             timed.append(([obj], on, off))
     if spawners:                    # GN_ParticleSpawn: the anchor paths, in the clip's pose
         from ..effects import particle_spawn
-        for spawner, notify, step in spawners:
-            line = particle_spawn.bake(ctx, spawner, armature, notify, step, start, rate, frames[1])
+        reading, poses = particle_spawn.read_poses_steps(scene, armature, spawners, start, rate, frames[1]), None
+        while poses is None:
+            try:
+                yield "following the character, frame %d/%d" % next(reading), 0.9
+            except StopIteration as finished:
+                poses = finished.value
+        for number, (spawner, notify, step) in enumerate(spawners):
+            if number % 10 == 0:
+                yield "particle path %d/%d" % (number + 1, len(spawners)), 0.9
+            line = particle_spawn.bake(ctx, spawner, armature, notify, step, start, rate, frames[1], poses)
             if line:
                 ctx.report.note("effect: spawner " + line)
     for objects, on, off in timed:

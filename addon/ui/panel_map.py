@@ -1,6 +1,8 @@
 """The Map panel (3D Viewport > Sidebar): pick a map manifest from the export and import it; the imported chunks,
 each with Remove; the hour and weather (the rest of the lighting is set from the game at import), the foliage settings and the data layers the chunks depend on."""
 
+from pathlib import Path
+
 import bpy
 
 from ..maps import (map_area, map_chunks, map_effect_sets, map_effects, map_far, map_light_prints, map_media, map_foliage, map_grading, map_grass, map_grass_wind, map_lights, map_lods, map_occluder, map_rain, map_scene_materials, map_shadow_proxy, map_shot,
@@ -66,7 +68,16 @@ def draw_section(layout, scene, context):
         if section.map_list_older:
             _grey(layout, "The export's map list is older than this file")
     elif getattr(scene, ops_map.PATH, ""):
-        _grey(layout, "A file outside the export folder")
+        if Path(bpy.path.abspath(getattr(scene, ops_map.PATH))).is_dir():
+            _grey(layout, "File holds a folder; it needs a map file", icon="ERROR")
+        else:
+            _grey(layout, "A file outside the export folder")
+    lines = ops_map.empty_lines(context)
+    if lines:
+        column = layout.column(align=True)
+        column.scale_y = 0.8
+        for number, line in enumerate(lines):
+            _grey(column, line, icon="BLANK1" if number else "INFO")
     header, body = layout.panel("ww_map_file", default_closed=True)
     header.label(text="File")
     if body is not None:

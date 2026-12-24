@@ -102,7 +102,7 @@ The clips (the game's animations) must be exported first: in the Studio, tick **
 
 1. Select the character. In the **Animation** panel, press **Import Animation** and pick a clip. Tick **Set Frame Range to Clip** if you want the scene to be as long as the clip.
 2. Press **Import Effects**. The clip's effects appear at the same moments as in the game.
-3. Physics panel ▸ **Bake Physics** for the hair and cloth.
+3. Physics panel ▸ **Bake Physics** for the hair and cloth. If the panel says that the physics files are missing, export the character again with the newest Studio.
 
 Big attacks can hold thousands of effect objects, so importing takes a while. **Scene ▸ Hide Effects** keeps the viewport smooth while you work.
 
@@ -171,7 +171,7 @@ Both need the game's names and icons: in the Studio, open **Essentials ▸ Shade
 You can import a piece of the game's world with its lighting. This part is new: some surfaces will look wrong, imports take long, and large areas need a lot of memory. **Start small.**
 
 1. In the Studio, open **Map export**, choose an area and export it. Map export has its own **Output folder**: set it to the same folder as **Export into** on the Characters page.
-2. In Blender, open the **Map (Beta)** panel and choose the map and section.
+2. In Blender, open the **Map (Beta)** panel and choose the map and section. A new export appears there by itself after a few seconds. If the list is empty, the panel tells you which folder it looks in.
 3. Turn on **Import Only an Area** and place the box. **Open Map Window** shows the game's map under it.
 4. Look at the memory estimate, then press **Import Map**.
 

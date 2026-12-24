@@ -5,6 +5,7 @@ Every one acts on the character the panel's header names (`state_list.chosen`): 
 of any kind."""
 
 import os
+from pathlib import Path
 
 import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
@@ -296,6 +297,15 @@ def physics_armature(context=None):
     armature = character(context)
     model = physics_bake.model_of(armature)
     return armature if model is not None and kawaii.blueprint_path(model).is_file() else None
+
+
+def without_physics(context=None):
+    """The header's character when it is a playable one whose export lacks its chain physics, else None."""
+    armature = character(context)
+    model = physics_bake.model_of(armature)
+    if model is None or kawaii.blueprint_path(model).is_file():
+        return None
+    return armature if "/Character/Role/" in Path(model).as_posix() else None
 
 
 class WW_OT_bake_physics(ops_setup.AfterDialog, bpy.types.Operator):

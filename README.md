@@ -31,7 +31,7 @@ It is a fan project. It is not affiliated with or endorsed by Kuro Games.
 
 ## Install
 
-1. Download `resonance_toolkit-1.0.0.zip` from [Releases](https://github.com/nytsjared/resonance-toolkit/releases). Don't unzip it.
+1. Download `resonance_toolkit-1.0.1.zip` from [Releases](https://github.com/nytsjared/resonance-toolkit/releases). Don't unzip it.
 2. In Blender: Edit ▸ Preferences ▸ Get Extensions ▸ the arrow at the top right ▸ **Install from Disk**. Install UEFormat the same way.
 3. Follow [From game to first render](guides/start.md).
 

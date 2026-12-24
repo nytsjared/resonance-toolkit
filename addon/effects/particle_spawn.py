@@ -718,21 +718,44 @@ def build_cue(ctx, step, carrier, bone, frame, target, stem, suffix):
     return pivot, [spawner], [pivot, spawner] + ([] if quad else [particle_mesh]) + ([] if shared else [table_obj])
 
 
-def bake(ctx, spawner, armature, notify, step, start, rate, end):
-    """Once the armature is back in its pose: the anchor path over the notify window, and the visibility keys.
-    Returns the report line, or None when the bake is refused (reported)."""
+def path_window(notify, step, start, rate, end):
+    """(first shown frame, end frame or None, why, last frame of the anchor path, socket or None) of a spawner."""
     from ..animation import notifies
-    scene = ctx.scene
     effect = notify["effect"]
     on, off, why = notifies.window(notify, dict(step, particle=None), start, rate)
     attached = effect.get("attachToSocket") is not False
     last = (off if off is not None else end) if attached else on
     socket = effect.get("socket")
-    socket = None if socket in anchor_bake.NO_BONE else socket
+    return on, off, why, last, None if socket in anchor_bake.NO_BONE else socket
+
+
+def read_poses_steps(scene, armature, spawners, start, rate, end):
+    """A job: the armature's pose on every frame the clip's spawners [(spawner, notify, step)] need, each frame
+    evaluated once. Yields (frames done, frames); returns the `Poses` for `bake`."""
+    from . import ue_space
+    poses = anchor_bake.Poses(scene, armature, meshes_off=True)
+    wanted = []
+    for _spawner, notify, step in spawners:
+        on, _off, _why, last, socket = path_window(notify, step, start, rate, end)
+        bone = ue_space.find_bone(armature, socket) if socket is not None else None
+        if socket is None or bone is not None:                    # a missing bone: `bake` reports it
+            name = bone.name if bone is not None else None
+            wanted += [(on + k, name) for k in range(anchor_bake.sample_count(on, last))]
+    yield from poses.read_steps(wanted)
+    return poses
+
+
+def bake(ctx, spawner, armature, notify, step, start, rate, end, poses=None):
+    """Once the armature is back in its pose: the anchor path over the notify window, and the visibility keys.
+    `poses`: from `read_poses_steps`. Returns the report line, or None when the bake is refused (reported)."""
+    from ..animation import notifies
+    scene = ctx.scene
+    effect = notify["effect"]
+    on, off, why, last, socket = path_window(notify, step, start, rate, end)
     try:
         # The step's anchor: the notify's location, rotation and scale x the group's x the DataAsset's transform.
         result = anchor_bake.bake(scene, spawner, armature, socket, effect.get("location") or (0.0, 0.0, 0.0), on, last,
-                                  True, local_matrix=step.get("anchor"))
+                                  True, local_matrix=step.get("anchor"), poses=poses)
     except anchor_bake.AnchorError as failure:
         row_engine.code(ctx, "warn", "spawner_bake", "%s: the anchor path is not baked: %s" % (spawner.name, failure))
         return None

@@ -23,6 +23,7 @@ offsets of placed effects use. Nothing is changed unless the whole request is va
 """
 
 import math
+import time
 from types import SimpleNamespace
 
 import bpy
@@ -41,6 +42,7 @@ VERSION = 1
 MIN_FPS = 24.0                  # the group samples at the scene fps, which it expects to be >= 24
 EPSILON = 1e-6
 NO_BONE = (None, "", "None")
+SLICE = 1.0                     # seconds of frames evaluated between two progress lines
 
 
 class AnchorError(Exception):
@@ -127,14 +129,92 @@ def _number(value):
 
 # ---------------------------------------------------------------------------------- sampling
 
-def sample(scene, source, bone_name, offset_ue, first, count, local_matrix=None):
+def reads_a_mesh(source):
+    """True when the source's place can depend on a mesh's shape: a constraint on a mesh, or a parent's vertices."""
+    if source.parent is not None and source.parent.type == "MESH" and source.parent_type.startswith("VERTEX"):
+        return True
+    held = list(source.constraints)
+    if source.type == "ARMATURE":
+        held += [c for bone in source.pose.bones for c in bone.constraints]
+    return any(getattr(getattr(c, "target", None), "type", "") == "MESH" for c in held)
+
+
+class Poses:
+    """Where a source and its bones are at scene frames, each frame evaluated once and shared by every path read from
+    it: the spawners of one clip cover the same frames many times over.
+
+    `meshes_off`: the meshes' modifiers are off while frames are evaluated. Only transforms are read here, and a
+    character's evaluated meshes cost far more than its skeleton. Ignored when the source reads a mesh."""
+
+    def __init__(self, scene, source, meshes_off=False):
+        self.scene, self.source = scene, source
+        self.meshes_off = meshes_off and not reads_a_mesh(source)
+        self._worlds, self._bones = {}, {}
+
+    @staticmethod
+    def key(frame):
+        return round(float(frame), 4)
+
+    def world(self, frame):
+        return self._worlds[self.key(frame)]
+
+    def bone(self, frame, name):
+        return self._bones[self.key(frame), name]
+
+    def read_steps(self, wanted):
+        """A job: evaluates the (frame, bone name or None) pairs not known yet. Yields (frames done, frames) about
+        every `SLICE` seconds, with the scene's frame and the modifiers put back each time."""
+        todo = {}
+        for frame, bone in wanted:
+            key = self.key(frame)
+            if key not in self._worlds or (bone is not None and (key, bone) not in self._bones):
+                todo.setdefault(key, (frame, set()))[1].add(bone)
+        order, done = sorted(todo), 0
+        while done < len(order):
+            done = self._read([todo[key] for key in order], done)
+            yield done, len(order)
+
+    def read(self, wanted):
+        for _done in self.read_steps(wanted):
+            pass
+
+    def _read(self, todo, done):
+        scene, source = self.scene, self.source
+        kept = (scene.frame_current, scene.frame_subframe)
+        off = [m for obj in scene.objects if obj.type == "MESH" for m in obj.modifiers if m.show_viewport] \
+            if self.meshes_off else []
+        end = time.monotonic() + SLICE
+        try:
+            for modifier in off:
+                modifier.show_viewport = False
+            while done < len(todo):
+                frame, names = todo[done]
+                whole = math.floor(frame + EPSILON)
+                scene.frame_set(whole, subframe=max(frame - whole, 0.0))
+                evaluated = source.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                key = self.key(frame)
+                self._worlds[key] = evaluated.matrix_world.copy()
+                for name in names - {None}:
+                    self._bones[key, name] = evaluated.pose.bones[name].matrix.copy()
+                done += 1
+                if time.monotonic() > end:
+                    break
+        finally:
+            for modifier in off:
+                modifier.show_viewport = True
+            scene.frame_set(kept[0], subframe=kept[1])
+        return done
+
+
+def sample(scene, source, bone_name, offset_ue, first, count, local_matrix=None, poses=None):
     """(times s, positions m, quaternions wxyz) of the anchor at frames first + k, k < count.
 
     World matrix M = armature.matrix_world @ pose_bone.matrix @ rest_bone.matrix_local^-1 @
     ue_bone_frame (the pose change of the bone applied to its UE rest frame, which is what an
     effect placed on the bone follows); an object / empty gives its matrix_world.
     position = M @ offset_blender, rotation = M's rotation; `local_matrix` (Blender space, the effect's whole local
-    transform: notify x group x DataAsset) replaces the offset. Restores the frame."""
+    transform: notify x group x DataAsset) replaces the offset; `poses`: a `Poses` of the source shared with other
+    paths. Restores the frame."""
     from . import ue_space
     fps = fps_of(scene)
     local = local_matrix.copy() if local_matrix is not None else ue_space.ue_local(offset_ue)
@@ -142,32 +222,25 @@ def sample(scene, source, bone_name, offset_ue, first, count, local_matrix=None)
     if bone_name is not None:
         frame_ue = ue_space.ue_bone_frame(source, bone_name)
         rest_inverse = source.data.bones[bone_name].matrix_local.inverted()
-    kept = (scene.frame_current, scene.frame_subframe)
+    poses = poses or Poses(scene, source)
+    frames = [first + k for k in range(count)]
+    poses.read((frame, bone_name) for frame in frames)
     times = np.zeros(count)
     positions = np.zeros((count, 3))
     rotations = np.zeros((count, 4))
     previous = None
-    try:
-        for k in range(count):
-            frame = first + k
-            whole = math.floor(frame + EPSILON)
-            scene.frame_set(whole, subframe=max(frame - whole, 0.0))
-            evaluated = source.evaluated_get(bpy.context.evaluated_depsgraph_get())
-            if bone_name is not None:
-                matrix = (evaluated.matrix_world @ evaluated.pose.bones[bone_name].matrix
-                          @ rest_inverse @ frame_ue)
-            else:
-                matrix = evaluated.matrix_world.copy()
-            matrix = matrix @ local
-            quaternion = matrix.to_3x3().normalized().to_quaternion()
-            if previous is not None and quaternion.dot(previous) < 0.0:
-                quaternion.negate()              # one hemisphere, so the slerp takes the short way
-            previous = quaternion
-            times[k] = frame / fps
-            positions[k] = matrix.translation
-            rotations[k] = tuple(quaternion)
-    finally:
-        scene.frame_set(kept[0], subframe=kept[1])
+    for k, frame in enumerate(frames):
+        matrix = poses.world(frame)
+        if bone_name is not None:
+            matrix = matrix @ poses.bone(frame, bone_name) @ rest_inverse @ frame_ue
+        matrix = matrix @ local
+        quaternion = matrix.to_3x3().normalized().to_quaternion()
+        if previous is not None and quaternion.dot(previous) < 0.0:
+            quaternion.negate()                  # one hemisphere, so the slerp takes the short way
+        previous = quaternion
+        times[k] = frame / fps
+        positions[k] = matrix.translation
+        rotations[k] = tuple(quaternion)
     return times, positions, rotations
 
 
@@ -238,18 +311,19 @@ def bind(spawner, modifier, path, spawn_time):
     spawner.update_tag()
 
 
-def bake(scene, spawner, source, bone, offset_ue, first, last, set_spawn_time=True, local_matrix=None):
+def bake(scene, spawner, source, bone, offset_ue, first, last, set_spawn_time=True, local_matrix=None,
+         poses=None):
     """Bake the anchor path of `source` (+ `bone`, + `offset_ue` cm) over scene frames
     first..last (floats allowed: the first sample sits exactly on `first`, the last on or after
     `last`, less than one frame past it); `local_matrix`: the effect's whole local transform in place of the
-    offset; replace `<spawner>_AnchorPath` in place and bind it to the spawner's modifier.
+    offset; `poses`: frames already read (`Poses`); replace `<spawner>_AnchorPath` in place and bind it to the spawner's modifier.
     Returns SimpleNamespace(path, samples, t0, t1, fps, warnings). Raises `AnchorError` first,
     before anything is changed."""
     modifier, bone_name, warnings = check(scene, spawner, source, bone, first, last,
                                           set_spawn_time)
     offset_ue = tuple(float(v) for v in (offset_ue or (0.0, 0.0, 0.0)))
     count = sample_count(first, last)
-    times, positions, rotations = sample(scene, source, bone_name, offset_ue, first, count, local_matrix)
+    times, positions, rotations = sample(scene, source, bone_name, offset_ue, first, count, local_matrix, poses)
     info = {
         "source": ("ARMATURE:%s:%s" % (source.name, bone_name)) if bone_name is not None
         else "OBJECT:%s" % source.name,

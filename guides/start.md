@@ -35,7 +35,7 @@ You need:
 
 1. Start `FModel.exe` in the Studio's folder. It finds the game by itself in most cases. If it doesn't, pick the game's folder yourself. The Studio opens on its own; wait until the loading ring is gone.
 2. Open **Characters**. The first time, the list takes a few minutes to build.
-3. Click a character. At the bottom right, **Export into** shows where the files go. To change it, press the folder button beside it and choose a drive with enough space.
+3. Click a character. At the bottom right, **Export into** shows where the files go. To change it, press the folder button beside it and choose a drive with enough space. Keep the path short, for example `D:\WuWa\Exports`: with a very long path, Windows can't open some map files.
 4. Under **Export options**, tick **All animations** if you want to use the game's animations. It is off at first, because it takes several minutes. Then press **Export**, and wait until **Queue** at the top right says "empty".
 5. Open **Essentials ▸ Shader assets and tables**. The Studio finds the add-on by itself, so install the add-on first. Don't change the ticks, and press **Export**. You do this once, and again after a game update. If no parts are shown, press **Change…** and choose `shader_assets.json` in the add-on's `data` folder. It is usually `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default\ww_setup\data`.
 

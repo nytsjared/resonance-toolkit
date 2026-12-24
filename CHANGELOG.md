@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+- **Map import:** a mineral material no longer stops the import with "substring not found". A material that can't be set up is skipped and reported, and the rest of the map is imported.
+- **Map sky:** clouds, moon, stars and sky reflections that were missing from every export are now part of **Essentials ▸ Shader assets and tables**. Export it once more after the update.
+- **Map panel:** the list updates by itself after an export, and it says what to do when it is empty. A folder in **File** gets a clear message.
+- **Import Effects:** clips with many particle effects import much faster, and the progress bar keeps moving.
+- **Physics panel:** it now says when the export has no physics files, instead of hiding.
+- **Attack effects:** effects that the game keeps in the tables of a game mode or of a character's second form are found too.
+
 ## 1.0.0
 
 The first public release.

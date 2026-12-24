@@ -6,7 +6,7 @@ body:
       value: Please don't upload game files (models, textures, animations). Pictures of the problem are welcome.
   - type: input
     id: version
-    attributes: {label: Resonance Toolkit version, placeholder: 1.0.0}
+    attributes: {label: Resonance Toolkit version, placeholder: 1.0.1}
     validations: {required: true}
   - type: input
     id: blender

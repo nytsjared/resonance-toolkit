@@ -500,12 +500,19 @@ class WW_PT_physics(CharacterPanel, bpy.types.Panel):
     @classmethod
     def poll(cls, context):
         from . import ops_animation
-        return ops_animation.physics_armature(context) is not None
+        return (ops_animation.physics_armature(context) or ops_animation.without_physics(context)) is not None
 
     def draw(self, context):
         from . import ops_animation
         armature = self.armature(context)
         layout = self.layout
+        if ops_animation.physics_armature(context) is None:
+            column = layout.column(align=True)
+            column.active = False
+            column.label(text="The export has no physics files for this character", icon="INFO")
+            column.label(text="Export the character again in the Studio", icon="BLANK1")
+            column.label(text="(a few characters have none in the game)", icon="BLANK1")
+            return
         row = layout.row(align=True)
         row.operator("ww.bake_physics", icon="PHYSICS")
         row.operator("ww.clear_physics", text="", icon="X")

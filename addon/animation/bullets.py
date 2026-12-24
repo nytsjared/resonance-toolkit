@@ -27,6 +27,7 @@ SKILL_EVENT = "TsAnimNotifyReSkillEvent_C"
 SKILL_BEHAVIOR = "TsAnimNotifySkillBehavior_C"
 CLASSES = (SKILL_EVENT, SKILL_BEHAVIOR)
 TABLE = "DT_ReBulletDataMain"
+ROLE_FOLDER = ("Client", "Content", "Aki", "Character", "Role")
 BULLET_NAME = "子弹数据名"          # a skill event's bullet id
 BULLETS = "Bullets_"                # a skill behavior action's list
 ROW_NAME, COUNT = "bulletRowName_", "bulletCount_"
@@ -83,11 +84,25 @@ def ids_of(notify):
     return found, conditional
 
 
+def table_files(character):
+    """The bullet table files of a character's folder: those in `Data` first, then those of the game modes' folders
+    beside it (`RougeData`, `Data_RoleTower`)."""
+    if not character.is_dir():
+        return []
+    folders = [f for f in character.iterdir() if f.is_dir() and "data" in f.name.lower()]
+    folders.sort(key=lambda f: (f.name.lower() != "data", f.name.lower()))
+    return [path for folder in folders for path in sorted(folder.rglob(TABLE + "*.json"))]
+
+
+def stamped(files):
+    return tuple((str(p), p.stat().st_mtime) for p in files)
+
+
 @functools.lru_cache(maxsize=16)
-def _rows(folder, _mtimes):
+def _rows(files):
     rows = {}
-    for path in sorted(Path(folder).rglob(TABLE + "*.json")):
-        data = json_read.load(path)
+    for path, _time in files:
+        data = json_read.load(Path(path))
         found = data[0].get("Rows") if isinstance(data, list) and data and isinstance(data[0], dict) else None
         for key, row in (found or {}).items():
             rows.setdefault(str(key), row)
@@ -95,14 +110,31 @@ def _rows(folder, _mtimes):
 
 
 def table(root, animation_key):
-    """{bullet id: row} of the character the animation belongs to (`<character>/Data`)."""
+    """{bullet id: row} of the character the animation belongs to: the nearest folder above the animation's with bullet
+    tables, since clips also lie deeper (`<character>/CommonAnim/AimAttack/AimShot_Attack`)."""
     if root is None or animation_key.count("/") < 2:
         return {}
-    folder = Path(root) / animation_key.rsplit("/", 2)[0] / "Data"
-    if not folder.is_dir():
-        return {}
-    mtimes = tuple(p.stat().st_mtime for p in sorted(folder.rglob(TABLE + "*.json")))
-    return _rows(str(folder), mtimes)
+    parts = animation_key.split("/")
+    for count in range(len(parts) - 2, 4, -1):
+        found = table_files(Path(root).joinpath(*parts[:count]))
+        if found:
+            return _rows(stamped(found))
+    return {}
+
+
+@functools.lru_cache(maxsize=256)
+def _file_with(files, bullet):
+    """The file that has a row named `bullet`, looked for in the text, since reading every table takes long."""
+    name = ('"%s":' % bullet).encode()
+    return next((entry for entry in files if name in Path(entry[0]).read_bytes()), None)
+
+
+def row_elsewhere(root, bullet):
+    """A row of another playable character's tables, or None: a character with a second form uses that form's rows."""
+    roles = Path(root).joinpath(*ROLE_FOLDER)
+    files = [path for character in sorted(roles.glob("*/*")) for path in table_files(character)]
+    found = _file_with(stamped(files), bullet)
+    return _rows((found,)).get(bullet) if found else None
 
 
 def group_times(root, package):
@@ -125,7 +157,7 @@ def notifies_for(root, animation_key, notify, rate):
     rows = table(root, animation_key)
     made, lines = [], []
     for number, (bullet, count) in enumerate(found):
-        row = rows.get(bullet)
+        row = rows.get(bullet) or row_elsewhere(root, bullet)
         if row is None:
             lines.append("bullet %s: no row in %s, not placed" % (bullet, TABLE))
             continue

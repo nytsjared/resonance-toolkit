@@ -27,7 +27,8 @@ LAYER_TAG = map_environment.CLOUD_LAYER_TAG
 PREFAB_CLASS = "BP_CloudPrefab_C"
 PREFAB_COMPONENT = "Cloud_Top"
 MESH_FILE = "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Mesh/CloudTop_lods.uemodel"
-PRESET_FOLDER = "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA"
+PRESET_FOLDERS = ("Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA",
+                  "Client/Content/Aki/Render/DefaultGI/LevelGIData")      # the second: newer areas, beside their weathers
 LAYER_SCALE = 4500.0
 # (preset field, scene property): the preset's numbers; a field the preset leaves out is not written.
 PRESET_FIELDS = (
@@ -45,11 +46,15 @@ PICTURES = (("mask", MASK_NODE, "Non-Color"), ("noise", NOISE_NODE, "sRGB"))
 # ------------------------------------------------------------------- reading the preset
 
 def preset_file(export_root, kind):
-    """The exported preset asset for a cloud type (`DA_<type>.json`), or None."""
-    folder = Path(export_root) / PRESET_FOLDER
-    if not kind or not folder.is_dir():
+    """The exported preset asset for a cloud type (`DA_<type>.json`; a few leave `Cloud_` out of the name), or None."""
+    if not kind:
         return None
-    return next(iter(sorted(folder.rglob("DA_%s.json" % kind))), None)
+    for name in dict.fromkeys((kind, kind.removeprefix("Cloud_"))):
+        for folder in PRESET_FOLDERS:
+            found = sorted((Path(export_root) / folder).rglob("DA_%s.json" % name))
+            if found:
+                return found[0]
+    return None
 
 
 def preset(export_root, kind):
@@ -107,7 +112,7 @@ def _mesh_path(manifest, export_root, entry):
     meshes = manifest.block("meshes")
     index = entry.get("mesh") if entry is not None else None
     mesh = meshes[int(index)] if index is not None and 0 <= int(index) < len(meshes) else {}
-    for name in (mesh.get("file"), mesh.get("file_all_lods"), MESH_FILE):
+    for name in (mesh.get("file"), mesh.get("file_all_lods"), MESH_FILE, MESH_FILE.replace("_lods.", ".")):
         if name and (Path(export_root) / name).is_file():
             return Path(export_root) / name
     return None

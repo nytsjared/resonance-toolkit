@@ -102,6 +102,15 @@ def cached(func):
     return wrapper
 
 
+def cached_steps(func):
+    """Run the job (`core/steps.py`) `func` makes inside `cache_scope()`, from its first step to its last."""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        with cache_scope():
+            return (yield from func(*args, **kwargs))
+    return wrapper
+
+
 def _parse(path):
     try:
         with open(str(path), "r", encoding="utf-8") as handle:

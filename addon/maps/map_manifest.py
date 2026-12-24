@@ -213,6 +213,19 @@ def find(export_root):
     return sorted(found)
 
 
+def folder_stamp(export_root):
+    """What tells that a map file was added or removed: the change times of the `Map` folder and the folders in it."""
+    folder = map_folder(export_root)
+    if folder is None:
+        return None
+    try:
+        with os.scandir(folder) as entries:
+            inner = sorted((e.name, e.stat().st_mtime_ns) for e in entries if e.is_dir())
+        return folder.stat().st_mtime_ns, tuple(inner)
+    except OSError:
+        return None
+
+
 def scan(export_root):
     """A Listing for every manifest under the export root, sorted by path."""
     return [listing(path) for path in find(export_root)]
@@ -401,6 +414,9 @@ class Manifest:
 
 def load(path):
     """The whole manifest as a Manifest. Raises ManifestError when the pre-check fails or the file is not JSON."""
+    if Path(path).is_dir():
+        raise ManifestError("this is a folder, not a map file: choose the map in the Map list, or a %s...%s file"
+                            % (PREFIX, SUFFIX))
     try:
         with open(path, "rb") as handle:
             data = json.load(handle)
