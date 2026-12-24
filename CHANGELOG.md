@@ -8,6 +8,7 @@
 - **Messages** say what to do in Resonance Toolkit: Studio, not in FModel.
 - **Map import:** a mineral material no longer stops the import with "substring not found". A material that can't be set up is skipped and reported, and the rest of the map is imported.
 - **Map brightness:** interiors such as Order of the Deep were far too bright, with white floors, pillars and walls. Import the map again after the update; a new export isn't needed.
+- **Map Effects:** floating dust shows as small specks, not as white squares. It doesn't move yet.
 - **Map sky:** clouds, moon, stars and sky reflections that were missing from every export are now part of **Essentials ▸ Shader assets and tables**. Export it once more after the update.
 - **Map panel:** the list updates by itself after an export, and it says what to do when it is empty. A folder in **File** gets a clear message.
 - **Import Effects:** clips with many particle effects import much faster, and the progress bar keeps moving.

@@ -12,7 +12,8 @@ translucent colour for waterfalls, tinted by the effect's colour values. They mo
 
 A mesh whose material chain ends in a master the add-on has built (`effects/masters/airwall.py`: the window light
 beams) gets the real material instead: a copy of the master's template filled from the material instance chain and the
-actor's own values, with its pictures read from the export. Other meshes keep the stand-in.
+actor's own values, with its pictures read from the export. Other meshes keep the stand-in, but for a box of cards
+(floating dust): `map_effect_cards` draws its small specks, or the effect is left out.
 """
 
 import json
@@ -22,7 +23,7 @@ from types import SimpleNamespace
 import bpy
 
 from ..core import json_read, prefs
-from . import map_meshes, map_placeholders, map_space
+from . import map_effect_cards, map_meshes, map_placeholders, map_space
 
 USE = "ww_map_effects"              # the scene switch
 FORMAT = "wuwa.map_effects"
@@ -320,15 +321,24 @@ def build(ctx):
                 mesh = meshes[path] = map_meshes._import_mesh(ctx, path, path.stem)
             if mesh is None:
                 continue
+            cards = None
+            if map_effect_cards.handles(renderer):
+                cards, why = map_effect_cards.build(ctx, real_state(ctx), row, actor, emitter, renderer,
+                                                    mesh_index(row, emitter, renderer), mesh, path)
+                if cards is None:
+                    name = (row.get("data_asset") or row.get("system") or actor).rsplit("/", 1)[-1]
+                    skipped.setdefault((name, why), []).append(actor)
+                    continue
             if collection is None:
                 collection = bpy.data.collections.new("%s %s" % (ctx.place, LABEL))
                 ctx.collection.children.link(collection)
-            obj = bpy.data.objects.new("%s %s" % (actor.rsplit(":", 1)[-1], emitter), mesh)
+            obj = cards or bpy.data.objects.new("%s %s" % (actor.rsplit(":", 1)[-1], emitter), mesh)
             obj.location = location
             obj.rotation_mode = "QUATERNION"
             obj.rotation_quaternion = rotation
-            obj.scale = tuple(scale[i] * float(renderer["particle_scale"][i]) for i in range(3))
-            real = real_materials(ctx, row, actor, emitter, renderer, mesh_index(row, emitter, renderer), obj)
+            # The cards carry their own size.
+            obj.scale = tuple(scale) if cards else tuple(scale[i] * float(renderer["particle_scale"][i]) for i in range(3))
+            real = cards or real_materials(ctx, row, actor, emitter, renderer, mesh_index(row, emitter, renderer), obj)
             if real:
                 real_built += 1
             else:
@@ -349,6 +359,9 @@ def build(ctx):
             ctx.effect_actors.add(actor)
             ctx.placed_ids.append(actor)
             built[kind] = built.get(kind, 0) + 1
+    for mesh in meshes.values():
+        if mesh is not None and mesh.users == 0:                      # the box the cards were copied from
+            bpy.data.meshes.remove(mesh)
     if real_built:
         from ..effects.masters import airwall
         state = real_state(ctx)
