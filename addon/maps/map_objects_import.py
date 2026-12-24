@@ -62,7 +62,7 @@ def import_steps(rows, scene, context=None, export_root=None, centre=None, on_st
     unavailable = [r for r in rows if map_objects.reason_not_importable(r, export_root)]
     rows = [r for r in rows if r not in unavailable]
     if not rows:
-        return None, "none of the picked meshes is in the export yet: export them in FModel first"
+        return None, "none of the picked meshes is in the export yet: export them in the Studio first"
     centre = Vector(centre) if centre is not None else (_cursor(scene, context) or Vector((0.0, 0.0, 0.0)))
     manifest = map_objects.manifest_of(rows, export_root)
     ctx = make_context(rows, scene, world, export_root, manifest, on_step)

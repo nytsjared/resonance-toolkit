@@ -75,7 +75,7 @@ def read(root, key=None):
     if export_layout.old_layout(root):
         return None, export_layout.OLD_LAYOUT_HINT
     return None, folder_note or ("no %s beside the clip, so no notify effects are placed (run Essentials > Rebuild timings in "
-                                 "the FModel fork)" % FOLDER_FILE)
+                                 "the Studio)" % FOLDER_FILE)
 
 
 def all_animations(root, under=None):
@@ -432,7 +432,7 @@ def place_steps(ctx, armature, anim_path, root, frames, nested=None, pick=None):
         animation = animation_of(data, key)
     if animation is None:
         ctx.report.note("effect: %s has no entry in its folder's %s, so no notify effects are placed (run "
-                        "Essentials > Rebuild timings in the FModel fork)" % (key or Path(anim_path).name, FOLDER_FILE))
+                        "Essentials > Rebuild timings in the Studio)" % (key or Path(anim_path).name, FOLDER_FILE))
         return []
     if nested is None and not synthetic and not belongs(armature, animation):
         ctx.report.note("effect: %s plays on %s, not on %s's model, so its notifies are not "

@@ -8,7 +8,7 @@ from bpy.props import EnumProperty, IntProperty, StringProperty
 from ..core import package, prefs
 from ..core import report as report_module
 from ..vehicle import accessories, frame_effects, frame_glow, frame_parts, vehicle_import, vehicle_previews, vehicle_table, wrap_library, wraps
-from . import ops_setup, picker
+from . import ops_catalog, ops_setup, picker
 
 SHELF_ID = "VIEW3D_AST_ww_vehicle"
 WRAP_CATALOG_IDS = frozenset(wrap_library.catalog_id(part) for part in vehicle_table.PARTS)
@@ -76,7 +76,7 @@ class WW_OT_import_vehicle(ops_setup.AfterDialog, bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         if prefs.get(context) is None or vehicle_table.table(export_root(context)) is None:
-            cls.poll_message_set("the export has no vehicle table (run the FModel fork's Essentials > Model names)")
+            cls.poll_message_set("the export has no vehicle table (run Essentials > Model names in the Studio)")
             return False
         return context.mode == "OBJECT"
 
@@ -501,6 +501,7 @@ class WW_OT_setup_wrap_library(bpy.types.Operator):
         wrap_library.tidy_entries()
         context.preferences.is_dirty = True
         prefs.save(self)
+        ops_catalog.refresh_library(context)
         return finish(self, True, "Wrap library set up: %d wraps" % count, report)
 
 

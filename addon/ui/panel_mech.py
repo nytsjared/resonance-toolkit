@@ -14,7 +14,7 @@ ROOT_MARK = "ww_mech_root"
 PRESET_KEY = "ww_mech_preset"       # on the root: the id of the preset last applied
 TOLERANCE = 1e-3                    # two colours this close count as the same
 NO_EXPORT = "Export folder not found. Set it in the add-on preferences."
-NO_TABLE = "The export has no mech table (re-run Essentials > Model names in the FModel fork)."
+NO_TABLE = "The export has no mech table (run Essentials > Model names again in the Studio)."
 
 _preset_items = {}                  # kept alive: Blender keeps no copy of dynamic enum strings
 

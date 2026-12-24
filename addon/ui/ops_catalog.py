@@ -100,33 +100,19 @@ class VIEW3D_AST_ww_catalog_tools(CatalogShelf, bpy.types.AssetShelf):
 # ---------------------------------------------------------------------- opening a shelf
 
 def refresh_library(context):
-    """Blender re-reads the library's files, so a file written after the shelves first listed it shows. Returns
-    whether a refresh ran."""
-    try:
-        if bpy.ops.asset.library_refresh.poll():
-            bpy.ops.asset.library_refresh()
-            return True
-    except (RuntimeError, TypeError):
-        pass
-    # From the sidebar the operator has no library to refresh: the workspace names one ("All Libraries", as the
-    # shelves' pop-overs open on).
-    try:
-        with context.temp_override(asset_library_reference=context.workspace):
-            if bpy.ops.asset.library_refresh.poll():
-                bpy.ops.asset.library_refresh()
-                return True
-    except (RuntimeError, TypeError, AttributeError):
-        pass
-    # Writing the library's path again (the same value) makes Blender read the library anew, as an edit of the path
-    # in the Preferences does.
+    """Blender re-reads the library's files, so a file written after the shelves first listed it shows: it keeps the
+    list it made then until something clears it. Returns whether a refresh ran."""
+    ran = False
+    # Writing the library's path again (the same value) clears the list of "All Libraries", which every shelf and
+    # pop-over opens on, as an edit of the path in the Preferences does.
     entry = asset_library.registered()
     if entry is not None:
         try:
             entry.path = str(entry.path)
-            print("WW Catalog: library path written again")
-            return True
+            ran = True
         except (RuntimeError, TypeError, AttributeError):
             pass
+    # A shelf set to one library has a list of its own: Blender's Refresh, run in that shelf, clears it.
     for window in context.window_manager.windows:
         for area in window.screen.areas:
             if area.type != "VIEW_3D":
@@ -138,10 +124,10 @@ def refresh_library(context):
                     with context.temp_override(window=window, area=area, region=region):
                         if bpy.ops.asset.library_refresh.poll():
                             bpy.ops.asset.library_refresh()
-                            return True
+                            ran = True
                 except (RuntimeError, TypeError):
                     continue
-    return False
+    return ran
 
 
 def ensure(context, kind, armature):

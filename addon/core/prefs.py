@@ -9,6 +9,12 @@ from . import paths
 ADDON_PACKAGE = __package__.rpartition(".")[0]
 
 
+def _export_root_changed(self, _context):
+    """The open scene's missing pictures are read from the folder just chosen or typed."""
+    from . import moved_export
+    moved_export.find_pictures(self.export_root_override)
+
+
 class WW_AddonPreferences(bpy.types.AddonPreferences):
     bl_idname = ADDON_PACKAGE
 
@@ -38,6 +44,7 @@ class WW_AddonPreferences(bpy.types.AddonPreferences):
         description="Folder holding the Client folder. Leave empty to detect it from the "
                     "model's path",
         subtype="DIR_PATH",
+        update=_export_root_changed,
     )
 
     own_texture_limit: StringProperty(

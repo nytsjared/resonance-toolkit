@@ -8,7 +8,7 @@ from bpy.props import BoolProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
 from ..shading import effect_compendium
-from ..core import package, paths, pipeline, prefs, remove_character, report
+from ..core import moved_export, package, paths, pipeline, prefs, remove_character, report
 from ..core.context import SetupError
 from . import parts_list, stepped
 
@@ -77,7 +77,7 @@ class WW_OT_pick_compendium_blend(bpy.types.Operator, ImportHelper):
 
 
 class WW_OT_pick_export_folder(bpy.types.Operator):
-    """Choose the FModel export folder (the one holding Client), so models can be found before any is chosen"""
+    """Choose the exports folder of Resonance Toolkit: Studio (the one holding Client). Pictures this scene still looks for in an older folder are found again"""
 
     bl_idname = "ww.pick_export_folder"
     bl_label = "Choose Export Folder"
@@ -103,9 +103,10 @@ class WW_OT_pick_export_folder(bpy.types.Operator):
             self.report({"ERROR"}, "%s holds no %s folder and is not inside one" % (self.directory,
                                                                                    paths.CLIENT_DIR_NAME))
             return {"CANCELLED"}
-        addon_prefs.export_root_override = str(root)
+        addon_prefs.export_root_override = str(root)        # and this scene's pictures are looked for there
         prefs.save(self)
-        self.report({"INFO"}, "Export folder: %s" % root)
+        pictures = moved_export.sentence()
+        self.report({"INFO"}, "Export folder: %s" % root + ("; " + pictures if pictures else ""))
         return {"FINISHED"}
 
 
@@ -571,7 +572,7 @@ def export_check_text(context):
 
 
 class WW_OT_check_export(bpy.types.Operator):
-    """Check the export for what the chosen model needs before Run Setup: what the import needs, then what the optional features need (effects, physics, expressions, animation, weapons), each with the FModel action that brings it"""
+    """Check the export for what the chosen model needs before Run Setup: what the import needs, then what the optional features need (effects, physics, expressions, animation, weapons), each with what to export in the Studio"""
 
     bl_idname = "ww.check_export"
     bl_label = "Check Export"

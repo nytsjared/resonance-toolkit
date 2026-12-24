@@ -33,10 +33,10 @@ LIST_ROWS = 12
 GROUP_ICONS = {"All": "ASSET_MANAGER", "Characters": "USER", "Monsters": "GHOST_ENABLED", "NPCs": "COMMUNITY",
                "Weapons & Props": "MOD_ARRAY", "Miscellaneous": "OBJECT_DATA"}
 NO_ROOT = "Choose the export folder first (Get Started, or the Preferences)"
-NO_NAMES = "No game names: run Essentials > Model names in FModel"
+NO_NAMES = "No game names: run Essentials > Model names in the Studio"
 READING = "Reading the export for Find Model… (the first time takes a few seconds)"
-MISSING = "not exported: export it in FModel"
-NOT_EXPORTED = "%s is not in the export yet: export it in FModel, then Refresh"
+MISSING = "not exported: export it in the Studio"
+NOT_EXPORTED = "%s is not in the export yet: export it in the Studio, then Refresh"
 SWAPS = "replaces %s, which is the whole default outfit"
 
 # The game's icons, loaded as their rows are first drawn (Blender draws only the rows in view), kept for the session.

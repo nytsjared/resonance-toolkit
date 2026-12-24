@@ -541,8 +541,8 @@ def read_inputs(ctx):
     if export_layout.old_layout(root):
         ctx.report.warn(CATEGORY, export_layout.OLD_LAYOUT_HINT)
     else:
-        ctx.report.note("effect: no attachments file for this model in the export, so nothing is placed (run the "
-                        "FModel fork's effect extractor on its blueprint)")
+        ctx.report.note("effect: no attachments file for this model in the export, so nothing is placed (export "
+                        "the character again in the Studio)")
     return None, None
 
 

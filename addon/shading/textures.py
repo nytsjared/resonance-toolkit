@@ -65,7 +65,7 @@ def colorspace_for(image_path, report=None):
     space, step = lookup(image_path)
     if report is not None and step == NAME_RULE:
         _warn_once(report, "texture", "%s: colour space %s is the name rule's guess -- it has no texture JSON beside "
-                                      "it (FModel's Write Missing Texture JSONs writes them for an older export)"
+                                      "it (exporting the model again in the Studio writes one)"
                    % (Path(image_path).name, space))
     return space
 

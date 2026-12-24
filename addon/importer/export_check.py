@@ -25,11 +25,11 @@ MISSING_IMPORT = "ww_missing_import"      # on the text: how many items each gro
 MISSING_OPTIONAL = "ww_missing_optional"
 MODEL = "ww_checked_model"                # and the model it checked
 
-PROPERTIES = "Export Properties (.json) on the model's Model folder"
-TEXTURES = "Export Textures on the folders the materials name (the whole Character/Role folder: characters borrow)"
-SHADER_ASSETS = "the FModel fork's Essentials > Shader assets"
-MODEL_NAMES = "the FModel fork's Essentials > Model names"
-EXTRACTOR = "the FModel fork's effect extractor on the character's blueprint"
+PROPERTIES = "export the model again in the Studio"
+TEXTURES = "export the model again in the Studio, which brings the textures its materials name"
+SHADER_ASSETS = "Essentials > Shader assets in the Studio"
+MODEL_NAMES = "Essentials > Model names in the Studio"
+EXTRACTOR = "export the character again in the Studio"
 
 
 class Item:
@@ -129,10 +129,10 @@ def physics_items(model, root):
     path = kawaii.blueprint_path(model)
     if not path.is_file():
         return [Item(OPTIONAL, "the chain physics blueprint ABP_%s_PC.json (Bake Physics)" % model.stem,
-                     "Export Properties (.json) on the model's folder")]
+                     PROPERTIES)]
     _groups, _path, missing = kawaii.groups(model, root)
     return [Item(OPTIONAL, "the physics curve %s" % Path(m).stem,
-                 "Export Properties (.json) on %s" % Path(m).parent.relative_to(root).as_posix())
+                 PROPERTIES)
             for m in sorted(missing)]
 
 
@@ -191,7 +191,7 @@ def run(model_paths):
         return [], None, "choose a model file first"
     root = prefs.export_root(models[0])
     if root is None:
-        return [], None, "%s is not inside an FModel export (no Client/Content/Aki above it)" % models[0].name
+        return [], None, "%s is not inside an export of the Studio (no Client/Content/Aki above it)" % models[0].name
     items = import_items([m for m in models if m.is_file()], root)
     if kinds.kind_of(models[0]) == kinds.ROLE:
         model = models[0]

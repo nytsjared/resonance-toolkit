@@ -152,8 +152,8 @@ def identify(ctx, new_objects):
         names = kinds.english_names(ctx.model_path)
         missing = kinds.names_missing(ctx.model_path)
         if missing:
-            ctx.report.warn("setup", "the export has no %s, so models are named by their files: run the FModel "
-                                     "fork's Essentials > Model names" % missing)
+            ctx.report.warn("setup", "the export has no %s, so models are named by their files: run "
+                                     "Essentials > Model names in the Studio" % missing)
         if names or (not ctx.character and kinds.kind_of(ctx.model_path) != kinds.ROLE):
             ctx.character = kinds.character_name(ctx.model_path)
         if len(names) > 1:

@@ -19,7 +19,7 @@ MAJOR = 1
 CATALOG = ("Client", "Content", "Aki", "WW_MeshCatalog.json")
 ALL = "All"
 GAP = 0.1                       # the space between objects laid in a row, as a share of the larger of the two sizes
-NO_FILE = "not exported: export it in FModel"
+NO_FILE = "not exported: export it in the Studio"
 LODS_SUFFIX = "_lods.uemodel"
 
 _cache = {}                     # {path: (modification time, size, rows, problem)}
@@ -57,7 +57,7 @@ def read(export_root):
     the file changed."""
     path = catalog_file(export_root)
     if path is None or not path.is_file():
-        return [], "no mesh catalog in the export: export objects with the World Asset Picker in FModel first"
+        return [], "no mesh catalog in the export: export objects on the Studio's World assets page first"
     stat = path.stat()
     found = _cache.get(path)
     if found is not None and found[:2] == (stat.st_mtime, stat.st_size):

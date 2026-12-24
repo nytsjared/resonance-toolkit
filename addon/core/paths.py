@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 
 CLIENT_DIR_NAME = "Client"
+# The two folders at the top of an export, and what each of them holds.
+TOP_DIR_NAMES, INNER_DIR_NAMES = ("client", "engine"), ("content", "plugins")
 
 
 def to_path(value):
@@ -54,9 +56,20 @@ def resolve_export_root(model_path, override=None):
     return find_export_root(model_path)
 
 
+def split_export(path):
+    """An exported file's path as (the folder holding `Client` and `Engine`, the rest from there on); (None, None) when
+    it is in no export. A folder further up may be called Client too, so it is the last one that holds `Content`."""
+    parts = path.parts if path is not None else ()
+    names = [part.lower() for part in parts]
+    for index in range(len(parts) - 2, 0, -1):
+        if names[index] in TOP_DIR_NAMES and names[index + 1] in INNER_DIR_NAMES:
+            return Path(*parts[:index]), Path(*parts[index:])
+    return None, None
+
+
 def relocate(stored, root):
     """A path a saved scene stored, as a Path: as it is while it exists; else the same file under `root` (the folder
-    holding `Client`), when the stored path has a `Client` folder and the file is there; else as it is.
+    holding `Client`), when the stored path is in an export and the file is there; else as it is.
 
     This is how a scene keeps working after the export moved (another folder, another drive, another machine): the user
     picks the export folder again, and every stored model, clip and cues path is read from there.
@@ -65,11 +78,10 @@ def relocate(stored, root):
     root = to_path(root)
     if path is None or root is None or path.exists():
         return path
-    parts = path.parts
-    index = next((i for i, part in enumerate(parts) if part.lower() == CLIENT_DIR_NAME.lower()), None)
-    if index is None:
+    _old, inside = split_export(path)
+    if inside is None:
         return path
-    moved = root.joinpath(*parts[index:])
+    moved = root / inside
     return moved if moved.exists() else path
 
 

@@ -177,7 +177,7 @@ def check_manifest(ctx):
     try:
         manifest = json.loads((Path(root) / MANIFEST).read_text(encoding="utf-8"))
     except OSError:
-        report.warn("texture", "the export has no %s: run the FModel fork's Essentials > Shader assets, which brings the "
+        report.warn("texture", "the export has no %s: run Essentials > Shader assets in the Studio, which brings the "
                                "atlases and the textures no character export has" % Path(MANIFEST).name)
         return
     except ValueError:

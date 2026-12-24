@@ -590,7 +590,7 @@ def register():
     map_area.register()
     setattr(bpy.types.Scene, PATH, StringProperty(
         name="Manifest", subtype="FILE_PATH",
-        description="The map manifest to import (WW_Map_*.json, written by the FModel exporter)"))
+        description="The map manifest to import (WW_Map_*.json, written by the Studio)"))
     setattr(bpy.types.Scene, MAP, EnumProperty(
         name="Map", items=map_items, update=map_changed,
         description="The region whose exported sections the list shows, grouped by country as in the game's map. "

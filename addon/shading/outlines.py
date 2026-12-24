@@ -364,9 +364,9 @@ def prepare(ctx):
         bangs_mask(ctx, copy)
         body_clip(ctx, copy, chain)
     for parent, parts in sorted(flat_parents.items()):
-        ctx.report.warn("json", "%s is FModel's flat summary, not the package JSON (it has no "
+        ctx.report.warn("json", "%s is only a summary, not the material's full JSON (it has no "
                                 "Parent), so %d outline(s) cannot reach their master and are "
-                                "not built: %s. Re-export it with Save Properties (.json)"
+                                "not built: %s. Export the model again in the Studio"
                         % (parent, len(parts), ", ".join(parts)))
     if skipped:
         ctx.report.note("material: no outline on %d part(s): %s"

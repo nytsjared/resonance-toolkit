@@ -105,7 +105,7 @@ VISION_TYPES = {"Role": "Characters", "Tuanzi": "Cubes"}
 # thumbnails by, so a row's first file is the key its picture is found under).
 NOT_A_MODEL = re.compile(r"^MI_|_PhysicsAsset$|_Skeleton$|^T_|^ABP_|^AM_|_Anim$|MorphTargets$", re.IGNORECASE)
 NOT_A_MODEL_FOLDER = re.compile(r"(^|/)(CommonAnim|MorphTargetAsset)/", re.IGNORECASE)
-MISSING_NOTE = "export it in FModel"
+MISSING_NOTE = "export it in the Studio"
 # A catalog name that is an internal label rather than game text: no space, and an underscore or a digit.
 # The fork's picker tells same-named entries apart with a bracketed file name or number ("Mourning Aix
 # (ML1AiShengGuYuanMd00502)", "Mourning Aix (2)"); Find Model does that itself, so it comes off.

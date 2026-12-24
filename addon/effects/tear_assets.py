@@ -99,7 +99,7 @@ def mesh(ctx, package, name):
     from ..shading import shader_assets
     path = shader_assets.mesh_file(ctx, package)
     if path is None:
-        raise TearError("%s.uemodel is not in the export: run the FModel fork's Essentials > Shader assets"
+        raise TearError("%s.uemodel is not in the export: run Essentials > Shader assets in the Studio"
                         % package.rsplit("/", 1)[-1])
     before = set(bpy.data.objects)
     ueformat.import_model(path, report=ctx.report, scene=ctx.scene)

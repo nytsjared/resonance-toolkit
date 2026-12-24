@@ -27,9 +27,8 @@ CATEGORIES = (
 # Shown at the end of a report that names a texture file nothing could find. A JSON asking
 # for a file that is not on disk almost always means the export is incomplete.
 EXPORT_HINT = (
-    "Some textures the JSONs name are not on disk. Check the export covers everything: "
-    "the whole Character/Role folder, since characters borrow each other's textures, plus "
-    "Export Textures and Export Properties (.json) on this character's Model folder.")
+    "Some textures the materials name are not in the export. Export the model again in the Studio: it brings the "
+    "textures along, also those a character borrows from another.")
 
 
 TEXT_NAME = "WW_Setup_Report"

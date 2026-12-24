@@ -226,7 +226,7 @@ The same buttons are in Edit ▸ Preferences ▸ Add-ons ▸ Resonance Toolkit. 
 
 - **Older scenes** keep their old shaders until you open them and press **Scene ▸ Refresh Materials**. It keeps your own changes.
 - **After a game update:** export your characters again, and also **Essentials ▸ Shader assets and tables**.
-- **You moved the export folder:** choose it again in Edit ▸ Preferences ▸ Add-ons ▸ Resonance Toolkit ▸ **Choose Export Folder**.
+- **You moved or renamed the export folder:** choose it again in Edit ▸ Preferences ▸ Add-ons ▸ Resonance Toolkit, with the folder button in the **Export** row. The open scene finds its pictures there, and older scenes do the same when you open them.
 - **Rendering on another computer:** use File ▸ External Data ▸ **Pack Resources** and save. The file then holds its textures and renders without the add-on.
 
 ### Install from the update address

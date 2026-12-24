@@ -11,7 +11,7 @@ from bpy.props import BoolProperty, BoolVectorProperty, EnumProperty, StringProp
 
 from ..core import prefs
 from ..library import asset_library, model_library
-from . import ops_setup, picker
+from . import ops_catalog, ops_setup, picker
 
 SHELF_ID = "VIEW3D_AST_ww_models"
 NOT_EXPORTED = "%s is not in the export any more; run Check Model Library"
@@ -233,7 +233,7 @@ class WW_OT_library_setup(bpy.types.Operator):
             if not tiles:
                 row.label(text="none in the export")
             elif not pictured:
-                row.label(text="%s tiles, no pictures: export FModel's %s thumbnails first"
+                row.label(text="%s tiles, no pictures: export the %s thumbnails in the Studio first"
                                % (format(tiles, ","), kind.thumbnails or kind.label))
             else:
                 row.label(text="%s tiles · %s pictured · %s · %s"
@@ -355,6 +355,8 @@ class WW_OT_library_build(bpy.types.Operator):
         self.report({"WARNING"} if cancelled else {"INFO"},
                     ("Model library: cancelled; written: %s" if cancelled else "Model library written: %s") % labels)
         screen = getattr(context, "screen", None)      # None when Blender cancels the build during a file load
+        if self.written and screen is not None:
+            ops_catalog.refresh_library(context)        # else the shelf stays as it was until its own Refresh
         for area in (screen.areas if screen is not None else ()):
             area.tag_redraw()
         return {"CANCELLED"} if cancelled else {"FINISHED"}
@@ -441,6 +443,7 @@ class WW_OT_library_register(bpy.types.Operator):
         wrap_library.tidy_entries()
         context.preferences.is_dirty = True
         prefs.save(self)
+        ops_catalog.refresh_library(context)
         return {"FINISHED"}
 
 
