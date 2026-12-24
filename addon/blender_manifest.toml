@@ -13,6 +13,7 @@ blender_version_min = "5.3.0"
 tags = ["Import-Export", "Material"]
 
 [permissions]
+network = "Look for new versions of the add-on and download them"
 files = "Read the game export and write the model library and baked maps"
 
 [build]

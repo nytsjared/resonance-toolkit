@@ -1,6 +1,6 @@
 """The model library's operators and its asset shelf: Set Up Model Library (the dialog and the build that writes a
-kind a few hundred assets per timer step), Check for Updates, Update, Register Library, the Model Shelf toggle, and the
-shelf's click: a confirm, then the same import Run Setup does with the tile's row in the parts list.
+kind a few hundred assets per timer step), Check Model Library, Update Library, Register Library, the Model Shelf
+toggle, and the shelf's click: a confirm, then the same import Run Setup does with the tile's row in the parts list.
 
 What the panel line shows comes from module state filled by the operators (`status`), never by reading the export
 while drawing.
@@ -14,7 +14,7 @@ from ..library import asset_library, model_library
 from . import ops_setup, picker
 
 SHELF_ID = "VIEW3D_AST_ww_models"
-NOT_EXPORTED = "%s is not in the export any more; run Check for Updates"
+NOT_EXPORTED = "%s is not in the export any more; run Check Model Library"
 # The Parts choice shows this many alternative groups and other parts at most.
 ALTERNATIVES, OTHERS = 3, 8
 # Two lines: one is cut off at the dialog's width.
@@ -370,7 +370,7 @@ class WW_OT_library_build(bpy.types.Operator):
 class WW_OT_library_check(bpy.types.Operator):
     """Compare the model library with the export: new, changed and removed models per kind"""
     bl_idname = "ww.library_check"
-    bl_label = "Check for Updates"
+    bl_label = "Check Model Library"
 
     @classmethod
     def poll(cls, context):
@@ -414,7 +414,7 @@ class WW_OT_library_hide_tabs_note(bpy.types.Operator):
 class WW_OT_library_update(bpy.types.Operator):
     """Rebuild only the kinds that changed in the export"""
     bl_idname = "ww.library_update"
-    bl_label = "Update"
+    bl_label = "Update Library"
 
     @classmethod
     def poll(cls, context):
@@ -761,7 +761,7 @@ class VIEW3D_AST_ww_models(bpy.types.AssetShelf):
 
 def draw_line(layout, context):
     """The Import panel's first rows, the ways to choose a model: a ready library shows Browse Models… with Find
-    Model (search by name), Show Model Shelf and Check for Updates as icons beside it, then the shelf's view; else
+    Model (search by name), Show Model Shelf and Check Model Library as icons beside it, then the shelf's view; else
     Find Model, then what state the library is in and the one button that moves it on."""
     root = export_root(context)
     state = asset_library.state()

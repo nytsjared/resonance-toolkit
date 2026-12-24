@@ -38,7 +38,7 @@ New here? Do [From game to first render](start.md) first. It takes you to a fini
 
 The shader files are inside the add-on. You don't open or choose them.
 
-**Want Blender to tell you about new versions?** Then skip step 2 and install from the [update address](#install-from-the-update-address) instead.
+**New versions:** the add-on can look for them and install them itself. See [Update the add-on](#update-the-add-on).
 
 **The first time**, the Import panel shows a **Get Started** box. Press **Choose Export Folder** and pick the Studio's `Exports` folder. The box disappears when everything is set.
 
@@ -209,7 +209,21 @@ A single block is removed with the X on its row.
 
 ## 13. Update, move and share files
 
-- **New add-on version:** install the new zip over the old one and restart Blender. Your settings and model library stay. If you use the update address, press **Update** beside the add-on in Get Extensions.
+### Update the add-on
+
+1. Save your file.
+2. Open the **Updates** panel at the bottom of the RK WuWa tab and press **Check for Updates**. If Blender may not go online yet, press **Allow Online Access…** first.
+3. When there is a new version, press **Update**. **What's New** opens its release page in your browser.
+4. Restart Blender.
+
+Your settings, your model library and your scenes stay. If something goes wrong, the old version stays and the panel says why.
+
+The same buttons are in Edit ▸ Preferences ▸ Add-ons ▸ Resonance Toolkit. There you can also tick **Check for Updates Once a Day**. It is off at first. The add-on asks GitHub for the newest version and sends only your Blender version, nothing about you or your files.
+
+**Version 1.0.0 doesn't have these buttons yet.** Install the new zip over it once, with **Install from Disk**.
+
+### Older scenes, exports and other computers
+
 - **Older scenes** keep their old shaders until you open them and press **Scene ▸ Refresh Materials**. It keeps your own changes.
 - **After a game update:** export your characters again, and also **Essentials ▸ Shader assets and tables**.
 - **You moved the export folder:** choose it again in Edit ▸ Preferences ▸ Add-ons ▸ Resonance Toolkit ▸ **Choose Export Folder**.
@@ -217,7 +231,7 @@ A single block is removed with the X on its row.
 
 ### Install from the update address
 
-With this, Blender can look for new versions by itself.
+This is another way: Blender's own update list shows new versions too. You don't need it if you use the Updates panel.
 
 1. Open Edit ▸ Preferences ▸ Get Extensions ▸ **Repositories**, press **+** and choose **Add Remote Repository**.
 2. Paste this address, tick **Check for Updates on Startup** and confirm. Blender may ask you to allow online access.

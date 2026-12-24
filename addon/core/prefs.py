@@ -72,8 +72,18 @@ class WW_AddonPreferences(bpy.types.AddonPreferences):
         default=True,
     )
 
+    check_daily: BoolProperty(
+        name="Check for Updates Once a Day",
+        description="Look for a new version of the add-on on GitHub, at most once a day, a few seconds after Blender "
+                    "starts. Needs Blender's Allow Online Access. Nothing is installed by itself",
+        default=False,
+    )
+
     def draw(self, context):
+        from ..ui import ops_update
         layout = self.layout
+        ops_update.draw(layout.box(), context)
+        layout.prop(self, "check_daily")
         layout.prop(self, "shader_blend_path")
         layout.prop(self, "compendium_blend_path")
         layout.prop(self, "world_blend_path")

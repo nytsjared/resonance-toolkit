@@ -2,6 +2,8 @@
 
 ## 1.0.1
 
+- **Updates:** the add-on can look for a new version and install it. The buttons are in the new **Updates** panel and in the Preferences. A daily check is possible, but off at first.
+- **Model library:** its buttons are now called **Check Model Library** and **Update Library**.
 - **Map import:** a mineral material no longer stops the import with "substring not found". A material that can't be set up is skipped and reported, and the rest of the map is imported.
 - **Map sky:** clouds, moon, stars and sky reflections that were missing from every export are now part of **Essentials ▸ Shader assets and tables**. Export it once more after the update.
 - **Map panel:** the list updates by itself after an export, and it says what to do when it is empty. A folder in **File** gets a clear message.

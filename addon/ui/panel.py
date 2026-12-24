@@ -2,7 +2,8 @@
 
 Import first (with Get Started until the add-on's files are found), then the panels of the selected character --
 Look, Rig, Weapon, Animation, Face, Physics, Blocks, Effect Tools, Clean Up -- each naming the character on the right
-of its header and acting on it (`state_list.chosen`, any kind), then the file-wide Scene, closed. A panel only draws
+of its header and acting on it (`state_list.chosen`, any kind), then the file-wide Scene and the add-on's Updates,
+closed. A panel only draws
 when it applies; a control that could apply but cannot run now is greyed, its tooltip saying why. On and off settings
 are checkboxes whose properties read the real state (`props`). The paths are in the add-on's Preferences. Each panel
 can be collapsed, pinned or reordered with Blender's own panel tools.
@@ -17,7 +18,7 @@ from ..face import face_curves, face_presets
 from ..rig import metarig, modes, rig_generate, skeleton
 from ..shading import mipmaps, texture_limit
 from ..states import state_list
-from . import game_icons, ops_catalog, ops_library, ops_recipes, ops_setup, ops_tears, parts_list, status
+from . import game_icons, ops_catalog, ops_library, ops_recipes, ops_setup, ops_tears, ops_update, parts_list, status
 
 CATEGORY = package.SIDEBAR_TAB
 # The first row's icon by the model's kind.
@@ -139,6 +140,7 @@ class WW_PT_import(Panel, bpy.types.Panel):
     def draw(self, context):
         layout = self.layout
         scene = context.scene
+        ops_update.draw_notice(layout, context)
         if needs_start(context):
             draw_get_started(layout, context)
         # The ways to choose a model (the shelf and Find Model), then one list of parts: each row the part's name (it
@@ -827,6 +829,18 @@ class WW_PT_scene(Panel, bpy.types.Panel):
         layout.operator("ww.refresh_materials")
 
 
+# ---------------------------------------------------------------------- Updates
+
+class WW_PT_updates(Panel, bpy.types.Panel):
+    bl_label = "Updates"
+    header_icon = "FILE_REFRESH"
+    bl_order = 20                       # last, below the vehicle, map and mech panels
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        ops_update.draw(self.layout, context)
+
+
 # ---------------------------------------------------------------------- Paths, in the Preferences
 
 def draw_paths(layout, context):
@@ -853,7 +867,7 @@ def draw_paths(layout, context):
 
 
 PANELS = (WW_PT_import, WW_PT_look, WW_PT_rig, WW_PT_weapon, WW_PT_animation, WW_PT_face, WW_PT_physics,
-          WW_PT_blocks, WW_PT_effect_tools, WW_PT_cleanup, WW_PT_scene)
+          WW_PT_blocks, WW_PT_effect_tools, WW_PT_cleanup, WW_PT_scene, WW_PT_updates)
 
 
 def _effect_ages():
