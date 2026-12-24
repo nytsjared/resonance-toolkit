@@ -33,18 +33,18 @@ You need:
 
 ## 2. Take a character out of the game
 
-1. Start `FModel.exe` in the Studio's folder. It finds the game by itself in most cases. If it doesn't, pick the game's folder yourself. The Studio opens on its own; wait until the loading ring is gone.
-2. Open **Characters**. The first time, the list takes a few minutes to build.
-3. Click a character. At the bottom right, **Export into** shows where the files go. To change it, press the folder button beside it and choose a drive with enough space. Keep the path short, for example `D:\WuWa\Exports`: with a very long path, Windows can't open some map files.
-4. Under **Export options**, tick **All animations** if you want to use the game's animations. It is off at first, because it takes several minutes. Then press **Export**, and wait until **Queue** at the top right says "empty".
-5. Open **Essentials ▸ Shader assets and tables**. The Studio finds the add-on by itself, so install the add-on first. Don't change the ticks, and press **Export**. You do this once, and again after a game update. If no parts are shown, press **Change…** and choose `shader_assets.json` in the add-on's `data` folder. It is usually `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default\ww_setup\data`.
+1. Start `ResonanceToolkitStudio.exe` in the Studio's folder. It finds the game by itself in most cases. If it doesn't, choose the game's folder yourself. **First steps** on the start page leads you through the rest, one step at a time.
+2. **Where the files go:** at first, this is the `Export` folder beside the program. You can choose another one, for example on a drive with more space. Keep the path short, such as `D:\WuWa\Export`: with a very long path, Windows can't open some map files.
+3. **The files every model needs:** press **Export them now**. This takes about 5 minutes and 1.3 GB. You do it once, and again after a game update. Without these files, models look wrong in Blender.
+4. Open **Characters**. The first time, the list takes up to a minute to build. Then click a character.
+5. Under **Export options**, tick **All animations** if you want to use the game's animations. It is off at first, because it takes several minutes. Then press **Export**, and wait until **Queue** at the top right says "empty".
 
 ![The Characters page: choose a character, check the export options at the bottom right, then press Export](images/ST-1.png)
 
 ## 3. Bring it into Blender
 
 1. In the 3D view, press **N** and open the **RK WuWa** tab.
-2. Under **Get Started**, press **Choose Export Folder** and pick the same `Exports` folder that the Studio shows at **Export into**.
+2. Under **Get Started**, press **Choose Export Folder** and pick the same folder that the Studio shows at **Export into**.
 3. Press **Add Model** and type the character's name.
 4. Press **Run Setup** and wait for the line under the button. It often lists many warnings, even 50 or more. That is normal: if the character looks right, you can ignore them.
 

@@ -40,7 +40,7 @@ The shader files are inside the add-on. You don't open or choose them.
 
 **New versions:** the add-on can look for them and install them itself. See [Update the add-on](#update-the-add-on).
 
-**The first time**, the Import panel shows a **Get Started** box. Press **Choose Export Folder** and pick the Studio's `Exports` folder. The box disappears when everything is set.
+**The first time**, the Import panel shows a **Get Started** box. Press **Choose Export Folder** and pick your exports folder: the one the Studio shows at **Export into**. The box disappears when everything is set.
 
 ![The Import panel with the Get Started box](images/B-1.png)
 
@@ -172,7 +172,7 @@ Both need the game's names and icons: in the Studio, open **Essentials ▸ Shade
 
 You can import a piece of the game's world with its lighting. This part is new: some surfaces will look wrong, imports take long, and large areas need a lot of memory. **Start small.**
 
-1. In the Studio, open **Map export**, choose an area and export it. Map export has its own **Output folder**: set it to the same folder as **Export into** on the Characters page.
+1. In the Studio, open **Map export**, choose an area and export it. It uses the same exports folder as the other pages, unless you choose another one there.
 2. In Blender, open the **Map (Beta)** panel and choose the map and section. A new export appears there by itself after a few seconds. If the list is empty, the panel tells you which folder it looks in.
 3. Turn on **Import Only an Area** and place the box. **Open Map Window** shows the game's map under it.
 4. Look at the memory estimate, then press **Import Map**.

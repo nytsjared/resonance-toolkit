@@ -62,7 +62,7 @@ Most of the programming in this project was done by Claude, an AI model by Anthr
 ## Credits
 
 - [UEFormat](https://github.com/h4lfheart/UEFormat) by h4lfheart, which reads the model and animation files.
-- [FModel](https://github.com/4sval/FModel) by 4sval and its contributors, and the Wuthering Waves fork by EMIL, on which the Studio is built.
+- [FModel](https://github.com/4sval/FModel) by 4sval and its contributors, and the Wuthering Waves fork by EMIL, from which the Studio began.
 
 ## Licence
 
