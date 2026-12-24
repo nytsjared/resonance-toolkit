@@ -12,6 +12,8 @@
 - **Map sky:** clouds, moon, stars and sky reflections that were missing from every export are now part of **Essentials ▸ Shader assets and tables**. Export it once more after the update.
 - **Map panel:** the list updates by itself after an export, and it says what to do when it is empty. A folder in **File** gets a clear message.
 - **Import Effects:** clips with many particle effects import much faster, and the progress bar keeps moving.
+- **Physics for monsters, NPCs, weapons and hats:** **Bake Physics** now works on them too. It uses the game's settings where the game has them. For the other models it estimates them from the bones, and the panel says so.
+- **Bake Physics, Body Mesh collision:** after a fast move, some hair and cloth stayed stuck beside a collar or a skirt edge. It now goes back to its place.
 - **Physics panel:** it now says when the export has no physics files, instead of hiding.
 - **Rig:** posing both sides together works now (X-Axis Mirror and Paste Flipped). Before, the other arm or leg moved the opposite way. This needs a new rig: press **Remove Rig**, then **Generate Rig**. Poses that you keyed on the right side of an old rig don't fit the new one.
 - **Rig for monsters and NPCs:** **Generate Rig** now also works on monsters and NPCs with a human body, such as Satoris. For the others, the Rig panel says that they can't have one.

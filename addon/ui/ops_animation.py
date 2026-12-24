@@ -11,7 +11,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from ..animation import anim_import, kawaii, physics_bake, physics_groups
+from ..animation import anim_import, physics_bake, physics_groups, physics_source
 from ..rig import rig_generate, skeleton
 from ..face import face_curves, face_presets
 from ..core import report
@@ -293,23 +293,22 @@ def still_chosen(self, context):
 
 
 def physics_armature(context=None):
-    """The header's character, when the export has its chain physics."""
+    """The header's model, when it has chain physics to bake: the game's, or estimated from its bones."""
     armature = character(context)
-    model = physics_bake.model_of(armature)
-    return armature if model is not None and kawaii.blueprint_path(model).is_file() else None
+    return armature if physics_source.source(armature)[0] is not None else None
 
 
 def without_physics(context=None):
     """The header's character when it is a playable one whose export lacks its chain physics, else None."""
     armature = character(context)
     model = physics_bake.model_of(armature)
-    if model is None or kawaii.blueprint_path(model).is_file():
+    if model is None or physics_source.source(armature)[0] is not None:
         return None
     return armature if "/Character/Role/" in Path(model).as_posix() else None
 
 
 class WW_OT_bake_physics(ops_setup.AfterDialog, bpy.types.Operator):
-    """Simulate the game's hair, skirt and Piao physics over a frame range, following the rig or the imported animation, and key the result on the chains"""
+    """Simulate the hair, skirt and cloth physics over a frame range, following the rig or the imported animation, and key the result on the chains. A model without physics in the game gets typical values"""
 
     bl_idname = "ww.bake_physics"
     bl_label = "Bake Physics"
@@ -351,7 +350,7 @@ class WW_OT_bake_physics(ops_setup.AfterDialog, bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         if physics_armature(context) is None:
-            cls.poll_message_set("The export has no physics blueprint for the selected character")
+            cls.poll_message_set("The export has no physics for the selected model")
             return False
         return True
 
@@ -436,7 +435,7 @@ class WW_OT_bake_physics(ops_setup.AfterDialog, bpy.types.Operator):
 
 
 class WW_UL_physics_groups(bpy.types.UIList):
-    """The character's physics groups: on or off, and how strongly each follows its simulation."""
+    """The model's physics groups: on or off, and how strongly each follows its simulation."""
 
     def draw_item(self, context, layout, data, item, icon, active_data, active_property, index=0, flt_flag=0):
         # The name takes the larger share: it is the only way to tell the rows apart.
@@ -452,7 +451,7 @@ class WW_UL_physics_groups(bpy.types.UIList):
 
 
 class WW_OT_read_physics_groups(bpy.types.Operator):
-    """Read the selected character's physics groups from its physics blueprint into the list"""
+    """Read the selected model's physics groups into the list"""
 
     bl_idname = "ww.read_physics_groups"
     bl_label = "Read Groups"
@@ -465,7 +464,7 @@ class WW_OT_read_physics_groups(bpy.types.Operator):
     def execute(self, context):
         count = physics_groups.fill(physics_armature(context))
         if not count:
-            self.report({"WARNING"}, "no physics group in the blueprint")
+            self.report({"WARNING"}, "this model has no physics groups")
             return {"CANCELLED"}
         self.report({"INFO"}, "%d physics group(s)" % count)
         return {"FINISHED"}
@@ -580,7 +579,7 @@ class WW_OT_show_collider(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         if physics_armature(context) is None:
-            cls.poll_message_set("The export has no physics blueprint for the selected character")
+            cls.poll_message_set("The export has no physics for the selected model")
             return False
         return True
 

@@ -14,7 +14,9 @@ sleeve), add or move faces, and give selected faces another bone. Bake Physics r
 
 **The push.** A chain bone closer to the surface than its radius is pushed out along the face's normal to its radius,
 but never deeper than its animated place already is: a bone the animation puts inside the body (a hair root under the
-scalp) stays as deep as the animation has it. A bone further than `REACH_CM` under the surface is not found.
+scalp) stays as deep as the animation has it. Both places are measured against the same piece: where two pieces
+overlap (a collar over the neck), a chain that swung out from under one of them must be able to go back. A bone
+further than `REACH_CM` under the surface is not found.
 """
 
 import re
@@ -141,7 +143,7 @@ class Placed:
         return np.nonzero(gap <= reach)[0]
 
     def nearest(self, location, candidates):
-        """(signed distance cm, outward normal) of the nearest surface within `REACH_CM`, or None."""
+        """(signed distance cm, outward normal, piece) of the nearest surface within `REACH_CM`, or None."""
         if not len(candidates):
             return None
         candidates = np.asarray(candidates)
@@ -158,14 +160,22 @@ class Placed:
             local = to_local @ location
             co, normal, _index, distance = tree.find_nearest(local, reach if best is None else best[0])
             if co is not None and (best is None or distance < best[0]):
-                best = (distance, local, co, normal, rotation)
+                best = (distance, local, co, normal, rotation, k)
         if best is None:
             return None
-        _distance, local, co, normal, rotation = best
-        return (local - co).dot(normal) * 100.0, (rotation @ normal).normalized()
+        _distance, local, co, normal, rotation, piece = best
+        return (local - co).dot(normal) * 100.0, (rotation @ normal).normalized(), piece
 
-    def crossing(self, start, end, candidates):
+    def depth(self, location, piece):
+        """The signed distance in cm from one piece's surface, however far away."""
+        tree, to_local, _rotation = self.items[piece]
+        local = to_local @ location
+        co, normal, _index, _distance = tree.find_nearest(local)
+        return (local - co).dot(normal) * 100.0 if co is not None else 0.0
+
+    def crossing(self, start, end, candidates, animated):
         """(place cm, outward normal) where a move from outside a surface to behind it passes through, or None.
+        Going back to an `animated` place behind the same surface is not stopped.
 
         A thin open sheet (a coat panel) has no inside: a bone that passes through it in one step is behind it and
         the nearest-surface push alone would send it on through. A move from behind a surface out is not stopped."""
@@ -187,7 +197,8 @@ class Placed:
             co, normal, _index, distance = tree.ray_cast(origin, direction / span, span)
             if co is None or normal.dot(direction) >= 0.0:
                 continue
-            if best is None or distance / span < best[0]:
+            if (best is None or distance / span < best[0]) and not (
+                    (to_local @ animated - co).dot(normal) < 0.0 and self.depth(animated, k) < 0.0):
                 best = (distance / span, normal, rotation)
         if best is None:
             return None
@@ -230,18 +241,15 @@ class Collider:
         None) -> location. A move through a surface from outside is stopped on the outside first."""
         def collide(location, radius, animated, previous=None):
             if previous is not None:
-                crossed = placed.crossing(previous, location, candidates)
+                crossed = placed.crossing(previous, location, candidates, animated)
                 if crossed is not None:
                     where, normal = crossed
                     return where + normal * radius
             hit = placed.nearest(location, candidates)
             if hit is None or hit[0] >= radius:
                 return location
-            depth, normal = hit
-            allowed = radius
-            animated_hit = placed.nearest(animated, candidates)
-            if animated_hit is not None and animated_hit[0] < radius:
-                allowed = animated_hit[0]
+            depth, normal, piece = hit
+            allowed = min(radius, placed.depth(animated, piece))
             if depth < allowed:
                 location = location + normal * (allowed - depth)
             return location

@@ -1,9 +1,10 @@
-"""Per-group controls for Bake Physics: each of the character's physics groups switched on or off and scaled.
+"""Per-group controls for Bake Physics: each of the model's physics groups switched on or off and scaled.
 
-The list lives on the imported armature (`ww_physics_groups`), one row per node of the blueprint, filled when Bake
-Physics opens and kept between bakes. Every value starts at the game's: on, and every factor at 1, so a bake without
-changes is the game's tuning. The factors multiply the game's values rather than replace them, so a group's curves
-along its chains keep their shape:
+The list lives on the imported armature (`ww_physics_groups`), one row per node of the blueprint (or per
+estimated group, `physics_source`), filled when Bake Physics opens and kept between bakes. Every value starts at the
+game's: on, and every factor at 1, so a bake without changes is the game's tuning. An estimate's loose parts start
+switched off. The factors multiply the game's values rather than replace them, so a group's curves along its chains
+keep their shape:
 
 * Strength multiplies the node's weight (its `Alpha`, or the clip's weight curve), up to full weight;
 * Stiffness and Damping multiply the node's settings before its curves scale them along the chain;
@@ -24,6 +25,9 @@ class WW_PhysicsGroup(bpy.types.PropertyGroup):
     """One physics group of the character: its node, a readable name, and the bake's switches for it."""
 
     node: StringProperty(name="Node", description="The group's node in the game's physics blueprint")
+    estimated: BoolProperty(name="Estimated", default=False,
+                            description="Typical values, not the game's settings for this model")
+    starts: BoolProperty(name="Starts On", default=True, description="Whether the group is simulated when unchanged")
     use: BoolProperty(name="Simulate", default=True, description="Bake this group; off, its chains keep the "
                                                                   "animated pose")
     strength: FloatProperty(name="Strength", default=1.0, min=0.0, soft_max=2.0,
@@ -57,7 +61,9 @@ def unregister():
 
 
 def label(group):
-    """A readable name: the root bones' families without `Bone_` (`Hair`, `Piao_L_yiLing`) and how many roots."""
+    """A readable name: the estimate's own title, else the root bones' families without `Bone_` (`Hair`, `Piao_L_yiLing`) and how many roots."""
+    if group.get("title"):
+        return "%s (%d)" % (group["title"], len(group["roots"]))
     families = []
     for root in group["roots"]:
         match = re.match(r"\D+", root)
@@ -69,8 +75,8 @@ def label(group):
 
 
 def sync(armature, groups):
-    """The armature's list matched to `groups` (from the blueprint): rows kept by node, new ones added at the game's
-    values, rows of nodes no longer there removed."""
+    """The armature's list matched to `groups`: rows kept by node, new ones added at the game's values (an estimate's
+    loose parts switched off), rows of nodes no longer there removed."""
     rows = getattr(armature, LIST)
     wanted = [g["node"] for g in groups]
     for index in reversed(range(len(rows))):
@@ -85,7 +91,8 @@ def sync(armature, groups):
             name = "%s %d" % (name, names[name])
         if group["node"] not in have:
             row = rows.add()
-            row.node = group["node"]
+            row.node, row.use = group["node"], group.get("use", True)
+            row.starts, row.estimated = row.use, bool(group.get("title"))
         row = next(r for r in rows if r.node == group["node"])
         row.name, row.alpha, row.curve = name, group["alpha"], group["alpha_curve"] or ""
     order = {node: i for i, node in enumerate(wanted)}
@@ -97,30 +104,29 @@ def sync(armature, groups):
 
 
 def fill(armature):
-    """Read the character's groups from its physics blueprint into its list (`sync`). Run Setup, Bake Physics and
-    the panel's Read Groups call it; a draw cannot write the list. Returns how many groups, or None without a
-    blueprint."""
-    from ..core import prefs
-    from . import kawaii, physics_bake
-    model = physics_bake.model_of(armature)
-    root = prefs.export_root(model) if model is not None else None
-    if model is None or root is None or not kawaii.blueprint_path(model).is_file():
+    """Read the model's groups (from its physics blueprint, or the estimate) into its list (`sync`). Run Setup, Bake
+    Physics and the panel's Read Groups call it; a draw cannot write the list. Returns how many groups, or None when
+    the model has no physics."""
+    from . import physics_source
+    groups, kind, _path, _missing = physics_source.groups(armature)
+    if kind is None:
         return None
-    groups, _path, _missing = kawaii.groups(model, root)
     sync(armature, groups)
     return len(groups)
 
 
 def changed(armature):
-    """How many rows differ from the game's values (switched off, or a factor not 1)."""
+    """How many rows differ from how they start (switched on or off, or a factor not 1)."""
     return sum(1 for row in getattr(armature, LIST, ())
-               if not row.use or any(abs(getattr(row, name) - 1.0) > 1e-6 for name in FACTORS))
+               if row.use != row.starts or any(abs(getattr(row, name) - 1.0) > 1e-6 for name in FACTORS))
 
 
 def summary(armature):
-    """The Bake Physics dialog's line: `2 changed` or `Game values`."""
+    """The Bake Physics dialog's line: `2 changed`, `Game values` or `Estimated values`."""
     count = changed(armature)
-    return "%d changed" % count if count else "Game values"
+    if count:
+        return "%d changed" % count
+    return "Estimated values" if any(row.estimated for row in getattr(armature, LIST, ())) else "Game values"
 
 
 def overrides(armature):
@@ -134,7 +140,7 @@ def overrides(armature):
 def apply(group, values):
     """The group with its row's values: settings scaled before the chains are built; `skipped` when switched off."""
     if not values:
-        return group
+        return group if group.get("use", True) else dict(group, skipped=True)
     settings = dict(group["settings"])
     settings["stiffness"] *= values["stiffness"]
     settings["damping"] *= values["damping"]

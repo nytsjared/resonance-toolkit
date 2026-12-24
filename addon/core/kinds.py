@@ -78,8 +78,8 @@ def read_json(path):
     return _read(str(path), stamp)
 
 
-def skeleton_of(model_path):
-    """The skeleton asset's name the model's JSON (beside the `.uemodel`) names, or None."""
+def skeleton_reference(model_path):
+    """The `Skeleton` reference in the model's JSON (beside the `.uemodel`), or None."""
     from . import json_read
     found = json_read.model_json_for(model_path) if model_path is not None else None
     for entry in (read_json(found) or []) if found is not None else []:
@@ -87,9 +87,21 @@ def skeleton_of(model_path):
         reference = reference or ((entry.get("Properties") or {}).get(SKELETON_KEY) if isinstance(entry, dict)
                                   else None)
         if isinstance(reference, dict):
-            name = str(reference.get("ObjectName") or reference.get("ObjectPath") or "")
-            return re.split(r"[.:/'\s]", name.rstrip("'"))[-1] or None
+            return reference
     return None
+
+
+def skeleton_of(model_path):
+    """The skeleton asset's name the model's JSON names, or None."""
+    reference = skeleton_reference(model_path) or {}
+    name = str(reference.get("ObjectName") or reference.get("ObjectPath") or "")
+    return re.split(r"[.:/'\s]", name.rstrip("'"))[-1] or None
+
+
+def skeleton_package(model_path):
+    """The skeleton's path in the export without its suffix (`Client/Content/...`), or None."""
+    path = str((skeleton_reference(model_path) or {}).get("ObjectPath") or "")
+    return path.rsplit(".", 1)[0] or None
 
 
 def npc_part_of(model_path):

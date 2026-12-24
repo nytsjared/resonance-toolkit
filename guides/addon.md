@@ -92,7 +92,14 @@ A normal Blender **Sun does not change the main light**. Use the Light section i
 
 **Monsters and NPCs** can have a rig too, when they have a human body: two arms, two legs, standing upright. Satoris and Scar are examples, and most NPCs. Select the model and press **Generate Rig**. For a model that walks on four legs, the Rig panel says that it can't have one. The face sliders are only for characters.
 
-**If hair cuts into the body**, raise **Margin** in **Bake Physics**, or open **Physics ▸ Collider ▸ Show Collider** and edit the body shape that the hair collides with. It is never rendered.
+**Monsters, NPCs, weapons and hats** can have physics too. Select the model and open the **Physics** panel:
+
+- When the game has physics settings for the model, the add-on uses them. For monsters and NPCs, export the model with the newest Studio.
+- Most monsters and NPCs have none in the game. The add-on then estimates the settings from the model's bones, and the panel says **Estimated from the bones**.
+- Under **Physics Groups** you can switch each part on or off and change its strength. **Single Cloth Bones** is off at first, because these bones are often armour or buttons.
+- Without hair or cloth bones, there is no Physics panel.
+
+**If hair cuts into the body**, raise **Margin** in **Bake Physics**, or open **Physics ▸ Collider ▸ Show Collider** and edit the body shape that the hair collides with. It is never rendered. If a strand gets caught on the body after a fast move, choose **Game Shapes** under **Collision** when you bake.
 
 ![A character with its generated rig, and the Rig and Face panels](images/B-4.png)
 

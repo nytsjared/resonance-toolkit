@@ -1,13 +1,14 @@
-"""The game's chain physics settings: the KawaiiPhysics groups in a character's `_PC` animation blueprint.
+"""The game's chain physics settings: the KawaiiPhysics groups in a model's animation blueprint.
 
 The hair, skirt, Piao, ribbons and chest of a playable character are moved in game by KawaiiPhysics nodes
 (`AnimGraphNode_KawaiiPhysicsGroup`) in `<model folder>/ABP_<model>_PC.json`, one node per group of chains. Each node
-names its root bones and carries the settings the simulation reads: damping, world damping, stiffness, collision
+(or, in an older blueprint, `AnimGraphNode_KawaiiPhysics`, with one root bone) names its root bones and carries the settings the simulation reads: damping, world damping, stiffness, collision
 radius and limit angle (each optionally scaled along the chain by a `CurveFloat` asset), the dummy tip length and
 the bone's forward axis, gravity, the collision spheres and capsules hung on body bones, and the node's weight
 (`Alpha`, or a curve of the clip). Units are the game's: cm and degrees.
 
-This module only reads; `kawaii_sim` simulates and `physics_bake` puts the result on the armature.
+This module only reads; `physics_source` finds the blueprint of a model that is not a playable character,
+`kawaii_sim` simulates and `physics_bake` puts the result on the armature.
 """
 
 from pathlib import Path
@@ -51,7 +52,7 @@ def nodes(data):
     def walk(value):
         if isinstance(value, dict):
             for key, item in value.items():
-                if key.startswith(NODE) and isinstance(item, dict) and "RootBones" in item:
+                if key.startswith(NODE) and isinstance(item, dict) and ("RootBones" in item or "RootBone" in item):
                     found.append((key, item))
                 else:
                     walk(item)
@@ -79,6 +80,12 @@ def bone_name(value):
 
 
 # ---------------------------------------------------------------------- curves
+
+def root_bones(node):
+    """The bones a node's chains start at. An older node has a single `RootBone`; an unset one is `None`."""
+    listed = list(node.get("RootBones") or []) + [node.get("RootBone")]
+    return [name for name in map(bone_name, listed) if name and name != "None"]
+
 
 def read_curve(export_root, reference):
     """A `CurveFloat` asset's keys [(time, value, interp, arrive, leave)], or (None, its file) when missing."""
@@ -125,7 +132,7 @@ def group(key, node, export_root, missing):
     settings = node.get("PhysicsSettings") or {}
     found = {
         "node": key,
-        "roots": [bone_name(r) for r in node.get("RootBones") or [] if bone_name(r)],
+        "roots": root_bones(node),
         "exclude": {bone_name(b) for b in node.get("ExcludeBones") or [] if bone_name(b)},
         "settings": {name: float(settings.get(field, SETTING_DEFAULTS[field])) for name, field in SETTING_FIELDS},
         "shape": settings.get("Shape") or SPHERICAL,
@@ -169,11 +176,14 @@ def group(key, node, export_root, missing):
     return found
 
 
+def read(path, export_root):
+    """(the groups of the blueprint at `path`, curve files the export lacks). No blueprint: ([], set())."""
+    data, missing = kinds.read_json(path), set()
+    return [group(key, node, export_root, missing) for key, node in nodes(data or [])], missing
+
+
 def groups(model_path, export_root):
     """(the character's groups, the blueprint read, curve files missing). No blueprint: ([], path, set())."""
     path = blueprint_path(model_path)
-    data = kinds.read_json(path)
-    missing = set()
-    if not data:
-        return [], path, missing
-    return [group(key, node, export_root, missing) for key, node in nodes(data)], path, missing
+    found, missing = read(path, export_root)
+    return found, path, missing

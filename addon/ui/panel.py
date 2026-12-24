@@ -522,6 +522,7 @@ class WW_PT_physics(CharacterPanel, bpy.types.Panel):
             column.label(text="Export the character again in the Studio", icon="BLANK1")
             column.label(text="(a few characters have none in the game)", icon="BLANK1")
             return
+        draw_estimate(layout, armature)
         row = layout.row(align=True)
         row.operator("ww.bake_physics", icon="PHYSICS")
         row.operator("ww.clear_physics", text="", icon="X")
@@ -540,6 +541,17 @@ class WW_PT_physics(CharacterPanel, bpy.types.Panel):
             column.prop(armature, "ww_ui_chain_physics", text="Physics")
         draw_collider(layout, armature)
         draw_groups(layout, armature)
+
+
+def draw_estimate(layout, armature):
+    """Two quiet lines when the physics is not the game's: that it is estimated, and why."""
+    from ..animation import physics_source
+    if physics_source.source(armature)[0] != physics_source.ESTIMATED:
+        return
+    column = layout.column(align=True)
+    column.active = False
+    column.label(text="Estimated from the bones", icon="INFO")
+    column.label(text=physics_source.why_estimated(armature), icon="BLANK1")
 
 
 def draw_collider(layout, armature):
@@ -565,7 +577,7 @@ def draw_collider(layout, armature):
 
 
 def draw_groups(layout, armature):
-    """The character's physics groups, in a closed section under Bake Physics."""
+    """The model's physics groups, in a closed section under Bake Physics."""
     from ..animation import physics_groups
     header, body = layout.panel("ww_physics_groups", default_closed=True)
     header.label(text="Physics Groups")
@@ -588,7 +600,8 @@ def draw_groups(layout, armature):
     column.active = chosen.use
     for name in physics_groups.FACTORS:
         column.prop(chosen, name)
-    body.label(text="Weight from clip" if chosen.curve else "Weight from the game: %.2f" % chosen.alpha, icon="INFO")
+    weight = "Estimated weight" if chosen.estimated else "Weight from the game"
+    body.label(text="Weight from clip" if chosen.curve else "%s: %.2f" % (weight, chosen.alpha), icon="INFO")
 
 
 # ---------------------------------------------------------------------- Blocks

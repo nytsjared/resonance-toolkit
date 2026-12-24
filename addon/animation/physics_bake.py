@@ -39,7 +39,7 @@ from mathutils import Matrix, Quaternion, Vector
 from ..core import prefs
 from ..effects import ue_space
 from ..importer import finish
-from . import kawaii, kawaii_sim, physics_collider, physics_groups
+from . import kawaii, kawaii_sim, physics_collider, physics_groups, physics_source
 
 RECORD = "ww_physics"               # on the imported armature: the bones baked, whether the action was made for it
 MARGIN = "ww_physics_margin"        # on the imported armature: the collision margin of the last bake (cm)
@@ -208,10 +208,10 @@ def plan(armature, overrides=None):
     model = model_of(armature)
     root = prefs.export_root(model) if model is not None else None
     if model is None or root is None:
-        return [], [], ["%s is not an imported character with an export" % armature.name], set()
-    groups, path, missing = kawaii.groups(model, root)
+        return [], [], ["%s is not an imported model with an export" % armature.name], set()
+    groups, kind, path, missing = physics_source.groups(armature)
     if not groups:
-        return [], [], ["%s has no chain physics (%s)" % (armature.name, path.name)], missing
+        return [], [], ["%s has no chain physics%s" % (armature.name, " (%s)" % path.name if path else "")], missing
     groups = [physics_groups.apply(g, (overrides or {}).get(g["node"])) for g in groups]
     rest, _to_ue = ue_rest(armature)
     bones = armature.data.bones
